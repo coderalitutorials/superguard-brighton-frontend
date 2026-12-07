@@ -4506,327 +4506,488 @@
 
 
 
-import React from "react";
-import { Link } from "react-router-dom";
-import {
-  ArrowUpRight,
-  Bug,
-  Home,
-  MapPin,
-  Phone,
-  Rat,
-  ShieldCheck,
-  Mail,
-  Shield,
-} from "lucide-react";
+// import React from "react";
+// import { Link } from "react-router-dom";
+// import {
+//   ArrowUpRight,
+//   Bug,
+//   Home,
+//   MapPin,
+//   Phone,
+//   Rat,
+//   ShieldCheck,
+//   Mail,
+//   Shield,
+// } from "lucide-react";
 
-const LOCAL = {
-  company: "SuperGuard Pest Control",
-  shortName: "SuperGuard",
-  area: "Brighton",
-  postcode: "",
-  city: "London",
-  streetAddress: "Brighton",
-  address: "Brighton, London",
-  phoneDisplay: "07748 870519",
-  phoneTel: "+447748870519",
-  email: "info@superguardpestcontrol.uk",
-};
+// const LOCAL = {
+//   company: "SuperGuard Pest Control",
+//   shortName: "SuperGuard",
+//   area: "Brighton",
+//   postcode: "",
+//   city: "London",
+//   streetAddress: "Brighton",
+//   address: "Brighton, London",
+//   phoneDisplay: "07748 870519",
+//   phoneTel: "+447748870519",
+//   email: "info@superguardpestcontrol.uk",
+// };
+
+// const quickLinks = [
+//   { name: "Home", path: "/" },
+//   { name: "About Us", path: "/about-us/" },
+//   { name: "Services", path: "/services/" },
+//   { name: "Contact Us", path: "/contact-us/" },
+// ];
+
+// const services = [
+//   {
+//     name: "Rats & Mice Control",
+//     icon: Rat,
+//     state: {
+//       scrollToService: "Rats & Mice Control",
+//       category: "Rodents & Wildlife",
+//     },
+//   },
+//   {
+//     name: "Bed Bug Treatment",
+//     icon: Bug,
+//     state: {
+//       scrollToService: "Bed Bug Treatment",
+//       category: "Insects",
+//     },
+//   },
+//   {
+//     name: "Wasp Nest Control",
+//     icon: ShieldCheck,
+//     state: {
+//       scrollToService: "Wasp Nest Control",
+//       category: "Insects",
+//     },
+//   },
+//   {
+//     name: "Property Proofing",
+//     icon: Home,
+//     state: {
+//       scrollToService: "Property Proofing",
+//       category: "Birds & Prevention",
+//     },
+//   },
+// ];
+
+// const Footer = () => {
+//   return (
+//     <footer
+//       className="relative overflow-hidden bg-[#17151B] text-white"
+//       itemScope
+//       itemType="https://schema.org/LocalBusiness"
+//     >
+//       <meta itemProp="name" content={LOCAL.company} />
+//       <meta itemProp="telephone" content={LOCAL.phoneTel} />
+//       <meta itemProp="email" content={LOCAL.email} />
+//       <meta
+//         itemProp="areaServed"
+//         content={`${LOCAL.area} and nearby areas`}
+//       />
+
+//       <div
+//         itemProp="address"
+//         itemScope
+//         itemType="https://schema.org/PostalAddress"
+//         className="hidden"
+//       >
+//         <meta itemProp="streetAddress" content={LOCAL.streetAddress} />
+//         <meta itemProp="addressLocality" content={LOCAL.city} />
+//         <meta itemProp="addressRegion" content="Greater London" />
+//         <meta itemProp="postalCode" content={LOCAL.postcode} />
+//         <meta itemProp="addressCountry" content="GB" />
+//       </div>
+
+//       {/* Soft organic accents */}
+//       <div
+//         className="pointer-events-none absolute -right-24 -top-20 h-[420px] w-[420px] opacity-15"
+//         style={{
+//           clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+//           background: "linear-gradient(135deg, #6055A6, transparent)",
+//         }}
+//       />
+//       <div
+//         className="pointer-events-none absolute -left-20 bottom-0 h-[280px] w-[280px] opacity-10"
+//         style={{
+//           clipPath: "polygon(0 25%, 100% 0, 80% 100%, 0 100%)",
+//           background: "linear-gradient(45deg, #A59ED8, transparent)",
+//         }}
+//       />
+
+//       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+//         {/* Top CTA band */}
+//         <div className="flex flex-col gap-6 border-b border-white/10 py-10 sm:flex-row sm:items-center sm:justify-between sm:py-12">
+//           <div>
+//             <div className="flex items-center gap-2 text-[#A59ED8]">
+//               <Shield size={15} />
+//               <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
+//                 Ready when you are
+//               </span>
+//             </div>
+//             <h2 className="mt-3 max-w-md text-[clamp(1.8rem,3.5vw,2.6rem)] font-black leading-[1.05] tracking-[-0.04em]">
+//               Need pest control in Brighton?
+//             </h2>
+//           </div>
+
+//           <div className="flex flex-wrap gap-3">
+//             <a
+//               href={`tel:${LOCAL.phoneTel}`}
+//               className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-white/20 px-5 text-[11px] font-bold transition hover:border-white/40 hover:bg-white/5"
+//             >
+//               <Phone size={15} className="text-[#A59ED8]" />
+//               {LOCAL.phoneDisplay}
+//             </a>
+//             <Link
+//               to="/contact-us/"
+//               className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#6055A6] px-5 text-[11px] font-black uppercase tracking-[0.1em] transition hover:bg-[#51478F]"
+//             >
+//               Get a Quote
+//               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5">
+//                 <ArrowUpRight size={13} />
+//               </span>
+//             </Link>
+//           </div>
+//         </div>
+
+//         {/* Main grid */}
+//         <div className="grid gap-10 py-12 sm:py-14 lg:grid-cols-[1.3fr_0.7fr_1fr_1.15fr] lg:gap-12">
+//           {/* Brand */}
+//           <div className="min-w-0">
+//             <Link to="/" className="inline-flex items-center gap-3">
+//               <span
+//                 className="flex h-12 w-14 shrink-0 items-center justify-center overflow-hidden bg-[#F7F6FA] p-1.5"
+//                 style={{
+//                   clipPath:
+//                     "polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%)",
+//                 }}
+//               >
+//                 <img
+//                   src="/images/superguard-logo.webp"
+//                   alt={`${LOCAL.company} logo`}
+//                   className="h-full w-full object-contain"
+//                 />
+//               </span>
+
+//               <span>
+//                 <span className="block text-[17px] font-black leading-none tracking-[-0.03em]">
+//                   SuperGuard
+//                 </span>
+//                 <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.14em] text-white/50">
+//                   Pest Control · Brighton
+//                 </span>
+//               </span>
+//             </Link>
+
+//             <p className="mt-5 max-w-[280px] text-[13px] leading-6 text-white/55">
+//               Practical pest control for homes and businesses across Brighton
+//               and nearby areas.
+//             </p>
+
+//             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-[11px] text-white/70">
+//               <MapPin size={13} className="text-[#A59ED8]" />
+//               Brighton and nearby areas
+//             </div>
+//           </div>
+
+//           {/* Quick links */}
+//           <div>
+//             <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
+//               Explore
+//             </h3>
+//             <nav
+//               aria-label="Footer navigation"
+//               className="mt-5 flex flex-col gap-3"
+//             >
+//               {quickLinks.map((link) => (
+//                 <Link
+//                   key={link.name}
+//                   to={link.path}
+//                   className="text-[13px] text-white/65 transition hover:text-[#A59ED8]"
+//                 >
+//                   {link.name}
+//                 </Link>
+//               ))}
+//             </nav>
+//           </div>
+
+//           {/* Services */}
+//           <div>
+//             <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
+//               Services
+//             </h3>
+//             <nav
+//               aria-label="Pest control services"
+//               className="mt-5 flex flex-col gap-3"
+//             >
+//               {services.map((service) => {
+//                 const Icon = service.icon;
+//                 return (
+//                   <Link
+//                     key={service.name}
+//                     to="/services/"
+//                     state={service.state}
+//                     className="flex items-center gap-2.5 text-[13px] text-white/65 transition hover:text-[#D8D2F3]"
+//                   >
+//                     <Icon size={14} className="shrink-0 text-[#A59ED8]" />
+//                     <span>{service.name}</span>
+//                   </Link>
+//                 );
+//               })}
+
+//               <Link
+//                 to="/services/"
+//                 className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-white transition hover:text-[#A59ED8]"
+//               >
+//                 View all services
+//                 <ArrowUpRight size={13} />
+//               </Link>
+//             </nav>
+//           </div>
+
+//           {/* Contact */}
+//           <div className="min-w-0">
+//             <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
+//               Contact
+//             </h3>
+
+//             <div className="mt-5 space-y-4">
+//               <a
+//                 href={`tel:${LOCAL.phoneTel}`}
+//                 className="flex items-center gap-3 transition hover:opacity-90"
+//               >
+//                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6055A6] text-white">
+//                   <Phone size={16} />
+//                 </span>
+//                 <span>
+//                   <span className="block text-[10px] text-white/45">
+//                     Call our team
+//                   </span>
+//                   <span className="mt-0.5 block text-[14px] font-bold">
+//                     {LOCAL.phoneDisplay}
+//                   </span>
+//                 </span>
+//               </a>
+
+//               <a
+//                 href={`mailto:${LOCAL.email}`}
+//                 className="flex min-w-0 items-center gap-3 transition hover:opacity-90"
+//               >
+//                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6055A6] text-white">
+//                   <Mail size={16} />
+//                 </span>
+//                 <span className="min-w-0">
+//                   <span className="block text-[10px] text-white/45">
+//                     Email us
+//                   </span>
+//                   <span className="mt-0.5 block break-all text-[13px] font-semibold">
+//                     {LOCAL.email}
+//                   </span>
+//                 </span>
+//               </a>
+
+//               <div className="flex items-start gap-3">
+//                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6055A6] text-white">
+//                   <MapPin size={16} />
+//                 </span>
+//                 <address className="pt-1 text-[12px] not-italic leading-5 text-white/60">
+//                   {LOCAL.address}
+//                 </address>
+//               </div>
+//             </div>
+
+//             <Link
+//               to="/contact-us/"
+//               className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-white transition hover:text-[#A59ED8]"
+//             >
+//               Contact SuperGuard
+//               <ArrowUpRight size={13} />
+//             </Link>
+//           </div>
+//         </div>
+
+//         {/* Bottom bar */}
+//         <div className="flex flex-col gap-3 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
+//           <p className="text-[11px] text-white/40">
+//             © {new Date().getFullYear()} {LOCAL.company}. All rights reserved.
+//           </p>
+
+//           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/40">
+//             <span>Brighton</span>
+//             <span className="text-[#6055A6]">•</span>
+//             <span>Nearby areas</span>
+//             <span className="text-[#6055A6]">•</span>
+//             <span>Residential &amp; Commercial</span>
+//           </div>
+//         </div>
+//       </div>
+//     </footer>
+//   );
+// };
+
+// export default Footer;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { ArrowRight, ArrowUp, ArrowUpRight, Mail, MapPin, Phone, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { getServicePath, serviceSections, servicesBySection } from "../data/services.js";
+
+const phone = "07448 701144";
+const call = "tel:+447448701144";
+const email = "info@superguardpestcontrol.uk";
+const wrap = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-16";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 const quickLinks = [
-  { name: "Home", path: "/" },
-  { name: "About Us", path: "/about-us/" },
-  { name: "Services", path: "/services/" },
-  { name: "Contact Us", path: "/contact-us/" },
+  ["Home", "/"],
+  ["About us", "/about-us/"],
+  ["Our locations", "/our-locations/"],
+  ["FAQs", "/faqs/"],
+  ["Portfolio", "/portfolio/"],
+  ["Blog", "/blog/"],
+  ["Contact us", "/contact-us/"],
 ];
 
-const services = [
-  {
-    name: "Rats & Mice Control",
-    icon: Rat,
-    state: {
-      scrollToService: "Rats & Mice Control",
-      category: "Rodents & Wildlife",
-    },
-  },
-  {
-    name: "Bed Bug Treatment",
-    icon: Bug,
-    state: {
-      scrollToService: "Bed Bug Treatment",
-      category: "Insects",
-    },
-  },
-  {
-    name: "Wasp Nest Control",
-    icon: ShieldCheck,
-    state: {
-      scrollToService: "Wasp Nest Control",
-      category: "Insects",
-    },
-  },
-  {
-    name: "Property Proofing",
-    icon: Home,
-    state: {
-      scrollToService: "Property Proofing",
-      category: "Birds & Prevention",
-    },
-  },
-];
+const featuredSlugs = {
+  residential: ["mice-control", "rat-control", "bed-bug-treatment", "cockroach-control", "wasp-nest-treatment", "bird-proofing"],
+  commercial: ["restaurant-pest-control", "hotel-pest-control", "office-pest-control", "warehouse-pest-control", "retail-pest-control", "pest-management-contracts"],
+};
 
-const Footer = () => {
+function FooterLink({ to, children }) {
   return (
-    <footer
-      className="relative overflow-hidden bg-[#17151B] text-white"
-      itemScope
-      itemType="https://schema.org/LocalBusiness"
-    >
-      <meta itemProp="name" content={LOCAL.company} />
-      <meta itemProp="telephone" content={LOCAL.phoneTel} />
-      <meta itemProp="email" content={LOCAL.email} />
-      <meta
-        itemProp="areaServed"
-        content={`${LOCAL.area} and nearby areas`}
-      />
+    <Link to={to} className={`group inline-flex min-h-9 items-center gap-2 rounded-sm py-1 text-sm leading-snug text-white/85 hover:text-white hover:underline hover:underline-offset-4 ${focus}`}>
+      {children}
+      <ArrowUpRight size={13} className="shrink-0 text-[#d6c2f2] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+    </Link>
+  );
+}
 
-      <div
-        itemProp="address"
-        itemScope
-        itemType="https://schema.org/PostalAddress"
-        className="hidden"
-      >
-        <meta itemProp="streetAddress" content={LOCAL.streetAddress} />
-        <meta itemProp="addressLocality" content={LOCAL.city} />
-        <meta itemProp="addressRegion" content="Greater London" />
-        <meta itemProp="postalCode" content={LOCAL.postcode} />
-        <meta itemProp="addressCountry" content="GB" />
+function ServiceLinks({ section }) {
+  const hub = serviceSections[section];
+  const services = servicesBySection[section];
+  const featured = featuredSlugs[section].map((slug) => services.find((service) => service.slug === slug)).filter(Boolean);
+  const more = services.filter(({ slug }) => !featuredSlugs[section].includes(slug));
+
+  return (
+    <nav aria-label={hub.label} className="min-w-0">
+      <h2 className="border-b border-white/20 pb-3 text-base font-bold tracking-tight">{hub.label}</h2>
+      <ul className="mt-2">
+        {featured.map(({ name, slug }) => (
+          <li key={slug}><FooterLink to={getServicePath(section, slug)}>{name}</FooterLink></li>
+        ))}
+      </ul>
+      {more.length > 0 && (
+        <details className="group mt-2">
+          <summary className={`inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-bold text-[#e0cdfa] hover:text-white [&::-webkit-details-marker]:hidden ${focus}`}>
+            More {section} services
+            <Plus size={15} className="group-open:rotate-45 motion-safe:transition-transform" aria-hidden="true" />
+          </summary>
+          <ul className="mt-1 border-l border-white/25 pl-3">
+            {more.map(({ name, slug }) => (
+              <li key={slug}><FooterLink to={getServicePath(section, slug)}>{name}</FooterLink></li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <div className="mt-2">
+        <FooterLink to={hub.path}>View all {section} services</FooterLink>
       </div>
+    </nav>
+  );
+}
 
-      {/* Soft organic accents */}
-      <div
-        className="pointer-events-none absolute -right-24 -top-20 h-[420px] w-[420px] opacity-15"
-        style={{
-          clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-          background: "linear-gradient(135deg, #6055A6, transparent)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute -left-20 bottom-0 h-[280px] w-[280px] opacity-10"
-        style={{
-          clipPath: "polygon(0 25%, 100% 0, 80% 100%, 0 100%)",
-          background: "linear-gradient(45deg, #A59ED8, transparent)",
-        }}
-      />
+function backToTop() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+}
 
-      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        {/* Top CTA band */}
-        <div className="flex flex-col gap-6 border-b border-white/10 py-10 sm:flex-row sm:items-center sm:justify-between sm:py-12">
-          <div>
-            <div className="flex items-center gap-2 text-[#A59ED8]">
-              <Shield size={15} />
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
-                Ready when you are
-              </span>
+export default function Footer() {
+  return (
+    <footer className="border-t border-[#6055A6]/35 bg-[#221530] text-white">
+      <div className={`${wrap} pt-8 sm:pt-12`}>
+        <section aria-labelledby="footer-enquiry" className="relative isolate overflow-hidden rounded-[1.6rem] rounded-br-[3.5rem] border border-white/20 bg-linear-to-br from-[#371B4F] to-[#6055A6] px-6 py-8 sm:p-10 xl:px-14">
+          <div aria-hidden="true" className="pointer-events-none absolute -top-50 -right-28 -z-10 size-[29rem] rounded-full border border-white/25 shadow-[0_0_0_30px_#ffffff0e,0_0_0_60px_#ffffff08]" />
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h2 id="footer-enquiry" className="max-w-[21ch] text-[clamp(2rem,4.7vw,4.6rem)] font-semibold leading-[.98] tracking-[-.055em] text-balance">
+                Need pest control in London?
+              </h2>
+              <p className="mt-4 max-w-[50ch] leading-relaxed text-white/90">Tell us your postcode and what you’ve noticed at your home or business. We’ll discuss the next step.</p>
             </div>
-            <h2 className="mt-3 max-w-md text-[clamp(1.8rem,3.5vw,2.6rem)] font-black leading-[1.05] tracking-[-0.04em]">
-              Need pest control in Brighton?
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={`tel:${LOCAL.phoneTel}`}
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-white/20 px-5 text-[11px] font-bold transition hover:border-white/40 hover:bg-white/5"
-            >
-              <Phone size={15} className="text-[#A59ED8]" />
-              {LOCAL.phoneDisplay}
-            </a>
-            <Link
-              to="/contact-us/"
-              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#6055A6] px-5 text-[11px] font-black uppercase tracking-[0.1em] transition hover:bg-[#51478F]"
-            >
-              Get a Quote
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 transition group-hover:translate-x-0.5">
-                <ArrowUpRight size={13} />
-              </span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Main grid */}
-        <div className="grid gap-10 py-12 sm:py-14 lg:grid-cols-[1.3fr_0.7fr_1fr_1.15fr] lg:gap-12">
-          {/* Brand */}
-          <div className="min-w-0">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <span
-                className="flex h-12 w-14 shrink-0 items-center justify-center overflow-hidden bg-[#F7F6FA] p-1.5"
-                style={{
-                  clipPath:
-                    "polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%)",
-                }}
-              >
-                <img
-                  src="/images/superguard-logo.webp"
-                  alt={`${LOCAL.company} logo`}
-                  className="h-full w-full object-contain"
-                />
-              </span>
-
-              <span>
-                <span className="block text-[17px] font-black leading-none tracking-[-0.03em]">
-                  SuperGuard
-                </span>
-                <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.14em] text-white/50">
-                  Pest Control · Brighton
-                </span>
-              </span>
-            </Link>
-
-            <p className="mt-5 max-w-[280px] text-[13px] leading-6 text-white/55">
-              Practical pest control for homes and businesses across Brighton
-              and nearby areas.
-            </p>
-
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-[11px] text-white/70">
-              <MapPin size={13} className="text-[#A59ED8]" />
-              Brighton and nearby areas
-            </div>
-          </div>
-
-          {/* Quick links */}
-          <div>
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
-              Explore
-            </h3>
-            <nav
-              aria-label="Footer navigation"
-              className="mt-5 flex flex-col gap-3"
-            >
-              {quickLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className="text-[13px] text-white/65 transition hover:text-[#A59ED8]"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
-              Services
-            </h3>
-            <nav
-              aria-label="Pest control services"
-              className="mt-5 flex flex-col gap-3"
-            >
-              {services.map((service) => {
-                const Icon = service.icon;
-                return (
-                  <Link
-                    key={service.name}
-                    to="/services/"
-                    state={service.state}
-                    className="flex items-center gap-2.5 text-[13px] text-white/65 transition hover:text-[#D8D2F3]"
-                  >
-                    <Icon size={14} className="shrink-0 text-[#A59ED8]" />
-                    <span>{service.name}</span>
-                  </Link>
-                );
-              })}
-
-              <Link
-                to="/services/"
-                className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-white transition hover:text-[#A59ED8]"
-              >
-                View all services
-                <ArrowUpRight size={13} />
+            <div className="flex flex-wrap gap-3 text-sm font-bold">
+              <Link to="/contact-us/" className={`inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 py-3 text-[#221530] hover:bg-[#eee7f8] ${focus}`}>
+                Send an enquiry <ArrowRight size={17} aria-hidden="true" />
               </Link>
-            </nav>
-          </div>
-
-          {/* Contact */}
-          <div className="min-w-0">
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">
-              Contact
-            </h3>
-
-            <div className="mt-5 space-y-4">
-              <a
-                href={`tel:${LOCAL.phoneTel}`}
-                className="flex items-center gap-3 transition hover:opacity-90"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6055A6] text-white">
-                  <Phone size={16} />
-                </span>
-                <span>
-                  <span className="block text-[10px] text-white/45">
-                    Call our team
-                  </span>
-                  <span className="mt-0.5 block text-[14px] font-bold">
-                    {LOCAL.phoneDisplay}
-                  </span>
-                </span>
+              <a href={call} className={`inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-5 py-3 hover:bg-white/15 ${focus}`}>
+                <Phone size={16} aria-hidden="true" /> {phone}
               </a>
-
-              <a
-                href={`mailto:${LOCAL.email}`}
-                className="flex min-w-0 items-center gap-3 transition hover:opacity-90"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6055A6] text-white">
-                  <Mail size={16} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10px] text-white/45">
-                    Email us
-                  </span>
-                  <span className="mt-0.5 block break-all text-[13px] font-semibold">
-                    {LOCAL.email}
-                  </span>
-                </span>
-              </a>
-
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6055A6] text-white">
-                  <MapPin size={16} />
-                </span>
-                <address className="pt-1 text-[12px] not-italic leading-5 text-white/60">
-                  {LOCAL.address}
-                </address>
-              </div>
             </div>
-
-            <Link
-              to="/contact-us/"
-              className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-white transition hover:text-[#A59ED8]"
-            >
-              Contact SuperGuard
-              <ArrowUpRight size={13} />
-            </Link>
           </div>
+        </section>
+
+        <div className="grid gap-x-8 gap-y-9 py-11 sm:grid-cols-2 sm:py-14 xl:grid-cols-[1.15fr_.7fr_1fr_1.05fr] xl:gap-10">
+          <div className="min-w-0">
+            <Link to="/" className={`inline-flex items-center gap-3 rounded-xl ${focus}`}>
+              <span className="grid size-16 shrink-0 place-items-center rounded-xl bg-white p-2">
+                <img src="/images/superguard-logo.webp" alt="" width={48} height={48}
+                  loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }}
+                  className="max-h-full max-w-full object-contain" />
+              </span>
+              <span className="max-w-[15ch] text-lg leading-tight font-semibold tracking-tight">Superguard Pest Control UK</span>
+            </Link>
+            <address className="mt-5 grid gap-1.5 not-italic text-sm">
+              <Link to="/our-locations/" className={`flex min-h-10 items-center gap-3 rounded-sm py-2 text-white/85 hover:text-white hover:underline ${focus}`}>
+                <MapPin size={17} className="shrink-0 text-[#d6c2f2]" aria-hidden="true" /> Areas we cover in London
+              </Link>
+              <a href={call} className={`flex min-h-10 items-center gap-3 rounded-sm py-2 text-white/85 hover:text-white hover:underline ${focus}`}>
+                <Phone size={17} className="shrink-0 text-[#d6c2f2]" aria-hidden="true" /> {phone}
+              </a>
+              <a href={`mailto:${email}`} className={`flex min-h-10 items-center gap-3 rounded-sm py-2 text-white/85 hover:text-white hover:underline ${focus}`}>
+                <Mail size={17} className="shrink-0 text-[#d6c2f2]" aria-hidden="true" />
+                <span className="min-w-0 wrap-anywhere">{email}</span>
+              </a>
+            </address>
+          </div>
+
+          <nav aria-label="Footer navigation" className="min-w-0">
+            <h2 className="border-b border-white/20 pb-3 text-base font-bold tracking-tight">Explore Superguard</h2>
+            <ul className="mt-2">
+              {quickLinks.map(([label, path]) => <li key={path}><FooterLink to={path}>{label}</FooterLink></li>)}
+            </ul>
+          </nav>
+
+          <ServiceLinks section="residential" />
+          <ServiceLinks section="commercial" />
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col gap-3 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] text-white/40">
-            © {new Date().getFullYear()} {LOCAL.company}. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/40">
-            <span>Brighton</span>
-            <span className="text-[#6055A6]">•</span>
-            <span>Nearby areas</span>
-            <span className="text-[#6055A6]">•</span>
-            <span>Residential &amp; Commercial</span>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/20 py-5">
+          <small className="text-sm text-white/80">© {new Date().getUTCFullYear()} Superguard Pest Control UK</small>
+          <button type="button" onClick={backToTop}
+            className={`group inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-white/35 px-4 py-2 text-sm font-bold hover:bg-white hover:text-[#221530] ${focus}`}>
+            Back to top <ArrowUp size={16} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

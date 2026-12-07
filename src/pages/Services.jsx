@@ -11654,962 +11654,1689 @@
 
 
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Home,
-  Building2,
-  Check,
-  Search,
-  CircleCheck,
-  Sparkles,
-  ScanSearch,
-  Shield,
-} from "lucide-react";
+// import React, { useEffect, useMemo, useState } from "react";
+// import { useLocation, useNavigate } from "react-router-dom";
+// import {
+//   ArrowRight,
+//   ArrowUpRight,
+//   MapPin,
+//   Phone,
+//   ShieldCheck,
+//   Home,
+//   Building2,
+//   Check,
+//   Search,
+//   CircleCheck,
+//   Sparkles,
+//   ScanSearch,
+//   Shield,
+// } from "lucide-react";
 
-const LOCAL = {
-  company: "SuperGuard Pest Control",
-  shortName: "SuperGuard",
-  area: "Brighton",
-  city: "London",
-  postcode: "",
-  streetAddress: "Brighton",
-  address: "Brighton, London",
-  phoneDisplay: "07748 870519",
-  phoneTel: "+447748870519",
+// const LOCAL = {
+//   company: "SuperGuard Pest Control",
+//   shortName: "SuperGuard",
+//   area: "Brighton",
+//   city: "London",
+//   postcode: "",
+//   streetAddress: "Brighton",
+//   address: "Brighton, London",
+//   phoneDisplay: "07748 870519",
+//   phoneTel: "+447748870519",
+// };
+
+// const CATEGORIES = [
+//   "All",
+//   "Insects",
+//   "Rodents & Wildlife",
+//   "Birds & Prevention",
+// ];
+
+// const SERVICES = [
+//   {
+//     number: "01",
+//     cat: "Insects",
+//     shortTitle: "Ant Control",
+//     title: `Ant Control ${LOCAL.area}`,
+//     image: "/images/ants.webp",
+//     eyebrow: "INSECT MANAGEMENT",
+//     intro:
+//       "Understand where ant trails develop and investigate the access points and conditions that may be contributing to recurring activity.",
+//     signs: ["Visible ant trails", "Repeated sightings", "Activity near food"],
+//     areas: ["Kitchens", "Entrances", "Food storage"],
+//     focus: "Trails & access points",
+//   },
+//   {
+//     number: "02",
+//     cat: "Insects",
+//     shortTitle: "Bed Bug Treatment",
+//     title: `Bed Bug Treatment ${LOCAL.area}`,
+//     image: "/images/bedbugs.webp",
+//     eyebrow: "SLEEPING AREAS",
+//     intro:
+//       "Bed bugs can remain concealed around beds and furniture. An appropriate assessment helps establish the extent of activity and areas requiring attention.",
+//     signs: ["Small spotting", "Live sightings", "Bed-frame activity"],
+//     areas: ["Bedrooms", "Bed frames", "Upholstery"],
+//     focus: "Harbourage & assessment",
+//   },
+//   {
+//     number: "03",
+//     cat: "Insects",
+//     shortTitle: "Carpet Moth Treatment",
+//     title: `Carpet Moth Treatment ${LOCAL.area}`,
+//     image: "/images/moths.webp",
+//     eyebrow: "FABRIC PROTECTION",
+//     intro:
+//       "Moth larvae can damage natural fibres and soft furnishings. Identifying affected fabrics and surrounding areas helps inform the next step.",
+//     signs: ["Fabric damage", "Larvae or cases", "Adult moth sightings"],
+//     areas: ["Carpets", "Rugs", "Wardrobes"],
+//     focus: "Fibres & affected areas",
+//   },
+//   {
+//     number: "04",
+//     cat: "Insects",
+//     shortTitle: "Carpet Beetle Control",
+//     title: `Carpet Beetle Control ${LOCAL.area}`,
+//     image: "/images/beetle.webp",
+//     eyebrow: "FABRIC PESTS",
+//     intro:
+//       "Carpet beetles and larvae may go unnoticed around floor edges and stored fabrics. Investigation helps identify where activity is concentrated.",
+//     signs: ["Larval activity", "Fabric damage", "Beetle sightings"],
+//     areas: ["Carpets", "Skirting boards", "Stored fabrics"],
+//     focus: "Larvae & fabric exposure",
+//   },
+//   {
+//     number: "05",
+//     cat: "Insects",
+//     shortTitle: "Cockroach Control",
+//     title: `Cockroach Control ${LOCAL.area}`,
+//     image: "/images/cockroach.webp",
+//     eyebrow: "INSECT MANAGEMENT",
+//     intro:
+//       "Cockroaches often shelter in warm, concealed spaces. Kitchen fittings, appliances and service openings can provide important clues.",
+//     signs: ["Live sightings", "Droppings", "Appliance activity"],
+//     areas: ["Kitchens", "Utility rooms", "Service spaces"],
+//     focus: "Harbourage & activity",
+//   },
+//   {
+//     number: "06",
+//     cat: "Rodents & Wildlife",
+//     shortTitle: "Rats & Mice Control",
+//     title: `Rats & Mice Control ${LOCAL.area}`,
+//     image: "/images/rodents.webp",
+//     eyebrow: "RODENT MANAGEMENT",
+//     intro:
+//       "Rodent sightings can point to wider movement around a property. Assessment considers activity, potential entry routes and concealed harbourage.",
+//     signs: ["Droppings", "Scratching sounds", "Gnawing marks"],
+//     areas: ["Kitchens", "Lofts", "Service voids"],
+//     focus: "Movement & entry routes",
+//   },
+//   {
+//     number: "07",
+//     cat: "Insects",
+//     shortTitle: "Flea Treatment",
+//     title: `Flea Treatment ${LOCAL.area}`,
+//     image: "/images/flea.webp",
+//     eyebrow: "BITING INSECTS",
+//     intro:
+//       "Fleas may persist around flooring, carpets and upholstery. Identifying affected rooms and relevant pet areas helps inform treatment planning.",
+//     signs: ["Repeated bites", "Flea sightings", "Pet-area activity"],
+//     areas: ["Carpets", "Upholstery", "Flooring"],
+//     focus: "Affected rooms & surfaces",
+//   },
+//   {
+//     number: "08",
+//     cat: "Insects",
+//     shortTitle: "Wasp Nest Control",
+//     title: `Wasp Nest Control ${LOCAL.area}`,
+//     image: "/images/wasps.webp",
+//     eyebrow: "STINGING INSECTS",
+//     intro:
+//       "Concentrated wasp activity can indicate a nest in a sheltered location. Identifying the location helps determine an appropriate response.",
+//     signs: ["Repeated wasp movement", "Concentrated activity", "Visible nest"],
+//     areas: ["Roof spaces", "Wall cavities", "Sheds"],
+//     focus: "Nest location & activity",
+//   },
+//   {
+//     number: "09",
+//     cat: "Insects",
+//     shortTitle: "Bee Activity Support",
+//     title: `Bee Activity Support ${LOCAL.area}`,
+//     image: "/images/bee.webp",
+//     eyebrow: "RESPONSIBLE IDENTIFICATION",
+//     intro:
+//       "Bee activity should be assessed carefully before any action is considered. Species, location and behaviour can help establish the appropriate next step.",
+//     signs: ["Repeated bee movement", "Entry into a structure", "Concentrated activity"],
+//     areas: ["Roof areas", "Walls", "External entrances"],
+//     focus: "Identification & location",
+//   },
+//   {
+//     number: "10",
+//     cat: "Rodents & Wildlife",
+//     shortTitle: "Squirrel Control",
+//     title: `Squirrel Control ${LOCAL.area}`,
+//     image: "/images/squirrel.webp",
+//     eyebrow: "WILDLIFE MANAGEMENT",
+//     intro:
+//       "Movement and noises in roof spaces may indicate squirrel activity. Assessment helps investigate access routes and potential damage.",
+//     signs: ["Loft noises", "Ceiling movement", "Gnawing damage"],
+//     areas: ["Lofts", "Roof spaces", "External access"],
+//     focus: "Roof access & movement",
+//   },
+//   {
+//     number: "11",
+//     cat: "Birds & Prevention",
+//     shortTitle: "Property Proofing",
+//     title: `Property Proofing ${LOCAL.area}`,
+//     image: "/images/hygene.webp",
+//     eyebrow: "LONG-TERM PREVENTION",
+//     intro:
+//       "Suitable proofing can help reduce pest access where gaps and structural openings contribute to recurring activity.",
+//     signs: ["Visible gaps", "Repeated access", "Damage near openings"],
+//     areas: ["Rooflines", "Vents", "Service openings"],
+//     focus: "Access reduction",
+//   },
+//   {
+//     number: "12",
+//     cat: "Birds & Prevention",
+//     shortTitle: "Bird Control",
+//     title: `Bird Control ${LOCAL.area}`,
+//     image: "/images/birds.webp",
+//     eyebrow: "BIRD MANAGEMENT",
+//     intro:
+//       "Persistent bird activity can affect roofs, ledges and balconies. The building layout and nesting locations help determine suitable management options.",
+//     signs: ["Repeated landing", "Nesting activity", "Droppings on surfaces"],
+//     areas: ["Roofs", "Ledges", "Balconies"],
+//     focus: "Landing & nesting areas",
+//   },
+// ];
+
+// const APPROACH = [
+//   {
+//     number: "01",
+//     title: "Describe the signs",
+//     text: "Share the sightings, sounds, damage or unusual activity you have noticed.",
+//   },
+//   {
+//     number: "02",
+//     title: "Understand the setting",
+//     text: "The property type, affected rooms and surrounding conditions all matter.",
+//   },
+//   {
+//     number: "03",
+//     title: "Identify the service",
+//     text: "Use the available information to establish which pest-control service may be appropriate.",
+//   },
+//   {
+//     number: "04",
+//     title: "Plan the next step",
+//     text: "Discuss the issue with SuperGuard and establish how to proceed.",
+//   },
+// ];
+
+// const PROPERTIES = [
+//   {
+//     number: "01",
+//     title: "Private homes",
+//     text: "Pest-control support for houses, flats and everyday residential spaces.",
+//     icon: Home,
+//   },
+//   {
+//     number: "02",
+//     title: "Commercial spaces",
+//     text: "Consideration for offices, customer-facing premises and workplaces.",
+//     icon: Building2,
+//   },
+//   {
+//     number: "03",
+//     title: "Managed buildings",
+//     text: "Support for landlords and property managers dealing with pest concerns.",
+//     icon: ShieldCheck,
+//   },
+//   {
+//     number: "04",
+//     title: "Pest prevention",
+//     text: "Attention to access points and property conditions that may encourage activity.",
+//     icon: ScanSearch,
+//   },
+// ];
+
+// /* Unique non-rectangular image shapes */
+// const IMAGE_CLIPS = [
+//   "polygon(0 0, 100% 0, 100% 88%, 85% 100%, 0 100%)",
+//   "polygon(0 8%, 100% 0, 100% 100%, 0 92%)",
+//   "polygon(0 0, 92% 0, 100% 15%, 100% 100%, 0 100%)",
+//   "polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 12%)",
+//   "polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%)",
+//   "polygon(0 0, 100% 5%, 100% 100%, 0 95%)",
+// ];
+
+// function ServiceModule({ service, index, onSelect }) {
+//   const reverse = index % 2 === 1;
+
+//   return (
+//     <article
+//       id={`service-${service.number}`}
+//       className="group min-w-0"
+//     >
+//       <button
+//         type="button"
+//         onClick={() => onSelect(service)}
+//         aria-label={`Enquire about ${service.title}`}
+//         className="block w-full text-left"
+//       >
+//         <div
+//           className={`relative grid min-w-0 items-stretch gap-0 overflow-hidden border border-[#E7E4ED] bg-white transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(36,33,45,0.1)] sm:grid-cols-[0.95fr_1.05fr]`}
+//         >
+//           {/* Image with unique clip */}
+//           <div
+//             className={`relative min-h-[240px] overflow-hidden bg-[#EAE6F5] sm:min-h-[280px] ${
+//               reverse ? "sm:order-2" : ""
+//             }`}
+//             style={{
+//               clipPath: IMAGE_CLIPS[index % IMAGE_CLIPS.length],
+//             }}
+//           >
+//             <img
+//               src={service.image}
+//               alt={`${service.shortTitle} in ${LOCAL.area}`}
+//               loading="lazy"
+//               className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+//             />
+
+//             <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[11px] font-black text-[#6055A6] shadow-lg">
+//               {service.number}
+//             </div>
+
+//             <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#17151B]/70 px-3 py-1.5 text-[8px] font-black uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+//               {service.cat}
+//             </span>
+//           </div>
+
+//           {/* Content */}
+//           <div
+//             className={`flex flex-col justify-between p-5 sm:p-7 ${
+//               reverse ? "sm:order-1" : ""
+//             }`}
+//           >
+//             <div>
+//               <span className="text-[9px] font-black uppercase tracking-[0.18em] text-[#6055A6]">
+//                 {service.eyebrow}
+//               </span>
+
+//               <h3 className="mt-3 text-[clamp(1.5rem,2.4vw,2.1rem)] font-black leading-[1.05] tracking-[-0.04em] text-[#24212D]">
+//                 {service.shortTitle}
+//               </h3>
+
+//               <p className="mt-3 text-[12px] leading-6 text-[#77737C]">
+//                 {service.intro}
+//               </p>
+
+//               <div className="mt-5 flex flex-wrap gap-2">
+//                 {service.areas.map((area) => (
+//                   <span
+//                     key={area}
+//                     className="rounded-full bg-[#F7F6FA] px-3 py-1.5 text-[9px] font-bold text-[#5F5B66]"
+//                   >
+//                     {area}
+//                   </span>
+//                 ))}
+//               </div>
+//             </div>
+
+//             <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E7E4ED] pt-4">
+//               <span className="text-[10px] font-bold text-[#77737C]">
+//                 {service.focus}
+//               </span>
+//               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6055A6] text-white transition duration-300 group-hover:rotate-45 group-hover:bg-[#24212D]">
+//                 <ArrowUpRight size={16} />
+//               </span>
+//             </div>
+//           </div>
+//         </div>
+//       </button>
+
+//       {/* Signs row */}
+//       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+//         <div className="flex flex-wrap gap-x-4 gap-y-1">
+//           {service.signs.map((sign) => (
+//             <span
+//               key={sign}
+//               className="flex items-center gap-1.5 text-[10px] text-[#77737C]"
+//             >
+//               <Check size={12} className="text-[#6055A6]" />
+//               {sign}
+//             </span>
+//           ))}
+//         </div>
+//         <button
+//           type="button"
+//           onClick={() => onSelect(service)}
+//           className="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#6055A6] transition hover:opacity-80"
+//         >
+//           Discuss this service
+//           <ArrowRight size={13} />
+//         </button>
+//       </div>
+//     </article>
+//   );
+// }
+
+// export default function Services() {
+//   const navigate = useNavigate();
+//   const location = useLocation();
+//   const [selectedCategory, setSelectedCategory] = useState("All");
+
+//   const filteredServices = useMemo(
+//     () =>
+//       selectedCategory === "All"
+//         ? SERVICES
+//         : SERVICES.filter((service) => service.cat === selectedCategory),
+//     [selectedCategory]
+//   );
+
+//   const goToContact = () => {
+//     navigate("/contact-us/");
+//   };
+
+//   const handleServiceNavigation = (service) => {
+//     navigate("/contact-us/", {
+//       state: { service: service.title },
+//     });
+//   };
+
+//   useEffect(() => {
+//     const state = location.state;
+//     if (!state) return;
+
+//     if (state.category && CATEGORIES.includes(state.category)) {
+//       setSelectedCategory(state.category);
+//     }
+
+//     if (!state.scrollToService) return;
+
+//     const timer = window.setTimeout(() => {
+//       const searchText = String(state.scrollToService).toLowerCase();
+
+//       const target = SERVICES.find(
+//         (service) =>
+//           service.title.toLowerCase().includes(searchText) ||
+//           service.shortTitle.toLowerCase().includes(searchText)
+//       );
+
+//       if (target) {
+//         document.getElementById(`service-${target.number}`)?.scrollIntoView({
+//           behavior: "smooth",
+//           block: "center",
+//         });
+//       }
+//     }, 600);
+
+//     return () => window.clearTimeout(timer);
+//   }, [location.state]);
+
+//   return (
+//     <div className="overflow-hidden bg-[#F7F6FA] text-[#24212D]">
+//       {/* ========== NEW HERO ========== */}
+//       <section className="relative min-h-[85vh] flex items-end overflow-hidden bg-[#17151B] text-white">
+//         <div className="absolute inset-0">
+//           <div className="absolute inset-0 bg-gradient-to-br from-[#6055A6] via-[#4A4190] to-[#17151B]" />
+//           <div
+//             className="absolute inset-0 opacity-25"
+//             style={{
+//               backgroundImage:
+//                 "radial-gradient(circle at 15% 25%, rgba(201,195,240,0.3) 0%, transparent 40%), radial-gradient(circle at 85% 75%, rgba(96,85,166,0.35) 0%, transparent 45%)",
+//             }}
+//           />
+//         </div>
+
+//         <div
+//           className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] opacity-20"
+//           style={{
+//             clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+//             background: "linear-gradient(135deg, #C9C3F0, transparent)",
+//           }}
+//         />
+//         <div
+//           className="pointer-events-none absolute -left-24 bottom-0 h-[320px] w-[320px] opacity-20"
+//           style={{
+//             clipPath: "polygon(0 20%, 100% 0, 80% 100%, 0 100%)",
+//             background: "linear-gradient(45deg, #6055A6, transparent)",
+//           }}
+//         />
+
+//         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-16 pt-24 sm:px-8 lg:px-10 lg:pb-20">
+//           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+//             <div className="flex items-center gap-3">
+            
+//               <div>
+             
+//               </div>
+//             </div>
+           
+//           </div>
+
+//           <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+//             <div>
+//               <p className="mb-5 text-[10px] font-black uppercase tracking-[0.25em] text-[#C9C3F0]">
+//                 Practical solutions for real problems
+//               </p>
+
+//               <h1 className="max-w-3xl text-[clamp(3.2rem,7.5vw,6.8rem)] font-black leading-[0.88] tracking-[-0.07em]">
+//                 Find the
+//                 <span className="block text-white/55">right response.</span>
+//               </h1>
+
+//               <p className="mt-7 max-w-lg text-base leading-8 text-white/75">
+//                 From insects and rodents to bird management and property
+//                 proofing — explore the services available across Brighton and
+//                 nearby areas.
+//               </p>
+
+//               <div className="mt-9 flex flex-wrap gap-4">
+//                 <button
+//                   type="button"
+//                   onClick={goToContact}
+//                   className="group inline-flex min-h-[54px] items-center gap-5 rounded-full bg-white px-6 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-[#51478F] transition hover:bg-[#E9E5FF]"
+//                 >
+//                   Discuss a problem
+//                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6055A6] text-white transition group-hover:translate-x-0.5">
+//                     <ArrowRight size={16} />
+//                   </span>
+//                 </button>
+
+//                 <a
+//                   href={`tel:${LOCAL.phoneTel}`}
+//                   className="inline-flex min-h-[54px] items-center gap-3 rounded-full border border-white/35 px-6 text-[11px] font-black uppercase tracking-[0.12em] transition hover:bg-white/10"
+//                 >
+//                   <Phone size={15} />
+//                   {LOCAL.phoneDisplay}
+//                 </a>
+//               </div>
+//             </div>
+
+//             <div
+//               className="relative overflow-hidden bg-white/10 p-7 backdrop-blur-md sm:p-8"
+//               style={{
+//                 clipPath: "polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%)",
+//               }}
+//             >
+//               <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
+//                 Coverage
+//               </span>
+//               <p className="mt-3 text-2xl font-black tracking-[-0.04em]">
+//                 Brighton & nearby
+//               </p>
+//               <div className="mt-6 space-y-3 border-t border-white/20 pt-5 text-sm">
+//                 <div className="flex justify-between">
+//                   <span className="text-white/55">Categories</span>
+//                   <span className="font-bold">4</span>
+//                 </div>
+//                 <div className="flex justify-between">
+//                   <span className="text-white/55">Services</span>
+//                   <span className="font-bold">{SERVICES.length}</span>
+//                 </div>
+//                 <div className="flex justify-between">
+//                   <span className="text-white/55">Focus</span>
+//                   <span className="font-bold">Homes & commercial</span>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== INTRO + FILTERS ========== */}
+//       <section className="relative py-16 sm:py-20 lg:py-24">
+//         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+//           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+//             <div>
+//               <div className="flex items-center gap-3">
+//                 <span className="h-px w-9 bg-[#6055A6]" />
+//                 <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#6055A6]">
+//                   The Brighton service directory
+//                 </span>
+//               </div>
+
+//               <h2 className="mt-6 max-w-[760px] text-[clamp(2.6rem,5.8vw,5.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 Different signs.
+//                 <span className="block text-[#6055A6]">
+//                   Different solutions.
+//                 </span>
+//               </h2>
+//             </div>
+
+//             <div className="max-w-[480px] border-l-2 border-[#A59ED8] pl-5 sm:pl-7">
+//               <p className="text-[13px] leading-7 text-[#77737C]">
+//                 Explore the services available from {LOCAL.company}. From
+//                 insects and rodents to bird management and property proofing,
+//                 find information relevant to your home or business.
+//               </p>
+
+//               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
+//                 {["Residential", "Commercial", "Prevention"].map((item) => (
+//                   <span
+//                     key={item}
+//                     className="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.1em]"
+//                   >
+//                     <CircleCheck size={14} className="text-[#6055A6]" />
+//                     {item}
+//                   </span>
+//                 ))}
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Filter bar */}
+//           <div className="mt-12 rounded-2xl border border-[#E7E4ED] bg-white p-5 sm:mt-14 sm:p-6">
+//             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+//               <div className="flex items-center gap-3">
+//                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EDF9] text-[#6055A6]">
+//                   <Search size={18} />
+//                 </span>
+//                 <div>
+//                   <p className="text-[11px] font-black uppercase tracking-[0.12em]">
+//                     Browse by category
+//                   </p>
+//                   <p className="mt-0.5 text-[11px] text-[#77737C]">
+//                     {filteredServices.length} services displayed
+//                   </p>
+//                 </div>
+//               </div>
+
+//               <div className="flex flex-wrap gap-2">
+//                 {CATEGORIES.map((category) => {
+//                   const active = selectedCategory === category;
+//                   return (
+//                     <button
+//                       key={category}
+//                       type="button"
+//                       aria-pressed={active}
+//                       onClick={() => setSelectedCategory(category)}
+//                       className={`rounded-full px-4 py-2.5 text-[9px] font-black uppercase tracking-[0.08em] transition sm:px-5 ${
+//                         active
+//                           ? "bg-[#6055A6] text-white"
+//                           : "border border-[#E7E4ED] bg-white text-[#77737C] hover:border-[#6055A6] hover:text-[#6055A6]"
+//                       }`}
+//                     >
+//                       {category}
+//                     </button>
+//                   );
+//                 })}
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== SERVICE DIRECTORY ========== */}
+//       <section id="services-list" className="bg-white py-16 sm:py-20 lg:py-24">
+//         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+//           <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#E7E4ED] pb-6">
+//             <div>
+//               <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#6055A6]">
+//                 Find the right service
+//               </span>
+//               <h2 className="mt-3 text-[clamp(2.2rem,4.5vw,4.2rem)] font-black leading-[0.92] tracking-[-0.05em]">
+//                 Explore the directory.
+//               </h2>
+//             </div>
+//             <span className="text-[11px] font-black tabular-nums text-[#77737C]">
+//               {String(filteredServices.length).padStart(2, "0")} SERVICES
+//             </span>
+//           </div>
+
+//           <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
+//             {filteredServices.map((service, index) => (
+//               <ServiceModule
+//                 key={service.number}
+//                 service={service}
+//                 index={index}
+//                 onSelect={handleServiceNavigation}
+//               />
+//             ))}
+//           </div>
+
+//           {selectedCategory !== "All" && (
+//             <div className="mt-14 text-center">
+//               <button
+//                 type="button"
+//                 onClick={() => setSelectedCategory("All")}
+//                 className="inline-flex items-center gap-3 rounded-full border border-[#E7E4ED] px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.12em] transition hover:border-[#6055A6] hover:text-[#6055A6]"
+//               >
+//                 View all services
+//                 <ArrowRight size={14} />
+//               </button>
+//             </div>
+//           )}
+//         </div>
+//       </section>
+
+//       {/* ========== HOW TO GET STARTED ========== */}
+//       <section className="relative overflow-hidden bg-[#24212D] text-white">
+//         <div
+//           className="pointer-events-none absolute -right-20 top-0 h-[400px] w-[400px] opacity-20"
+//           style={{
+//             clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+//             background: "linear-gradient(135deg, #A59ED8, transparent)",
+//           }}
+//         />
+
+//         <div className="relative mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+//           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+//             <div>
+//               <div className="flex items-center gap-3">
+//                 <Sparkles size={15} className="text-[#A59ED8]" />
+//                 <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#A59ED8]">
+//                   A straightforward starting point
+//                 </span>
+//               </div>
+
+//               <h2 className="mt-6 max-w-[480px] text-[clamp(2.5rem,5vw,4.6rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 Start with
+//                 <span className="block text-[#A59ED8]">what you notice.</span>
+//               </h2>
+
+//               <p className="mt-5 max-w-[400px] text-[13px] leading-7 text-white/55">
+//                 You do not need to identify the pest yourself. Explain what
+//                 you have seen, where it is happening and what type of property
+//                 is involved.
+//               </p>
+
+//               <button
+//                 type="button"
+//                 onClick={goToContact}
+//                 className="group mt-8 inline-flex min-h-[52px] items-center gap-5 rounded-full bg-[#6055A6] px-6 text-[11px] font-black uppercase tracking-[0.13em] transition hover:bg-[#51478F]"
+//               >
+//                 Discuss the problem
+//                 <ArrowRight
+//                   size={15}
+//                   className="transition-transform group-hover:translate-x-1"
+//                 />
+//               </button>
+//             </div>
+
+//             <div className="grid border-t border-white/15 sm:grid-cols-2">
+//               {APPROACH.map((step) => (
+//                 <div
+//                   key={step.number}
+//                   className="border-b border-white/15 py-6 sm:px-5 sm:py-7"
+//                 >
+//                   <span className="text-[10px] font-black tracking-[0.18em] text-[#A59ED8]">
+//                     {step.number}
+//                   </span>
+//                   <h3 className="mt-3 text-xl font-black leading-tight tracking-[-0.03em]">
+//                     {step.title}
+//                   </h3>
+//                   <p className="mt-2 max-w-[300px] text-[12px] leading-6 text-white/50">
+//                     {step.text}
+//                   </p>
+//                 </div>
+//               ))}
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== PROPERTY TYPES ========== */}
+//       <section className="bg-[#F7F6FA] py-16 sm:py-20 lg:py-24">
+//         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
+//           <div className="grid gap-7 lg:grid-cols-[1fr_0.75fr] lg:items-end lg:gap-14">
+//             <div>
+//               <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#6055A6]">
+//                 Different environments
+//               </span>
+//               <h2 className="mt-5 max-w-[700px] text-[clamp(2.4rem,5vw,4.6rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 Every property
+//                 <span className="block text-[#6055A6]">
+//                   has its own needs.
+//                 </span>
+//               </h2>
+//             </div>
+//             <p className="max-w-[440px] text-[13px] leading-7 text-[#77737C]">
+//               Property use, access points and surrounding conditions can all
+//               affect how pest activity should be assessed.
+//             </p>
+//           </div>
+
+//           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+//             {PROPERTIES.map((item, index) => {
+//               const Icon = item.icon;
+//               return (
+//                 <article
+//                   key={item.number}
+//                   className={`group relative min-h-[220px] overflow-hidden p-6 transition duration-300 hover:-translate-y-1 sm:p-7 ${
+//                     index === 0
+//                       ? "rounded-t-[60px] bg-[#6055A6] text-white"
+//                       : index === 1
+//                       ? "rounded-br-[55px] bg-white"
+//                       : index === 2
+//                       ? "rounded-tl-[55px] bg-[#EAE6F5]"
+//                       : "rounded-2xl bg-[#24212D] text-white"
+//                   }`}
+//                 >
+//                   <div className="flex items-center justify-between">
+//                     <Icon
+//                       size={22}
+//                       className={
+//                         index === 0 || index === 3
+//                           ? "text-[#D8D2F3]"
+//                           : "text-[#6055A6]"
+//                       }
+//                     />
+//                     <span
+//                       className={`text-[10px] font-black tracking-[0.18em] ${
+//                         index === 0 || index === 3
+//                           ? "text-white/40"
+//                           : "text-[#24212D]/30"
+//                       }`}
+//                     >
+//                       {item.number}
+//                     </span>
+//                   </div>
+
+//                   <h3 className="mt-8 text-lg font-black tracking-[-0.03em]">
+//                     {item.title}
+//                   </h3>
+//                   <p
+//                     className={`mt-2 text-[12px] leading-6 ${
+//                       index === 0 || index === 3
+//                         ? "text-white/60"
+//                         : "text-[#77737C]"
+//                     }`}
+//                   >
+//                     {item.text}
+//                   </p>
+
+//                   <div className="mt-5 h-px w-10 bg-[#A59ED8] transition-all duration-500 group-hover:w-full" />
+//                 </article>
+//               );
+//             })}
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== LOCAL CONTACT ========== */}
+//       <section className="relative overflow-hidden bg-[#6055A6] text-white">
+//         <div
+//           className="pointer-events-none absolute -right-16 -top-16 h-[360px] w-[360px] opacity-20"
+//           style={{
+//             clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+//             background: "linear-gradient(135deg, white, transparent)",
+//           }}
+//         />
+
+//         <div className="relative mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+//           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
+//             <div>
+//               <div className="flex items-center gap-3">
+//                 <MapPin size={15} className="text-[#D8D2F3]" />
+//                 <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white/70">
+//                   Brighton · Nearby areas
+//                 </span>
+//               </div>
+
+//               <h2 className="mt-6 max-w-[700px] text-[clamp(2.5rem,5.5vw,5rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 Local service.
+//                 <span className="block text-[#24212D]">
+//                   Clear next steps.
+//                 </span>
+//               </h2>
+
+//               <p className="mt-5 max-w-[480px] text-[13px] leading-7 text-white/75">
+//                 {LOCAL.company} provides pest-control services for homes,
+//                 managed properties and businesses in Brighton and nearby
+//                 areas.
+//               </p>
+
+//               <button
+//                 type="button"
+//                 onClick={goToContact}
+//                 className="group mt-8 inline-flex min-h-[52px] items-center gap-5 rounded-full bg-[#24212D] px-6 text-[11px] font-black uppercase tracking-[0.13em] transition hover:bg-[#15131A]"
+//               >
+//                 Contact SuperGuard
+//                 <ArrowRight
+//                   size={15}
+//                   className="transition-transform group-hover:translate-x-1"
+//                 />
+//               </button>
+//             </div>
+
+//             <div
+//               className="bg-[#51478F] px-6 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12"
+//               style={{
+//                 clipPath: "polygon(0 0, 100% 0, 100% 92%, 90% 100%, 0 100%)",
+//               }}
+//             >
+//               <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
+//                 Local address
+//               </span>
+//               <p className="mt-3 max-w-[380px] text-xl font-black leading-tight tracking-[-0.03em] sm:text-2xl">
+//                 {LOCAL.address}
+//               </p>
+
+//               <div className="mt-6 border-t border-white/20 pt-5">
+//                 <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
+//                   Speak to the team
+//                 </span>
+//                 <a
+//                   href={`tel:${LOCAL.phoneTel}`}
+//                   className="mt-2 flex flex-wrap items-center gap-3 text-lg font-black transition hover:text-[#D8D2F3] sm:text-xl"
+//                 >
+//                   <Phone size={18} />
+//                   {LOCAL.phoneDisplay}
+//                   <ArrowUpRight size={15} />
+//                 </a>
+//               </div>
+
+//               <div className="mt-6 border-t border-white/15 pt-5">
+//                 <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
+//                   Service coverage
+//                 </span>
+//                 <p className="mt-1 text-[13px] font-bold leading-6">
+//                   Brighton and nearby areas
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== FINAL CTA ========== */}
+//       <section className="bg-white px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+//         <div className="mx-auto max-w-[1400px]">
+//           <div
+//             className="relative overflow-hidden bg-[#24212D] px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14 lg:py-16"
+//             style={{
+//               clipPath: "polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%)",
+//             }}
+//           >
+//             <div
+//               className="pointer-events-none absolute -right-16 -top-16 h-[320px] w-[320px] opacity-20"
+//               style={{
+//                 background:
+//                   "radial-gradient(circle, #A59ED8 0%, transparent 70%)",
+//               }}
+//             />
+
+//             <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
+//               <div>
+//                 <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#A59ED8]">
+//                   {LOCAL.shortName}
+//                 </span>
+
+//                 <h2 className="mt-5 max-w-[700px] text-[clamp(2.3rem,5vw,4.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                   Not sure which service?
+//                   <span className="block text-[#A59ED8]">
+//                     Let's start there.
+//                   </span>
+//                 </h2>
+
+//                 <p className="mt-5 max-w-[480px] text-[13px] leading-7 text-white/55">
+//                   Tell us what you have noticed, where the activity is
+//                   happening and what type of property is involved.
+//                 </p>
+//               </div>
+
+//               <div className="flex flex-col gap-3">
+//                 <button
+//                   type="button"
+//                   onClick={goToContact}
+//                   className="group flex min-h-[52px] items-center justify-between gap-6 rounded-full bg-[#6055A6] px-6 text-[11px] font-black uppercase tracking-[0.13em] transition hover:bg-[#51478F]"
+//                 >
+//                   Contact the team
+//                   <ArrowRight
+//                     size={15}
+//                     className="transition-transform group-hover:translate-x-1"
+//                   />
+//                 </button>
+
+//                 <a
+//                   href={`tel:${LOCAL.phoneTel}`}
+//                   className="flex min-h-[52px] items-center justify-between gap-4 rounded-full border border-white/20 px-5 text-[11px] font-black transition hover:border-[#A59ED8] hover:text-[#A59ED8]"
+//                 >
+//                   <span className="flex items-center gap-3">
+//                     <Phone size={14} />
+//                     {LOCAL.phoneDisplay}
+//                   </span>
+//                   <ArrowUpRight size={14} />
+//                 </a>
+//               </div>
+//             </div>
+
+//             <div className="relative mt-10 flex flex-col gap-2 border-t border-white/15 pt-5 text-[9px] font-bold uppercase tracking-[0.12em] text-white/45 sm:flex-row sm:justify-between">
+//               <span>{LOCAL.company}</span>
+//               <span>Brighton · Nearby areas</span>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+//     </div>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { useState } from "react";
+// import { Link } from "react-router-dom";
+// import {
+//   getServicePath,
+//   serviceSections,
+//   servicesBySection,
+// } from "../data/services.js";
+
+// const modes = {
+//   residential: {
+//     label: "Residential",
+//     premise: "Homes & flats",
+//     heading: "What’s happening at home?",
+//     summary:
+//       "From scratching behind kitchen units to signs around a mattress. Find help with the pest you’re dealing with.",
+//     action: "Explore residential services",
+//     image: "/images/services-residential-london.webp",
+//     imageAlt: "Superguard technician inspecting an entry point at a London home",
+//     featured: ["mice-control", "bed-bug-treatment", "wasp-nest-treatment"],
+//   },
+//   commercial: {
+//     label: "Commercial",
+//     premise: "Businesses & managed properties",
+//     heading: "What kind of premises do you manage?",
+//     summary:
+//       "Find pest control for offices, restaurants, hotels, warehouses and other London business premises.",
+//     action: "Explore commercial services",
+//     image: "/images/services-commercial-london.webp",
+//     imageAlt: "Superguard technician checking a pest monitoring point at a London business",
+//     featured: [
+//       "office-pest-control",
+//       "restaurant-pest-control",
+//       "warehouse-pest-control",
+//     ],
+//   },
+// };
+
+// function Building({ type, onSelect }) {
+//   return (
+//     <div className={`sgs-building sgs-${type}`}>
+//       <div className="sgs-wall sgs-front">
+//         <div className="sgs-windows">
+//           {Array.from({ length: type === "home" ? 4 : 9 }, (_, index) => (
+//             <i key={index} />
+//           ))}
+//         </div>
+//       </div>
+//       <div className="sgs-wall sgs-side" />
+//       <div className="sgs-wall sgs-roof" />
+//       <div className="sgs-wall sgs-back" />
+//       <div className="sgs-wall sgs-other-side" />
+//       <button
+//         type="button"
+//         className="sgs-building-label"
+//         tabIndex={-1}
+//         aria-hidden="true"
+//         onClick={onSelect}
+//       >
+//         {type === "home" ? "Residential" : "Commercial"}
+//       </button>
+//     </div>
+//   );
+// }
+
+// function ServiceIndex({ section }) {
+//   return (
+//     <section className="sgs-index-column" aria-labelledby={`sgs-index-${section}`}>
+//       <div className="sgs-index-heading">
+//         <h3 id={`sgs-index-${section}`}>{modes[section].label}</h3>
+//         <Link to={serviceSections[section].path}>View all</Link>
+//       </div>
+//       <ul>
+//         {servicesBySection[section].map(({ name, slug }) => (
+//           <li key={slug}>
+//             <Link to={getServicePath(section, slug)}>{name}</Link>
+//           </li>
+//         ))}
+//       </ul>
+//     </section>
+//   );
+// }
+
+// export default function Services() {
+//   const [section, setSection] = useState("residential");
+//   const [missingImages, setMissingImages] = useState({});
+//   const mode = modes[section];
+//   const featured = servicesBySection[section].filter(({ slug }) =>
+//     mode.featured.includes(slug),
+//   );
+
+//   return (
+//     <main className="sgs">
+//       <style>{`
+//         .sgs {
+//           --ink: #221530;
+//           --plum: #371B4F;
+//           --violet: #6055A6;
+//           color: white;
+//           background: var(--ink);
+//         }
+
+//         .sgs a { color: inherit; text-decoration: none; }
+//         .sgs :is(a, button):focus-visible {
+//           outline: 2px solid white;
+//           outline-offset: 4px;
+//         }
+//         .sgs-wrap { width: min(calc(100% - 40px), 1440px); margin-inline: auto; }
+//         .sgs-hero { padding-block: clamp(36px, 6vw, 85px); }
+//         .sgs-intro { max-width: 840px; margin-bottom: 32px; }
+//         .sgs h1, .sgs h2, .sgs h3, .sgs p { margin: 0; }
+//         .sgs h1, .sgs h2 {
+//           font-weight: 780;
+//           letter-spacing: -.065em;
+//           line-height: .99;
+//           text-wrap: balance;
+//         }
+//         .sgs h1 { font-size: clamp(3rem, 8vw, 7.75rem); }
+//         .sgs h2 { font-size: clamp(2.1rem, 4.1vw, 4.5rem); }
+//         .sgs-intro p, .sgs-summary {
+//           max-width: 61ch;
+//           margin-top: 14px !important;
+//           color: #ffffffe0;
+//           line-height: 1.6;
+//         }
+
+//         .sgs-experience {
+//           display: grid;
+//           grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+//           border: 1px solid #ffffff36;
+//           background: var(--plum);
+//         }
+//         .sgs-visual {
+//           position: relative;
+//           min-height: 445px;
+//           overflow: hidden;
+//           isolation: isolate;
+//           background:
+//             radial-gradient(ellipse at 55% 42%, #6055A6 0%, #371B4F 55%, #221530 86%);
+//         }
+//         .sgs-camera {
+//           position: absolute;
+//           inset: 0;
+//           perspective: 900px;
+//           perspective-origin: 50% 40%;
+//         }
+//         .sgs-world {
+//           position: absolute;
+//           left: 50%;
+//           top: 68%;
+//           width: 0;
+//           height: 0;
+//           transform-style: preserve-3d;
+//           transform: rotateX(-10deg) rotateY(-26deg);
+//           transition: transform 850ms cubic-bezier(.2,.75,.25,1);
+//         }
+//         [data-mode="commercial"] .sgs-world {
+//           transform: rotateX(-10deg) rotateY(31deg) translateX(-18px);
+//         }
+//         .sgs-floor {
+//           position: absolute;
+//           width: 540px;
+//           height: 420px;
+//           left: -270px;
+//           top: -210px;
+//           transform: rotateX(90deg);
+//           border: 1px solid #ffffff55;
+//           background:
+//             repeating-linear-gradient(0deg, transparent 0 39px, #ffffff22 40px 41px),
+//             repeating-linear-gradient(90deg, transparent 0 39px, #ffffff22 40px 41px),
+//             #221530;
+//           box-shadow: 0 0 65px #221530a0;
+//         }
+//         .sgs-building {
+//           position: absolute;
+//           width: var(--width);
+//           height: var(--height);
+//           left: calc(var(--width) / -2);
+//           bottom: 0;
+//           transform-style: preserve-3d;
+//         }
+//         .sgs-home {
+//           --width: 132px;
+//           --height: 146px;
+//           --depth: 98px;
+//           --x: -104px;
+//           --z: 34px;
+//         }
+//         .sgs-business {
+//           --width: 166px;
+//           --height: 194px;
+//           --depth: 120px;
+//           --x: 111px;
+//           --z: -26px;
+//         }
+//         .sgs-building {
+//           transform: translate3d(var(--x), 0, var(--z));
+//           transition: transform 850ms cubic-bezier(.2,.75,.25,1);
+//         }
+//         [data-mode="residential"] .sgs-home,
+//         [data-mode="commercial"] .sgs-business {
+//           transform: translate3d(var(--x), 0, calc(var(--z) + 38px));
+//         }
+//         .sgs-wall {
+//           position: absolute;
+//           border: 1px solid #ffffff55;
+//           backface-visibility: hidden;
+//         }
+//         .sgs-front, .sgs-back { inset: 0; }
+//         .sgs-front {
+//           display: grid;
+//           place-items: center;
+//           background: linear-gradient(135deg, #6055A6, #371B4F);
+//           transform: translateZ(calc(var(--depth) / 2));
+//         }
+//         .sgs-back {
+//           background: #371B4F;
+//           transform: rotateY(180deg) translateZ(calc(var(--depth) / 2));
+//         }
+//         .sgs-side, .sgs-other-side {
+//           width: var(--depth);
+//           height: 100%;
+//           left: calc((var(--width) - var(--depth)) / 2);
+//           background:
+//             repeating-linear-gradient(0deg, transparent 0 30px, #ffffff20 31px 32px),
+//             #371B4F;
+//         }
+//         .sgs-side { transform: rotateY(90deg) translateZ(calc(var(--width) / 2)); }
+//         .sgs-other-side { transform: rotateY(-90deg) translateZ(calc(var(--width) / 2)); }
+//         .sgs-roof {
+//           width: 100%;
+//           height: var(--depth);
+//           top: calc(var(--depth) / -2);
+//           background: linear-gradient(135deg, #6055A6, #371B4F);
+//           transform: rotateX(90deg);
+//         }
+//         .sgs-windows {
+//           display: grid;
+//           width: 75%;
+//           grid-template-columns: repeat(2, 1fr);
+//           gap: 10px;
+//         }
+//         .sgs-business .sgs-windows { grid-template-columns: repeat(3, 1fr); }
+//         .sgs-windows i {
+//           height: 25px;
+//           border: 1px solid #ffffff70;
+//           background: linear-gradient(135deg, #ffffff4f, #221530);
+//           box-shadow: inset 0 0 0 3px #22153070;
+//         }
+//         .sgs-building-label {
+//           position: absolute;
+//           left: 50%;
+//           bottom: -12px;
+//           transform: translate(-50%, 100%) translateZ(calc(var(--depth) / 2 + 3px));
+//           padding: 5px 9px;
+//           border: 1px solid #ffffff60;
+//           background: var(--ink);
+//           color: white;
+//           font: inherit;
+//           font-size: .8rem;
+//           cursor: pointer;
+//         }
+//         .sgs-controls {
+//           position: absolute;
+//           inset: auto 16px 16px;
+//           display: flex;
+//           justify-content: center;
+//           gap: 8px;
+//         }
+//         .sgs-controls button, .sgs-button {
+//           min-height: 44px;
+//           padding: 9px 14px;
+//           border: 1px solid #ffffff65;
+//           color: white;
+//           background: var(--ink);
+//           font: inherit;
+//           font-weight: 700;
+//           cursor: pointer;
+//         }
+//         .sgs-controls button[aria-pressed="true"], .sgs-button {
+//           background: var(--violet);
+//         }
+
+//         .sgs-brief {
+//           position: relative;
+//           display: grid;
+//           align-content: end;
+//           min-width: 0;
+//           min-height: 380px;
+//           padding: clamp(22px, 3vw, 42px);
+//           border-left: 1px solid #ffffff36;
+//           isolation: isolate;
+//           overflow: hidden;
+//         }
+//         .sgs-photo, .sgs-brief::after {
+//           position: absolute;
+//           inset: 0;
+//           z-index: -1;
+//           width: 100%;
+//           height: 100%;
+//           object-fit: cover;
+//         }
+//         .sgs-brief::after {
+//           content: "";
+//           background: linear-gradient(180deg, #22153042 0%, #221530e8 68%);
+//         }
+//         .sgs-brief h2 { margin-top: 9px; }
+//         .sgs-premise { font-size: .9rem; font-weight: 750; }
+//         .sgs-featured {
+//           display: flex;
+//           gap: 8px 14px;
+//           flex-wrap: wrap;
+//           list-style: none;
+//           margin: 17px 0 20px;
+//           padding: 0;
+//           font-size: .9rem;
+//         }
+//         .sgs-featured a, .sgs-index-heading a {
+//           text-decoration: underline;
+//           text-underline-offset: 4px;
+//         }
+//         .sgs-button { display: inline-flex; align-items: center; width: fit-content; }
+//         .sgs-button:hover { background: var(--plum); }
+
+//         .sgs-directory {
+//           border-top: 1px solid #ffffff35;
+//           padding-block: clamp(40px, 7vw, 86px);
+//         }
+//         .sgs-index {
+//           display: grid;
+//           grid-template-columns: repeat(2, minmax(0, 1fr));
+//           gap: clamp(24px, 5vw, 70px);
+//           margin-top: 26px;
+//         }
+//         .sgs-index-heading {
+//           display: flex;
+//           justify-content: space-between;
+//           align-items: baseline;
+//           gap: 12px;
+//           padding-bottom: 10px;
+//         }
+//         .sgs-index-heading h3 { font-size: 1.25rem; font-weight: 750; }
+//         .sgs-index ul { list-style: none; padding: 0; margin: 0; }
+//         .sgs-index li { border-top: 1px solid #ffffff35; }
+//         .sgs-index li a { display: block; padding: 10px 0; }
+//         .sgs-index li a:hover { text-decoration: underline; }
+//         .sgs-contact { padding-top: 28px; }
+
+//         @media (max-width: 850px) {
+//           .sgs-experience { grid-template-columns: 1fr; }
+//           .sgs-brief { border-left: 0; border-top: 1px solid #ffffff36; }
+//         }
+//         @media (max-width: 540px) {
+//           .sgs-visual { min-height: 325px; }
+//           .sgs-camera { scale: .72; }
+//           .sgs-index { grid-template-columns: 1fr; }
+//         }
+//         @media (prefers-reduced-motion: reduce) {
+//           .sgs-world, .sgs-building { transition: none; }
+//         }
+//       `}</style>
+
+//       <section className="sgs-wrap sgs-hero" aria-labelledby="sgs-title">
+//         <div className="sgs-intro">
+//           <h1 id="sgs-title">Pest control services in London</h1>
+//           <p>
+//             Superguard Pest Control UK provides inspections, treatment and
+//             proofing for homes and businesses across London.
+//           </p>
+//         </div>
+
+//         <div className="sgs-experience" data-mode={section}>
+//           <div className="sgs-visual">
+//             <div className="sgs-camera" aria-hidden="true">
+//               <div className="sgs-world">
+//                 <div className="sgs-floor" />
+//                 <Building type="home" onSelect={() => setSection("residential")} />
+//                 <Building type="business" onSelect={() => setSection("commercial")} />
+//               </div>
+//             </div>
+
+//             <div className="sgs-controls" role="group" aria-label="Choose your property type">
+//               {Object.entries(modes).map(([key, item]) => (
+//                 <button
+//                   key={key}
+//                   type="button"
+//                   aria-pressed={section === key}
+//                   aria-controls="sgs-property-brief"
+//                   onClick={() => setSection(key)}
+//                 >
+//                   {item.label}
+//                 </button>
+//               ))}
+//             </div>
+//           </div>
+
+//           <div id="sgs-property-brief" className="sgs-brief">
+//             {!missingImages[mode.image] && (
+//               <img
+//                 key={mode.image}
+//                 className="sgs-photo"
+//                 src={mode.image}
+//                 alt={mode.imageAlt}
+//                 width="1280"
+//                 height="960"
+//                 decoding="async"
+//                 onError={() =>
+//                   setMissingImages((current) => ({
+//                     ...current,
+//                     [mode.image]: true,
+//                   }))
+//                 }
+//               />
+//             )}
+
+//             <div aria-live="polite">
+//               <p className="sgs-premise">{mode.premise}</p>
+//               <h2>{mode.heading}</h2>
+//               <p className="sgs-summary">{mode.summary}</p>
+//             </div>
+
+//             <ul className="sgs-featured">
+//               {featured.map(({ name, slug }) => (
+//                 <li key={slug}>
+//                   <Link to={getServicePath(section, slug)}>{name}</Link>
+//                 </li>
+//               ))}
+//             </ul>
+
+//             <Link className="sgs-button" to={serviceSections[section].path}>
+//               {mode.action}
+//             </Link>
+//           </div>
+//         </div>
+//       </section>
+
+//       <section className="sgs-wrap sgs-directory" aria-labelledby="sgs-directory-title">
+//         <h2 id="sgs-directory-title">Find the service you need</h2>
+//         <div className="sgs-index">
+//           <ServiceIndex section="residential" />
+//           <ServiceIndex section="commercial" />
+//         </div>
+//         <div className="sgs-contact">
+//           <Link to="/contact-us/" className="sgs-button">Send an enquiry</Link>
+//         </div>
+//       </section>
+//     </main>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useState } from "react";
+import { ArrowDown, ArrowUpRight, Building2, House, MapPin, Phone, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { getServicePath, serviceSections, servicesBySection } from "../data/services.js";
+
+const ORIGIN = "https://superguardpestcontrol.uk";
+const COMPANY = "Superguard Pest Control UK";
+const PHONE = "07448 701144";
+const CALL = "tel:+447448701144";
+
+export const servicesMetadata = {
+  path: "/services/",
+  title: "Pest Control Services in London | Superguard Pest Control UK",
+  description: "Explore residential and commercial pest control across London. Find rodent control, bed bug treatment, bird proofing and pest management for businesses.",
 };
 
-const CATEGORIES = [
-  "All",
-  "Insects",
-  "Rodents & Wildlife",
-  "Birds & Prevention",
-];
-
-const SERVICES = [
+const sections = [
   {
-    number: "01",
-    cat: "Insects",
-    shortTitle: "Ant Control",
-    title: `Ant Control ${LOCAL.area}`,
-    image: "/images/ants.webp",
-    eyebrow: "INSECT MANAGEMENT",
-    intro:
-      "Understand where ant trails develop and investigate the access points and conditions that may be contributing to recurring activity.",
-    signs: ["Visible ant trails", "Repeated sightings", "Activity near food"],
-    areas: ["Kitchens", "Entrances", "Food storage"],
-    focus: "Trails & access points",
+    id: "residential",
+    heading: "Residential pest control",
+    subtitle: "Houses, flats and rented properties",
+    description: "Tell us where you’ve noticed activity, from scratching behind kitchen units to signs around a mattress or a suspected nest near the roofline.",
+    image: "/images/services-residential-london.webp",
+    alt: "Superguard technician inspecting an entry point at a London home",
+    featured: ["mice-control", "rat-control", "bed-bug-treatment", "cockroach-control"],
+    Icon: House,
   },
   {
-    number: "02",
-    cat: "Insects",
-    shortTitle: "Bed Bug Treatment",
-    title: `Bed Bug Treatment ${LOCAL.area}`,
-    image: "/images/bedbugs.webp",
-    eyebrow: "SLEEPING AREAS",
-    intro:
-      "Bed bugs can remain concealed around beds and furniture. An appropriate assessment helps establish the extent of activity and areas requiring attention.",
-    signs: ["Small spotting", "Live sightings", "Bed-frame activity"],
-    areas: ["Bedrooms", "Bed frames", "Upholstery"],
-    focus: "Harbourage & assessment",
-  },
-  {
-    number: "03",
-    cat: "Insects",
-    shortTitle: "Carpet Moth Treatment",
-    title: `Carpet Moth Treatment ${LOCAL.area}`,
-    image: "/images/moths.webp",
-    eyebrow: "FABRIC PROTECTION",
-    intro:
-      "Moth larvae can damage natural fibres and soft furnishings. Identifying affected fabrics and surrounding areas helps inform the next step.",
-    signs: ["Fabric damage", "Larvae or cases", "Adult moth sightings"],
-    areas: ["Carpets", "Rugs", "Wardrobes"],
-    focus: "Fibres & affected areas",
-  },
-  {
-    number: "04",
-    cat: "Insects",
-    shortTitle: "Carpet Beetle Control",
-    title: `Carpet Beetle Control ${LOCAL.area}`,
-    image: "/images/beetle.webp",
-    eyebrow: "FABRIC PESTS",
-    intro:
-      "Carpet beetles and larvae may go unnoticed around floor edges and stored fabrics. Investigation helps identify where activity is concentrated.",
-    signs: ["Larval activity", "Fabric damage", "Beetle sightings"],
-    areas: ["Carpets", "Skirting boards", "Stored fabrics"],
-    focus: "Larvae & fabric exposure",
-  },
-  {
-    number: "05",
-    cat: "Insects",
-    shortTitle: "Cockroach Control",
-    title: `Cockroach Control ${LOCAL.area}`,
-    image: "/images/cockroach.webp",
-    eyebrow: "INSECT MANAGEMENT",
-    intro:
-      "Cockroaches often shelter in warm, concealed spaces. Kitchen fittings, appliances and service openings can provide important clues.",
-    signs: ["Live sightings", "Droppings", "Appliance activity"],
-    areas: ["Kitchens", "Utility rooms", "Service spaces"],
-    focus: "Harbourage & activity",
-  },
-  {
-    number: "06",
-    cat: "Rodents & Wildlife",
-    shortTitle: "Rats & Mice Control",
-    title: `Rats & Mice Control ${LOCAL.area}`,
-    image: "/images/rodents.webp",
-    eyebrow: "RODENT MANAGEMENT",
-    intro:
-      "Rodent sightings can point to wider movement around a property. Assessment considers activity, potential entry routes and concealed harbourage.",
-    signs: ["Droppings", "Scratching sounds", "Gnawing marks"],
-    areas: ["Kitchens", "Lofts", "Service voids"],
-    focus: "Movement & entry routes",
-  },
-  {
-    number: "07",
-    cat: "Insects",
-    shortTitle: "Flea Treatment",
-    title: `Flea Treatment ${LOCAL.area}`,
-    image: "/images/flea.webp",
-    eyebrow: "BITING INSECTS",
-    intro:
-      "Fleas may persist around flooring, carpets and upholstery. Identifying affected rooms and relevant pet areas helps inform treatment planning.",
-    signs: ["Repeated bites", "Flea sightings", "Pet-area activity"],
-    areas: ["Carpets", "Upholstery", "Flooring"],
-    focus: "Affected rooms & surfaces",
-  },
-  {
-    number: "08",
-    cat: "Insects",
-    shortTitle: "Wasp Nest Control",
-    title: `Wasp Nest Control ${LOCAL.area}`,
-    image: "/images/wasps.webp",
-    eyebrow: "STINGING INSECTS",
-    intro:
-      "Concentrated wasp activity can indicate a nest in a sheltered location. Identifying the location helps determine an appropriate response.",
-    signs: ["Repeated wasp movement", "Concentrated activity", "Visible nest"],
-    areas: ["Roof spaces", "Wall cavities", "Sheds"],
-    focus: "Nest location & activity",
-  },
-  {
-    number: "09",
-    cat: "Insects",
-    shortTitle: "Bee Activity Support",
-    title: `Bee Activity Support ${LOCAL.area}`,
-    image: "/images/bee.webp",
-    eyebrow: "RESPONSIBLE IDENTIFICATION",
-    intro:
-      "Bee activity should be assessed carefully before any action is considered. Species, location and behaviour can help establish the appropriate next step.",
-    signs: ["Repeated bee movement", "Entry into a structure", "Concentrated activity"],
-    areas: ["Roof areas", "Walls", "External entrances"],
-    focus: "Identification & location",
-  },
-  {
-    number: "10",
-    cat: "Rodents & Wildlife",
-    shortTitle: "Squirrel Control",
-    title: `Squirrel Control ${LOCAL.area}`,
-    image: "/images/squirrel.webp",
-    eyebrow: "WILDLIFE MANAGEMENT",
-    intro:
-      "Movement and noises in roof spaces may indicate squirrel activity. Assessment helps investigate access routes and potential damage.",
-    signs: ["Loft noises", "Ceiling movement", "Gnawing damage"],
-    areas: ["Lofts", "Roof spaces", "External access"],
-    focus: "Roof access & movement",
-  },
-  {
-    number: "11",
-    cat: "Birds & Prevention",
-    shortTitle: "Property Proofing",
-    title: `Property Proofing ${LOCAL.area}`,
-    image: "/images/hygene.webp",
-    eyebrow: "LONG-TERM PREVENTION",
-    intro:
-      "Suitable proofing can help reduce pest access where gaps and structural openings contribute to recurring activity.",
-    signs: ["Visible gaps", "Repeated access", "Damage near openings"],
-    areas: ["Rooflines", "Vents", "Service openings"],
-    focus: "Access reduction",
-  },
-  {
-    number: "12",
-    cat: "Birds & Prevention",
-    shortTitle: "Bird Control",
-    title: `Bird Control ${LOCAL.area}`,
-    image: "/images/birds.webp",
-    eyebrow: "BIRD MANAGEMENT",
-    intro:
-      "Persistent bird activity can affect roofs, ledges and balconies. The building layout and nesting locations help determine suitable management options.",
-    signs: ["Repeated landing", "Nesting activity", "Droppings on surfaces"],
-    areas: ["Roofs", "Ledges", "Balconies"],
-    focus: "Landing & nesting areas",
+    id: "commercial",
+    heading: "Commercial pest control",
+    subtitle: "Businesses and managed premises",
+    description: "Plan inspections around trading hours, deliveries and site access. Discuss an active pest issue or an ongoing programme for one or several London sites.",
+    image: "/images/services-commercial-london.webp",
+    alt: "Superguard technician checking a pest monitoring point at a London business",
+    featured: ["restaurant-pest-control", "office-pest-control", "warehouse-pest-control", "pest-management-contracts"],
+    Icon: Building2,
   },
 ];
 
-const APPROACH = [
-  {
-    number: "01",
-    title: "Describe the signs",
-    text: "Share the sightings, sounds, damage or unusual activity you have noticed.",
-  },
-  {
-    number: "02",
-    title: "Understand the setting",
-    text: "The property type, affected rooms and surrounding conditions all matter.",
-  },
-  {
-    number: "03",
-    title: "Identify the service",
-    text: "Use the available information to establish which pest-control service may be appropriate.",
-  },
-  {
-    number: "04",
-    title: "Plan the next step",
-    text: "Discuss the issue with SuperGuard and establish how to proceed.",
-  },
+const questions = [
+  ["What pest control services do you offer in London?", "We provide pest inspections, treatment and proofing for London homes and businesses. Use the residential section to find help with a specific pest, or the commercial section to find support by premises type."],
+  ["Can I enquire if I’m unsure which pest it is?", "Yes. Share your full postcode, where you noticed activity and when it began. Photographs you already have, room references and previous reports can help us discuss where an inspection should start."],
+  ["What affects the cost of pest control?", "The quote depends on the issue, affected areas, access and the proposed work. Ask which areas, follow-up visits or proofing are included before agreeing the scope."],
+  ["Can you discuss ongoing commercial pest management?", "Yes. Share your premises type, site postcodes, trading hours and reporting needs. We can discuss the areas to cover, access arrangements and a suitable visit schedule."],
 ];
 
-const PROPERTIES = [
-  {
-    number: "01",
-    title: "Private homes",
-    text: "Pest-control support for houses, flats and everyday residential spaces.",
-    icon: Home,
-  },
-  {
-    number: "02",
-    title: "Commercial spaces",
-    text: "Consideration for offices, customer-facing premises and workplaces.",
-    icon: Building2,
-  },
-  {
-    number: "03",
-    title: "Managed buildings",
-    text: "Support for landlords and property managers dealing with pest concerns.",
-    icon: ShieldCheck,
-  },
-  {
-    number: "04",
-    title: "Pest prevention",
-    text: "Attention to access points and property conditions that may encourage activity.",
-    icon: ScanSearch,
-  },
-];
+const wrap = "mx-auto w-full max-w-[1460px] px-5 sm:px-10 xl:px-16";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6055A6]";
+const button = `inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-bold motion-safe:transition-colors ${focus}`;
+const title = "text-[clamp(2.2rem,5vw,4.75rem)] font-semibold leading-[.98] tracking-[-.055em] text-balance";
 
-/* Unique non-rectangular image shapes */
-const IMAGE_CLIPS = [
-  "polygon(0 0, 100% 0, 100% 88%, 85% 100%, 0 100%)",
-  "polygon(0 8%, 100% 0, 100% 100%, 0 92%)",
-  "polygon(0 0, 92% 0, 100% 15%, 100% 100%, 0 100%)",
-  "polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 12%)",
-  "polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%)",
-  "polygon(0 0, 100% 5%, 100% 100%, 0 95%)",
-];
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${ORIGIN}/services/#webpage`,
+      url: `${ORIGIN}/services/`,
+      name: servicesMetadata.title,
+      description: servicesMetadata.description,
+      inLanguage: "en-GB",
+      breadcrumb: { "@id": `${ORIGIN}/services/#breadcrumb` },
+      mainEntity: sections.map(({ id, heading }) => ({
+        "@type": "ItemList",
+        name: heading,
+        itemListElement: servicesBySection[id].map(({ name, slug }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          url: ORIGIN + getServicePath(id, slug),
+        })),
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${ORIGIN}/services/#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${ORIGIN}/services/` },
+      ],
+    },
+  ],
+};
 
-function ServiceModule({ service, index, onSelect }) {
-  const reverse = index % 2 === 1;
+function SectorPhoto({ sector }) {
+  const [failed, setFailed] = useState(false);
+  const { Icon, image, alt } = sector;
+  return (
+    <div className="relative isolate min-h-52 overflow-hidden bg-[#371B4F] sm:min-h-72">
+      {failed ? (
+        <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_80%_20%,#6055A6,#371B4F_60%,#221530)] text-white/65">
+          <span className="grid size-24 place-items-center rounded-full border border-white/30 shadow-[0_0_0_26px_#ffffff10,0_0_0_52px_#ffffff08]">
+            <Icon size={42} strokeWidth={1.2} />
+          </span>
+        </div>
+      ) : (
+        <img src={image} alt={alt} width={1280} height={960} loading="lazy" decoding="async"
+          onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover" />
+      )}
+    </div>
+  );
+}
+
+function ServiceLink({ to, children }) {
+  return (
+    <Link to={to} className={`group flex min-h-12 items-center justify-between gap-3 py-2.5 text-sm font-semibold leading-snug hover:text-[#6055A6] ${focus}`}>
+      {children}
+      <ArrowUpRight size={16} className="shrink-0 text-[#6055A6] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
+    </Link>
+  );
+}
+
+function SectorCard({ sector }) {
+  const { id, heading, subtitle, description, featured } = sector;
+  const services = servicesBySection[id];
+  const popular = featured.map((slug) => services.find((service) => service.slug === slug)).filter(Boolean);
+  const other = services.filter(({ slug }) => !featured.includes(slug));
 
   return (
-    <article
-      id={`service-${service.number}`}
-      className="group min-w-0"
-    >
-      <button
-        type="button"
-        onClick={() => onSelect(service)}
-        aria-label={`Enquire about ${service.title}`}
-        className="block w-full text-left"
-      >
-        <div
-          className={`relative grid min-w-0 items-stretch gap-0 overflow-hidden border border-[#E7E4ED] bg-white transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(36,33,45,0.1)] sm:grid-cols-[0.95fr_1.05fr]`}
-        >
-          {/* Image with unique clip */}
-          <div
-            className={`relative min-h-[240px] overflow-hidden bg-[#EAE6F5] sm:min-h-[280px] ${
-              reverse ? "sm:order-2" : ""
-            }`}
-            style={{
-              clipPath: IMAGE_CLIPS[index % IMAGE_CLIPS.length],
-            }}
-          >
-            <img
-              src={service.image}
-              alt={`${service.shortTitle} in ${LOCAL.area}`}
-              loading="lazy"
-              className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-            />
+    <section id={`services-${id}`} aria-labelledby={`title-${id}`}
+      className="scroll-mt-36 overflow-hidden rounded-[1.5rem] border border-[#371B4F]/15 bg-white shadow-[0_12px_40px_#2215300c] sm:rounded-[2rem]">
+      <SectorPhoto sector={sector} />
+      <div className="p-5 sm:p-8 xl:p-10">
+        <p className="text-sm font-semibold text-[#6055A6]">{subtitle}</p>
+        <h2 id={`title-${id}`} className="mt-2 text-[clamp(1.8rem,3.5vw,3.7rem)] font-semibold leading-[1.03] tracking-[-.055em] text-balance">{heading}</h2>
+        <p className="mt-4 max-w-[54ch] leading-relaxed text-[#371B4F]">{description}</p>
 
-            <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[11px] font-black text-[#6055A6] shadow-lg">
-              {service.number}
-            </div>
-
-            <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#17151B]/70 px-3 py-1.5 text-[8px] font-black uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-              {service.cat}
-            </span>
-          </div>
-
-          {/* Content */}
-          <div
-            className={`flex flex-col justify-between p-5 sm:p-7 ${
-              reverse ? "sm:order-1" : ""
-            }`}
-          >
-            <div>
-              <span className="text-[9px] font-black uppercase tracking-[0.18em] text-[#6055A6]">
-                {service.eyebrow}
-              </span>
-
-              <h3 className="mt-3 text-[clamp(1.5rem,2.4vw,2.1rem)] font-black leading-[1.05] tracking-[-0.04em] text-[#24212D]">
-                {service.shortTitle}
-              </h3>
-
-              <p className="mt-3 text-[12px] leading-6 text-[#77737C]">
-                {service.intro}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {service.areas.map((area) => (
-                  <span
-                    key={area}
-                    className="rounded-full bg-[#F7F6FA] px-3 py-1.5 text-[9px] font-bold text-[#5F5B66]"
-                  >
-                    {area}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E7E4ED] pt-4">
-              <span className="text-[10px] font-bold text-[#77737C]">
-                {service.focus}
-              </span>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6055A6] text-white transition duration-300 group-hover:rotate-45 group-hover:bg-[#24212D]">
-                <ArrowUpRight size={16} />
-              </span>
-            </div>
-          </div>
-        </div>
-      </button>
-
-      {/* Signs row */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-        <div className="flex flex-wrap gap-x-4 gap-y-1">
-          {service.signs.map((sign) => (
-            <span
-              key={sign}
-              className="flex items-center gap-1.5 text-[10px] text-[#77737C]"
-            >
-              <Check size={12} className="text-[#6055A6]" />
-              {sign}
-            </span>
+        <ul className="mt-6 divide-y divide-[#371B4F]/15 border-y border-[#371B4F]/15">
+          {popular.map(({ name, slug }) => (
+            <li key={slug}><ServiceLink to={getServicePath(id, slug)}>{name}</ServiceLink></li>
           ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => onSelect(service)}
-          className="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.12em] text-[#6055A6] transition hover:opacity-80"
-        >
-          Discuss this service
-          <ArrowRight size={13} />
-        </button>
+        </ul>
+
+        {other.length > 0 && (
+          <details className="group mt-3">
+            <summary className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg bg-[#f5effb] px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden ${focus}`}>
+              More {id} services
+              <Plus size={17} className="shrink-0 text-[#6055A6] group-open:rotate-45 motion-safe:transition-transform" aria-hidden="true" />
+            </summary>
+            <ul className="divide-y divide-[#371B4F]/15 px-4">
+              {other.map(({ name, slug }) => (
+                <li key={slug}><ServiceLink to={getServicePath(id, slug)}>{name}</ServiceLink></li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <Link to={serviceSections[id].path} className={`${button} mt-5 bg-[#371B4F] text-white hover:bg-[#6055A6]`}>
+          View all {id} services <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
       </div>
-    </article>
+    </section>
   );
 }
 
 export default function Services() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const filteredServices = useMemo(
-    () =>
-      selectedCategory === "All"
-        ? SERVICES
-        : SERVICES.filter((service) => service.cat === selectedCategory),
-    [selectedCategory]
-  );
-
-  const goToContact = () => {
-    navigate("/contact-us/");
-  };
-
-  const handleServiceNavigation = (service) => {
-    navigate("/contact-us/", {
-      state: { service: service.title },
-    });
-  };
-
-  useEffect(() => {
-    const state = location.state;
-    if (!state) return;
-
-    if (state.category && CATEGORIES.includes(state.category)) {
-      setSelectedCategory(state.category);
-    }
-
-    if (!state.scrollToService) return;
-
-    const timer = window.setTimeout(() => {
-      const searchText = String(state.scrollToService).toLowerCase();
-
-      const target = SERVICES.find(
-        (service) =>
-          service.title.toLowerCase().includes(searchText) ||
-          service.shortTitle.toLowerCase().includes(searchText)
-      );
-
-      if (target) {
-        document.getElementById(`service-${target.number}`)?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-      }
-    }, 600);
-
-    return () => window.clearTimeout(timer);
-  }, [location.state]);
-
   return (
-    <div className="overflow-hidden bg-[#F7F6FA] text-[#24212D]">
-      {/* ========== NEW HERO ========== */}
-      <section className="relative min-h-[85vh] flex items-end overflow-hidden bg-[#17151B] text-white">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#6055A6] via-[#4A4190] to-[#17151B]" />
-          <div
-            className="absolute inset-0 opacity-25"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 15% 25%, rgba(201,195,240,0.3) 0%, transparent 40%), radial-gradient(circle at 85% 75%, rgba(96,85,166,0.35) 0%, transparent 45%)",
-            }}
-          />
+    <main className="bg-[#f6f1fa] text-[#221530]">
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+
+      <header className="relative isolate overflow-hidden bg-[#221530] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_90%_8%,#6055A6,#371B4F_38%,#221530_79%)]" />
+        <div className={wrap}>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-3 border-b border-white/20 py-4 text-sm text-white/90">
+            <Link to="/" className={`hover:underline ${focus}`}>Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Services</span>
+          </nav>
+          <div className="grid gap-7 pt-12 pb-9 sm:pt-18 sm:pb-12 lg:grid-cols-[1.25fr_.75fr] lg:items-end lg:gap-16">
+            <h1 className="max-w-[13ch] text-[clamp(2.8rem,7.1vw,7.1rem)] font-semibold leading-[.92] tracking-[-.065em]">
+              Pest control services <span className="block text-[#e1d3fc]">in London</span>
+            </h1>
+            <div className="border-l border-white/40 pl-5 sm:pl-7">
+              <p className="max-w-[42ch] text-lg leading-relaxed text-white/90">
+                {COMPANY} provides inspections, treatment and proofing for London homes and businesses. Choose your property type to find the right service.
+              </p>
+              <Link to="/contact-us/" className={`${button} mt-5 bg-white text-[#221530] hover:bg-[#eee7f8]`}>
+                Discuss a pest problem <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <nav aria-label="Jump to services by property type" className="grid gap-px overflow-hidden rounded-t-2xl border border-b-0 border-white/25 bg-white/20 sm:grid-cols-2">
+            {sections.map(({ id, heading, Icon }) => (
+              <a key={id} href={`#services-${id}`} className={`flex min-h-16 items-center gap-3 bg-[#371B4F] px-5 py-4 font-semibold hover:bg-[#6055A6] focus-visible:-outline-offset-2 focus-visible:outline-white sm:px-7 ${focus}`}>
+                <Icon size={19} aria-hidden="true" /> {heading}
+                <ArrowDown size={17} className="ml-auto shrink-0" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
         </div>
+      </header>
 
-        <div
-          className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] opacity-20"
-          style={{
-            clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-            background: "linear-gradient(135deg, #C9C3F0, transparent)",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute -left-24 bottom-0 h-[320px] w-[320px] opacity-20"
-          style={{
-            clipPath: "polygon(0 20%, 100% 0, 80% 100%, 0 100%)",
-            background: "linear-gradient(45deg, #6055A6, transparent)",
-          }}
-        />
+      <div className={`${wrap} grid items-start gap-5 py-9 sm:gap-7 sm:py-14 lg:grid-cols-2`}>
+        {sections.map((sector) => <SectorCard key={sector.id} sector={sector} />)}
+      </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-16 pt-24 sm:px-8 lg:px-10 lg:pb-20">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-            
-              <div>
-             
-              </div>
-            </div>
-           
+      <section aria-labelledby="services-questions" className="border-y border-[#371B4F]/15 bg-white">
+        <div className={`${wrap} grid gap-7 py-12 sm:py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
+          <div>
+            <h2 id="services-questions" className={title}>Before you arrange a visit</h2>
+            <Link to="/faqs/" className={`${button} mt-5 border border-[#371B4F]/25 hover:bg-[#f5effb]`}>See all FAQs <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
-
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <div>
-              <p className="mb-5 text-[10px] font-black uppercase tracking-[0.25em] text-[#C9C3F0]">
-                Practical solutions for real problems
-              </p>
-
-              <h1 className="max-w-3xl text-[clamp(3.2rem,7.5vw,6.8rem)] font-black leading-[0.88] tracking-[-0.07em]">
-                Find the
-                <span className="block text-white/55">right response.</span>
-              </h1>
-
-              <p className="mt-7 max-w-lg text-base leading-8 text-white/75">
-                From insects and rodents to bird management and property
-                proofing — explore the services available across Brighton and
-                nearby areas.
-              </p>
-
-              <div className="mt-9 flex flex-wrap gap-4">
-                <button
-                  type="button"
-                  onClick={goToContact}
-                  className="group inline-flex min-h-[54px] items-center gap-5 rounded-full bg-white px-6 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-[#51478F] transition hover:bg-[#E9E5FF]"
-                >
-                  Discuss a problem
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6055A6] text-white transition group-hover:translate-x-0.5">
-                    <ArrowRight size={16} />
-                  </span>
-                </button>
-
-                <a
-                  href={`tel:${LOCAL.phoneTel}`}
-                  className="inline-flex min-h-[54px] items-center gap-3 rounded-full border border-white/35 px-6 text-[11px] font-black uppercase tracking-[0.12em] transition hover:bg-white/10"
-                >
-                  <Phone size={15} />
-                  {LOCAL.phoneDisplay}
-                </a>
-              </div>
-            </div>
-
-            <div
-              className="relative overflow-hidden bg-white/10 p-7 backdrop-blur-md sm:p-8"
-              style={{
-                clipPath: "polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%)",
-              }}
-            >
-              <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
-                Coverage
-              </span>
-              <p className="mt-3 text-2xl font-black tracking-[-0.04em]">
-                Brighton & nearby
-              </p>
-              <div className="mt-6 space-y-3 border-t border-white/20 pt-5 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-white/55">Categories</span>
-                  <span className="font-bold">4</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/55">Services</span>
-                  <span className="font-bold">{SERVICES.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/55">Focus</span>
-                  <span className="font-bold">Homes & commercial</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== INTRO + FILTERS ========== */}
-      <section className="relative py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="h-px w-9 bg-[#6055A6]" />
-                <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#6055A6]">
-                  The Brighton service directory
-                </span>
-              </div>
-
-              <h2 className="mt-6 max-w-[760px] text-[clamp(2.6rem,5.8vw,5.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                Different signs.
-                <span className="block text-[#6055A6]">
-                  Different solutions.
-                </span>
-              </h2>
-            </div>
-
-            <div className="max-w-[480px] border-l-2 border-[#A59ED8] pl-5 sm:pl-7">
-              <p className="text-[13px] leading-7 text-[#77737C]">
-                Explore the services available from {LOCAL.company}. From
-                insects and rodents to bird management and property proofing,
-                find information relevant to your home or business.
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
-                {["Residential", "Commercial", "Prevention"].map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.1em]"
-                  >
-                    <CircleCheck size={14} className="text-[#6055A6]" />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Filter bar */}
-          <div className="mt-12 rounded-2xl border border-[#E7E4ED] bg-white p-5 sm:mt-14 sm:p-6">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0EDF9] text-[#6055A6]">
-                  <Search size={18} />
-                </span>
-                <div>
-                  <p className="text-[11px] font-black uppercase tracking-[0.12em]">
-                    Browse by category
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#77737C]">
-                    {filteredServices.length} services displayed
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {CATEGORIES.map((category) => {
-                  const active = selectedCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`rounded-full px-4 py-2.5 text-[9px] font-black uppercase tracking-[0.08em] transition sm:px-5 ${
-                        active
-                          ? "bg-[#6055A6] text-white"
-                          : "border border-[#E7E4ED] bg-white text-[#77737C] hover:border-[#6055A6] hover:text-[#6055A6]"
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== SERVICE DIRECTORY ========== */}
-      <section id="services-list" className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-[#E7E4ED] pb-6">
-            <div>
-              <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#6055A6]">
-                Find the right service
-              </span>
-              <h2 className="mt-3 text-[clamp(2.2rem,4.5vw,4.2rem)] font-black leading-[0.92] tracking-[-0.05em]">
-                Explore the directory.
-              </h2>
-            </div>
-            <span className="text-[11px] font-black tabular-nums text-[#77737C]">
-              {String(filteredServices.length).padStart(2, "0")} SERVICES
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
-            {filteredServices.map((service, index) => (
-              <ServiceModule
-                key={service.number}
-                service={service}
-                index={index}
-                onSelect={handleServiceNavigation}
-              />
+          <div className="divide-y divide-[#371B4F]/15 border-y border-[#371B4F]/15">
+            {questions.map(([question, answer]) => (
+              <details key={question} className="group open:bg-[#f5effb]">
+                <summary className={`flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden ${focus}`}>
+                  {question} <Plus size={18} className="shrink-0 text-[#6055A6] group-open:rotate-45 motion-safe:transition-transform" aria-hidden="true" />
+                </summary>
+                <p className="max-w-[64ch] px-4 pb-5 leading-relaxed text-[#371B4F]">{answer}</p>
+              </details>
             ))}
           </div>
-
-          {selectedCategory !== "All" && (
-            <div className="mt-14 text-center">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("All")}
-                className="inline-flex items-center gap-3 rounded-full border border-[#E7E4ED] px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.12em] transition hover:border-[#6055A6] hover:text-[#6055A6]"
-              >
-                View all services
-                <ArrowRight size={14} />
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* ========== HOW TO GET STARTED ========== */}
-      <section className="relative overflow-hidden bg-[#24212D] text-white">
-        <div
-          className="pointer-events-none absolute -right-20 top-0 h-[400px] w-[400px] opacity-20"
-          style={{
-            clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-            background: "linear-gradient(135deg, #A59ED8, transparent)",
-          }}
-        />
-
-        <div className="relative mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div>
-              <div className="flex items-center gap-3">
-                <Sparkles size={15} className="text-[#A59ED8]" />
-                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#A59ED8]">
-                  A straightforward starting point
-                </span>
-              </div>
-
-              <h2 className="mt-6 max-w-[480px] text-[clamp(2.5rem,5vw,4.6rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                Start with
-                <span className="block text-[#A59ED8]">what you notice.</span>
-              </h2>
-
-              <p className="mt-5 max-w-[400px] text-[13px] leading-7 text-white/55">
-                You do not need to identify the pest yourself. Explain what
-                you have seen, where it is happening and what type of property
-                is involved.
-              </p>
-
-              <button
-                type="button"
-                onClick={goToContact}
-                className="group mt-8 inline-flex min-h-[52px] items-center gap-5 rounded-full bg-[#6055A6] px-6 text-[11px] font-black uppercase tracking-[0.13em] transition hover:bg-[#51478F]"
-              >
-                Discuss the problem
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </button>
-            </div>
-
-            <div className="grid border-t border-white/15 sm:grid-cols-2">
-              {APPROACH.map((step) => (
-                <div
-                  key={step.number}
-                  className="border-b border-white/15 py-6 sm:px-5 sm:py-7"
-                >
-                  <span className="text-[10px] font-black tracking-[0.18em] text-[#A59ED8]">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-3 text-xl font-black leading-tight tracking-[-0.03em]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 max-w-[300px] text-[12px] leading-6 text-white/50">
-                    {step.text}
-                  </p>
-                </div>
-              ))}
-            </div>
+      <section className={`${wrap} py-12 sm:py-16`} aria-labelledby="services-contact">
+        <div className="flex flex-wrap items-end justify-between gap-7 rounded-[1.65rem] bg-linear-to-br from-[#221530] via-[#371B4F] to-[#6055A6] p-6 text-white sm:p-10 lg:p-12">
+          <div className="min-w-0">
+            <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#e5d8ff]"><MapPin size={17} aria-hidden="true" /> Serving homes and businesses across London</p>
+            <h2 id="services-contact" className={title}>Tell us what you’ve noticed</h2>
+            <p className="mt-4 max-w-[53ch] leading-relaxed text-white/90">Share the property postcode, affected area and when activity began. We’ll discuss access and the next step with you.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/contact-us/" className={`${button} bg-white text-[#221530] hover:bg-[#eee7f8]`}>Send an enquiry <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <a href={CALL} className={`${button} border border-white/55 hover:bg-white/15`}><Phone size={16} aria-hidden="true" /> {PHONE}</a>
           </div>
         </div>
       </section>
-
-      {/* ========== PROPERTY TYPES ========== */}
-      <section className="bg-[#F7F6FA] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-7 lg:grid-cols-[1fr_0.75fr] lg:items-end lg:gap-14">
-            <div>
-              <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#6055A6]">
-                Different environments
-              </span>
-              <h2 className="mt-5 max-w-[700px] text-[clamp(2.4rem,5vw,4.6rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                Every property
-                <span className="block text-[#6055A6]">
-                  has its own needs.
-                </span>
-              </h2>
-            </div>
-            <p className="max-w-[440px] text-[13px] leading-7 text-[#77737C]">
-              Property use, access points and surrounding conditions can all
-              affect how pest activity should be assessed.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-            {PROPERTIES.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.number}
-                  className={`group relative min-h-[220px] overflow-hidden p-6 transition duration-300 hover:-translate-y-1 sm:p-7 ${
-                    index === 0
-                      ? "rounded-t-[60px] bg-[#6055A6] text-white"
-                      : index === 1
-                      ? "rounded-br-[55px] bg-white"
-                      : index === 2
-                      ? "rounded-tl-[55px] bg-[#EAE6F5]"
-                      : "rounded-2xl bg-[#24212D] text-white"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <Icon
-                      size={22}
-                      className={
-                        index === 0 || index === 3
-                          ? "text-[#D8D2F3]"
-                          : "text-[#6055A6]"
-                      }
-                    />
-                    <span
-                      className={`text-[10px] font-black tracking-[0.18em] ${
-                        index === 0 || index === 3
-                          ? "text-white/40"
-                          : "text-[#24212D]/30"
-                      }`}
-                    >
-                      {item.number}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-8 text-lg font-black tracking-[-0.03em]">
-                    {item.title}
-                  </h3>
-                  <p
-                    className={`mt-2 text-[12px] leading-6 ${
-                      index === 0 || index === 3
-                        ? "text-white/60"
-                        : "text-[#77737C]"
-                    }`}
-                  >
-                    {item.text}
-                  </p>
-
-                  <div className="mt-5 h-px w-10 bg-[#A59ED8] transition-all duration-500 group-hover:w-full" />
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ========== LOCAL CONTACT ========== */}
-      <section className="relative overflow-hidden bg-[#6055A6] text-white">
-        <div
-          className="pointer-events-none absolute -right-16 -top-16 h-[360px] w-[360px] opacity-20"
-          style={{
-            clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-            background: "linear-gradient(135deg, white, transparent)",
-          }}
-        />
-
-        <div className="relative mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
-            <div>
-              <div className="flex items-center gap-3">
-                <MapPin size={15} className="text-[#D8D2F3]" />
-                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white/70">
-                  Brighton · Nearby areas
-                </span>
-              </div>
-
-              <h2 className="mt-6 max-w-[700px] text-[clamp(2.5rem,5.5vw,5rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                Local service.
-                <span className="block text-[#24212D]">
-                  Clear next steps.
-                </span>
-              </h2>
-
-              <p className="mt-5 max-w-[480px] text-[13px] leading-7 text-white/75">
-                {LOCAL.company} provides pest-control services for homes,
-                managed properties and businesses in Brighton and nearby
-                areas.
-              </p>
-
-              <button
-                type="button"
-                onClick={goToContact}
-                className="group mt-8 inline-flex min-h-[52px] items-center gap-5 rounded-full bg-[#24212D] px-6 text-[11px] font-black uppercase tracking-[0.13em] transition hover:bg-[#15131A]"
-              >
-                Contact SuperGuard
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </button>
-            </div>
-
-            <div
-              className="bg-[#51478F] px-6 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12"
-              style={{
-                clipPath: "polygon(0 0, 100% 0, 100% 92%, 90% 100%, 0 100%)",
-              }}
-            >
-              <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
-                Local address
-              </span>
-              <p className="mt-3 max-w-[380px] text-xl font-black leading-tight tracking-[-0.03em] sm:text-2xl">
-                {LOCAL.address}
-              </p>
-
-              <div className="mt-6 border-t border-white/20 pt-5">
-                <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
-                  Speak to the team
-                </span>
-                <a
-                  href={`tel:${LOCAL.phoneTel}`}
-                  className="mt-2 flex flex-wrap items-center gap-3 text-lg font-black transition hover:text-[#D8D2F3] sm:text-xl"
-                >
-                  <Phone size={18} />
-                  {LOCAL.phoneDisplay}
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-
-              <div className="mt-6 border-t border-white/15 pt-5">
-                <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
-                  Service coverage
-                </span>
-                <p className="mt-1 text-[13px] font-bold leading-6">
-                  Brighton and nearby areas
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== FINAL CTA ========== */}
-      <section className="bg-white px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-[1400px]">
-          <div
-            className="relative overflow-hidden bg-[#24212D] px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14 lg:py-16"
-            style={{
-              clipPath: "polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%)",
-            }}
-          >
-            <div
-              className="pointer-events-none absolute -right-16 -top-16 h-[320px] w-[320px] opacity-20"
-              style={{
-                background:
-                  "radial-gradient(circle, #A59ED8 0%, transparent 70%)",
-              }}
-            />
-
-            <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
-              <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#A59ED8]">
-                  {LOCAL.shortName}
-                </span>
-
-                <h2 className="mt-5 max-w-[700px] text-[clamp(2.3rem,5vw,4.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                  Not sure which service?
-                  <span className="block text-[#A59ED8]">
-                    Let's start there.
-                  </span>
-                </h2>
-
-                <p className="mt-5 max-w-[480px] text-[13px] leading-7 text-white/55">
-                  Tell us what you have noticed, where the activity is
-                  happening and what type of property is involved.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <button
-                  type="button"
-                  onClick={goToContact}
-                  className="group flex min-h-[52px] items-center justify-between gap-6 rounded-full bg-[#6055A6] px-6 text-[11px] font-black uppercase tracking-[0.13em] transition hover:bg-[#51478F]"
-                >
-                  Contact the team
-                  <ArrowRight
-                    size={15}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </button>
-
-                <a
-                  href={`tel:${LOCAL.phoneTel}`}
-                  className="flex min-h-[52px] items-center justify-between gap-4 rounded-full border border-white/20 px-5 text-[11px] font-black transition hover:border-[#A59ED8] hover:text-[#A59ED8]"
-                >
-                  <span className="flex items-center gap-3">
-                    <Phone size={14} />
-                    {LOCAL.phoneDisplay}
-                  </span>
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </div>
-
-            <div className="relative mt-10 flex flex-col gap-2 border-t border-white/15 pt-5 text-[9px] font-bold uppercase tracking-[0.12em] text-white/45 sm:flex-row sm:justify-between">
-              <span>{LOCAL.company}</span>
-              <span>Brighton · Nearby areas</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   );
 }

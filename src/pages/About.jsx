@@ -4929,901 +4929,2403 @@
 
 
 
-import React from "react";
+// import React from "react";
+// import {
+//   ArrowRight,
+//   ArrowUpRight,
+//   MapPin,
+//   Phone,
+//   ShieldCheck,
+//   Wrench,
+//   Home,
+//   Building2,
+//   Crosshair,
+//   Eye,
+//   Route,
+//   Check,
+//   MoveUpRight,
+//   Shield,
+// } from "lucide-react";
+// import { Link } from "react-router-dom";
+
+// const About = () => {
+//   const LOCAL = {
+//     company: "SuperGuard Pest Control",
+//     shortName: "SuperGuard",
+//     area: "Brighton",
+//     city: "London",
+//     postcode: "",
+//     streetAddress: "Brighton",
+//     fullAddress: "Brighton, London",
+//     phoneDisplay: "07748 870519",
+//     phoneTel: "+447748870519",
+//   };
+
+//   const principles = [
+//     {
+//       number: "01",
+//       icon: Eye,
+//       eyebrow: "Observe",
+//       title: "Look beyond the obvious.",
+//       text: "Droppings, damage, scratching sounds, insects and nests can all reveal part of a pest problem. Understanding the wider picture helps establish what may be happening.",
+//     },
+//     {
+//       number: "02",
+//       icon: Crosshair,
+//       eyebrow: "Identify",
+//       title: "Find the reason behind the activity.",
+//       text: "Entry gaps, harbourage and conditions around a property can help explain why pests are present. Identifying possible causes helps guide the next steps.",
+//     },
+//     {
+//       number: "03",
+//       icon: Wrench,
+//       eyebrow: "Respond",
+//       title: "Choose an approach that fits.",
+//       text: "A mouse problem in a home is different from cockroach activity in a workplace. The pest, property and circumstances all matter when considering treatment.",
+//     },
+//     {
+//       number: "04",
+//       icon: Route,
+//       eyebrow: "Prevent",
+//       title: "Think about what happens next.",
+//       text: "Where appropriate, practical recommendations can help reduce pest access, remove attractive conditions and lower the likelihood of recurring activity.",
+//     },
+//   ];
+
+//   const serviceGroups = [
+//     {
+//       number: "01",
+//       title: "Insect management",
+//       label: "INSIDE & OUTSIDE",
+//       description:
+//         "Support for common crawling and flying insect problems in residential and commercial properties.",
+//       services: [
+//         "Ant Control",
+//         "Bed Bug Treatment",
+//         "Carpet Moth Treatment",
+//         "Carpet Beetle Control",
+//         "Cockroach Control",
+//         "Flea Treatment",
+//         "Wasp Nest Control",
+//         "Bee Activity Support",
+//       ],
+//     },
+//     {
+//       number: "02",
+//       title: "Rodent management",
+//       label: "TRACK · CONTROL · PREVENT",
+//       description:
+//         "Practical support for rodent activity, with attention to signs, access points and property conditions.",
+//       services: ["Rats & Mice Control", "Squirrel Control"],
+//     },
+//     {
+//       number: "03",
+//       title: "Protection & proofing",
+//       label: "PROPERTY PROTECTION",
+//       description:
+//         "Measures to help address access points and reduce opportunities for pest activity around a property.",
+//       services: ["Bird Control", "Property Proofing", "General Pest Inspection"],
+//     },
+//   ];
+
+//   const propertyTypes = [
+//     {
+//       icon: Home,
+//       number: "01",
+//       title: "Homes & flats",
+//       text: "Pest-control support for everyday residential settings across Brighton.",
+//     },
+//     {
+//       icon: Building2,
+//       number: "02",
+//       title: "Rental properties",
+//       text: "Practical help for rented homes and accommodation.",
+//     },
+//     {
+//       icon: ShieldCheck,
+//       number: "03",
+//       title: "Landlords",
+//       text: "Property-focused support when pest activity is reported.",
+//     },
+//     {
+//       icon: Building2,
+//       number: "04",
+//       title: "Offices",
+//       text: "Solutions considered around workplace requirements.",
+//     },
+//     {
+//       icon: Home,
+//       number: "05",
+//       title: "Retail premises",
+//       text: "Support for shops and customer-facing environments.",
+//     },
+//     {
+//       icon: Building2,
+//       number: "06",
+//       title: "Commercial buildings",
+//       text: "Approaches tailored to different commercial spaces.",
+//     },
+//   ];
+
+//   const serviceHighlights = [
+//     "Residential properties",
+//     "Rental accommodation",
+//     "Workplaces",
+//     "Commercial premises",
+//   ];
+
+//   return (
+//     <main className="overflow-hidden mt-10 bg-[#F7F6FA] text-[#17151B]">
+//       {/* ========== NEW HERO – COMPLETELY DIFFERENT ========== */}
+//       <section className="relative min-h-[90vh] flex items-end bg-[#17151B] text-white overflow-hidden">
+//         {/* Background layers */}
+//         <div className="absolute inset-0">
+//           <div className="absolute inset-0 bg-gradient-to-br from-[#6055A6] via-[#4A4190] to-[#17151B]" />
+//           <div
+//             className="absolute inset-0 opacity-30"
+//             style={{
+//               backgroundImage:
+//                 "radial-gradient(circle at 20% 30%, rgba(201,195,240,0.25) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(96,85,166,0.4) 0%, transparent 50%)",
+//             }}
+//           />
+//         </div>
+
+//         {/* Large floating organic shapes */}
+//         <div
+//           className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] opacity-20"
+//           style={{
+//             clipPath: "polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)",
+//             background: "linear-gradient(160deg, #C9C3F0, transparent)",
+//           }}
+//         />
+//         <div
+//           className="pointer-events-none absolute -left-32 bottom-0 h-[380px] w-[380px] opacity-25"
+//           style={{
+//             clipPath: "polygon(0 0, 100% 25%, 70% 100%, 0 80%)",
+//             background: "linear-gradient(45deg, #6055A6, transparent)",
+//           }}
+//         />
+
+//         <div className="relative z-10 mx-auto w-full max-w-[1540px] px-5 pb-16 pt-24 sm:px-8 lg:px-12 lg:pb-24">
+//           {/* Top meta */}
+//           <div className="mb-12 flex flex-wrap items-center justify-between gap-4">
+//             <div className="flex items-center gap-3">
+//               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm">
+//                 <Shield size={18} />
+//               </span>
+//               <div>
+//                 <span className="block text-[11px] font-black uppercase tracking-[0.18em]">
+//                   SuperGuard
+//                 </span>
+//                 <span className="block text-[9px] uppercase tracking-[0.2em] text-white/60">
+//                   Brighton · Pest Control
+//                 </span>
+//               </div>
+//             </div>
+//             <span className="rounded-full border border-white/25 bg-white/5 px-4 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/70">
+//               About us
+//             </span>
+//           </div>
+
+//           <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+//             {/* Left content */}
+//             <div>
+//               <p className="mb-6 text-[10px] font-black uppercase tracking-[0.28em] text-[#C9C3F0]">
+//                 A different way of thinking
+//               </p>
+
+//               <h1 className="max-w-3xl text-[clamp(3.6rem,9vw,8.2rem)] font-black leading-[0.82] tracking-[-0.075em]">
+//                 We look
+//                 <span className="block text-white/50">past the</span>
+//                 <span className="block">obvious.</span>
+//               </h1>
+
+//               <p className="mt-8 max-w-lg text-base leading-8 text-white/75 sm:text-lg">
+//                 SuperGuard approaches every pest issue by first understanding
+//                 the property, the signs and the conditions around it. Practical
+//                 support for homes and businesses across Brighton and nearby areas.
+//               </p>
+
+//               <div className="mt-10 flex flex-wrap gap-4">
+//                 <Link
+//                   to="/contact-us/"
+//                   className="group inline-flex min-h-[56px] items-center gap-5 rounded-full bg-white px-7 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-[#51478F] transition hover:bg-[#E9E5FF]"
+//                 >
+//                   Talk to our team
+//                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6055A6] text-white transition group-hover:translate-x-0.5">
+//                     <ArrowRight size={16} />
+//                   </span>
+//                 </Link>
+
+//                 <a
+//                   href={`tel:${LOCAL.phoneTel}`}
+//                   className="inline-flex min-h-[56px] items-center gap-3 rounded-full border border-white/35 px-6 text-[11px] font-black uppercase tracking-[0.12em] transition hover:bg-white/10"
+//                 >
+//                   <Phone size={15} />
+//                   {LOCAL.phoneDisplay}
+//                 </a>
+//               </div>
+//             </div>
+
+//             {/* Right floating info card */}
+//             <div className="relative lg:justify-self-end">
+//               <div
+//                 className="relative overflow-hidden bg-white/10 p-8 backdrop-blur-md sm:p-9"
+//                 style={{
+//                   clipPath: "polygon(0 0, 100% 0, 100% 88%, 90% 100%, 0 100%)",
+//                 }}
+//               >
+//                 <div className="flex items-center gap-3 mb-6">
+//                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6055A6]">
+//                     <MapPin size={18} />
+//                   </span>
+//                   <div>
+//                     <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
+//                       Service area
+//                     </span>
+//                     <span className="block text-lg font-black">
+//                       Brighton & nearby
+//                     </span>
+//                   </div>
+//                 </div>
+
+//                 <div className="space-y-4 border-t border-white/20 pt-6">
+//                   <div className="flex items-center justify-between text-sm">
+//                     <span className="text-white/60">Approach</span>
+//                     <span className="font-bold">Observe → Identify → Act</span>
+//                   </div>
+//                   <div className="flex items-center justify-between text-sm">
+//                     <span className="text-white/60">Focus</span>
+//                     <span className="font-bold">Homes & commercial</span>
+//                   </div>
+//                   <div className="flex items-center justify-between text-sm">
+//                     <span className="text-white/60">Coverage</span>
+//                     <span className="font-bold">Brighton + nearby</span>
+//                   </div>
+//                 </div>
+
+//                 <Link
+//                   to="/contact-us/"
+//                   className="mt-8 flex items-center justify-between rounded-full bg-white/15 px-5 py-3 text-[10px] font-black uppercase tracking-[0.14em] transition hover:bg-white/25"
+//                 >
+//                   Start a conversation
+//                   <ArrowUpRight size={15} />
+//                 </Link>
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Bottom process strip */}
+//           <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/5 sm:grid-cols-4">
+//             {[
+//               ["01", "Observe the signs"],
+//               ["02", "Identify the cause"],
+//               ["03", "Match the setting"],
+//               ["04", "Plan the response"],
+//             ].map(([num, label]) => (
+//               <div key={num} className="bg-[#17151B]/40 px-5 py-5 backdrop-blur-sm">
+//                 <span className="text-[10px] font-black text-[#C9C3F0]">{num}</span>
+//                 <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-white/75">
+//                   {label}
+//                 </p>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== INTRO ========== */}
+//       <section className="bg-white">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+//             <div>
+//               <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
+//                 01 / Our point of view
+//               </span>
+//               <div className="mt-8 flex h-16 w-16 items-center justify-center rounded-[28px_28px_8px_28px] bg-[#F0EDF7] text-[#6055A6]">
+//                 <Eye size={28} strokeWidth={1.5} />
+//               </div>
+//               <p className="mt-7 max-w-[240px] text-sm leading-7 text-[#827D89]">
+//                 Every property tells a story. The important part is knowing
+//                 which signs to look for.
+//               </p>
+//             </div>
+
+//             <div>
+//               <h2 className="max-w-4xl text-[clamp(2.6rem,6vw,5.8rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 The pest is visible.
+//                 <span className="block text-[#6055A6]">
+//                   The cause may not be.
+//                 </span>
+//               </h2>
+
+//               <div className="mt-10 grid gap-8 border-t border-[#E5E1EA] pt-8 sm:grid-cols-2">
+//                 <p className="text-sm leading-8 text-[#77727F]">
+//                   Pest activity can begin in hidden spaces, around entry
+//                   points or in conditions that attract pests to a property.
+//                   What you notice first may not explain the whole situation.
+//                 </p>
+//                 <p className="text-sm leading-8 text-[#77727F]">
+//                   Our approach considers the signs, the environment and the
+//                   type of property before identifying practical options for
+//                   dealing with the issue.
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== METHOD ========== */}
+//       <section className="bg-[#17151B] text-white">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+//             <div>
+//               <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#B9B1ED]">
+//                 02 / How we approach a problem
+//               </span>
+//               <h2 className="mt-6 max-w-3xl text-[clamp(2.6rem,5.5vw,5.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 A method built
+//                 <span className="block text-[#A9A2D8]">around the details.</span>
+//               </h2>
+//             </div>
+//             <p className="max-w-sm text-sm leading-7 text-white/50">
+//               There is no single response for every pest or every property.
+//               The right next step depends on what the evidence tells us.
+//             </p>
+//           </div>
+
+//           <div className="grid gap-5 md:grid-cols-2">
+//             {principles.map((item, index) => {
+//               const Icon = item.icon;
+//               return (
+//                 <article
+//                   key={item.number}
+//                   className={`relative overflow-hidden border border-white/10 bg-[#211E27] p-7 transition-colors duration-300 hover:border-[#A9A2D8]/50 sm:p-9 ${
+//                     index === 0
+//                       ? "rounded-tl-[3.5rem]"
+//                       : index === 1
+//                       ? "rounded-tr-[3.5rem] md:translate-y-6"
+//                       : index === 2
+//                       ? "rounded-bl-[3.5rem]"
+//                       : "rounded-br-[3.5rem] md:translate-y-6"
+//                   }`}
+//                 >
+//                   <div className="flex items-start justify-between">
+//                     <span className="text-[11px] font-black tracking-[0.2em] text-[#A9A2D8]">
+//                       {item.number}
+//                     </span>
+//                     <div className="flex h-12 w-12 items-center justify-center rounded-[18px_18px_6px_18px] bg-[#6055A6] text-white">
+//                       <Icon size={20} />
+//                     </div>
+//                   </div>
+
+//                   <div className="mt-10">
+//                     <span className="text-[8px] font-black uppercase tracking-[0.22em] text-white/40">
+//                       {item.eyebrow}
+//                     </span>
+//                     <h3 className="mt-3 max-w-lg text-2xl font-black leading-tight tracking-[-0.04em] sm:text-3xl">
+//                       {item.title}
+//                     </h3>
+//                     <p className="mt-4 max-w-xl text-sm leading-7 text-white/50">
+//                       {item.text}
+//                     </p>
+//                   </div>
+
+//                   <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+//                     <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-white/30">
+//                       SuperGuard · Brighton
+//                     </span>
+//                     <ArrowUpRight size={16} className="text-[#A9A2D8]" />
+//                   </div>
+//                 </article>
+//               );
+//             })}
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== IMAGE STORY ========== */}
+//       <section className="bg-[#E9E6EF]">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+//             <div className="relative min-h-[440px] sm:min-h-[560px]">
+//               <div
+//                 className="absolute left-0 top-0 h-[78%] w-[86%] overflow-hidden bg-[#6055A6]"
+//                 style={{
+//                   clipPath:
+//                     "polygon(0 0, 100% 0, 100% 85%, 88% 100%, 0 100%)",
+//                 }}
+//               >
+//                 <img
+//                   src="/images/about-story.webp"
+//                   alt={`${LOCAL.company} pest-control approach`}
+//                   className="h-full w-full object-cover object-center"
+//                   loading="lazy"
+//                 />
+//                 <div className="absolute inset-0 bg-gradient-to-t from-[#17151B]/75 via-transparent to-[#6055A6]/15" />
+//                 <div className="absolute bottom-6 left-5 right-5 sm:bottom-9 sm:left-8 sm:right-8">
+//                   <span className="text-[8px] font-black uppercase tracking-[0.22em] text-white/70">
+//                     The SuperGuard approach
+//                   </span>
+//                   <p className="mt-2 max-w-md text-xl font-black leading-tight tracking-[-0.04em] text-white sm:text-3xl">
+//                     Understand the property. Respond to the problem.
+//                   </p>
+//                 </div>
+//               </div>
+
+//               <div
+//                 className="absolute bottom-0 right-0 h-[200px] w-[180px] overflow-hidden border-[7px] border-[#E9E6EF] bg-[#6055A6] sm:h-[250px] sm:w-[230px]"
+//                 style={{
+//                   clipPath:
+//                     "polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 20%)",
+//                 }}
+//               >
+//                 <img
+//                   src="/images/about-superguard-banner.webp"
+//                   alt={`Local pest-control support from ${LOCAL.shortName}`}
+//                   className="h-full w-full object-cover object-center"
+//                   loading="lazy"
+//                 />
+//               </div>
+
+//               <div className="absolute right-[3%] top-[6%] flex h-[72px] w-[72px] items-center justify-center rounded-[22px_22px_8px_22px] border-4 border-[#E9E6EF] bg-[#6055A6] text-white shadow-lg sm:h-[90px] sm:w-[90px]">
+//                 <ShieldCheck size={28} strokeWidth={1.5} />
+//               </div>
+//             </div>
+
+//             <div>
+//               <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
+//                 03 / Every property is different
+//               </span>
+
+//               <h2 className="mt-6 text-[clamp(2.5rem,5vw,5rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 Context changes
+//                 <span className="block text-[#6055A6]">the approach.</span>
+//               </h2>
+
+//               <p className="mt-6 text-sm leading-8 text-[#77727F]">
+//                 A family home, rental flat, restaurant or office can each
+//                 present different challenges. The type of building, signs of
+//                 pest activity and possible access points can all influence
+//                 how a problem should be approached.
+//               </p>
+
+//               <div className="mt-8 space-y-0 border-t border-[#D8D3E0]">
+//                 {serviceHighlights.map((item, index) => (
+//                   <div
+//                     key={item}
+//                     className="flex items-center justify-between gap-4 border-b border-[#D8D3E0] py-4"
+//                   >
+//                     <div className="flex items-center gap-4">
+//                       <span className="text-[9px] font-black text-[#6055A6]">
+//                         0{index + 1}
+//                       </span>
+//                       <span className="text-sm font-bold text-[#29262F]">
+//                         {item}
+//                       </span>
+//                     </div>
+//                     <Check size={16} className="text-[#6055A6]" />
+//                   </div>
+//                 ))}
+//               </div>
+
+//               <Link
+//                 to="/contact-us/"
+//                 className="group mt-8 inline-flex min-h-[50px] items-center gap-4 rounded-full bg-[#6055A6] px-6 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-white transition hover:bg-[#4F468D]"
+//               >
+//                 Discuss your situation
+//                 <ArrowRight
+//                   size={15}
+//                   className="transition-transform group-hover:translate-x-1"
+//                 />
+//               </Link>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== SERVICES INDEX ========== */}
+//       <section className="bg-white">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
+//             <div>
+//               <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
+//                 04 / Areas of support
+//               </span>
+//               <h2 className="mt-6 max-w-3xl text-[clamp(2.5rem,5.5vw,5.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 Different pests.
+//                 <span className="block text-[#6055A6]">Different responses.</span>
+//               </h2>
+//             </div>
+//             <div>
+//               <p className="max-w-md text-sm leading-8 text-[#77727F]">
+//                 We support a range of common pest problems across residential
+//                 and commercial environments. The right service depends on
+//                 the pest and the situation.
+//               </p>
+//               <Link
+//                 to="/services/"
+//                 className="group mt-5 inline-flex items-center gap-3 border-b border-[#6055A6] pb-2 text-[10px] font-black uppercase tracking-[0.15em] text-[#6055A6]"
+//               >
+//                 View all services
+//                 <MoveUpRight
+//                   size={14}
+//                   className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+//                 />
+//               </Link>
+//             </div>
+//           </div>
+
+//           <div className="border-t-2 border-[#6055A6]">
+//             {serviceGroups.map((group) => (
+//               <Link
+//                 key={group.number}
+//                 to="/services/"
+//                 className="group grid gap-6 border-b border-[#E5E1EA] py-8 transition-colors hover:bg-[#F8F7FA] sm:py-10 lg:grid-cols-[80px_0.9fr_1.2fr_40px] lg:items-start lg:gap-8"
+//               >
+//                 <span className="text-sm font-black tracking-[0.15em] text-[#6055A6]">
+//                   {group.number}
+//                 </span>
+
+//                 <div>
+//                   <span className="text-[8px] font-black uppercase tracking-[0.16em] text-[#8D8796]">
+//                     {group.label}
+//                   </span>
+//                   <h3 className="mt-2 text-2xl font-black leading-none tracking-[-0.04em] sm:text-3xl">
+//                     {group.title}
+//                   </h3>
+//                   <p className="mt-3 max-w-sm text-xs leading-6 text-[#827D89]">
+//                     {group.description}
+//                   </p>
+//                 </div>
+
+//                 <div className="flex flex-wrap content-start gap-2">
+//                   {group.services.map((service) => (
+//                     <span
+//                       key={service}
+//                       className="rounded-full border border-[#E1DDE8] px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.04em] text-[#615C69] transition group-hover:border-[#C9C2E2]"
+//                     >
+//                       {service}
+//                     </span>
+//                   ))}
+//                 </div>
+
+//                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F0EDF7] text-[#6055A6] transition group-hover:bg-[#6055A6] group-hover:text-white">
+//                   <ArrowUpRight size={16} />
+//                 </span>
+//               </Link>
+//             ))}
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== PROPERTY TYPES ========== */}
+//       <section className="bg-[#F3F1F6]">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+//             <div className="lg:sticky lg:top-28 lg:self-start">
+//               <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
+//                 05 / Who we help
+//               </span>
+//               <h2 className="mt-6 max-w-md text-[clamp(2.5rem,5vw,4.8rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                 The property
+//                 <span className="block text-[#6055A6]">matters, too.</span>
+//               </h2>
+//               <p className="mt-6 max-w-sm text-sm leading-8 text-[#77727F]">
+//                 Different buildings have different uses, layouts and
+//                 requirements. We consider the environment when discussing
+//                 appropriate pest-control options.
+//               </p>
+//               <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#DCD7E5] bg-white px-4 py-3">
+//                 <MapPin size={15} className="text-[#6055A6]" />
+//                 <span className="text-[9px] font-black uppercase tracking-[0.12em]">
+//                   Brighton & nearby areas
+//                 </span>
+//               </div>
+//             </div>
+
+//             <div className="grid gap-4 sm:grid-cols-2">
+//               {propertyTypes.map((item, index) => {
+//                 const Icon = item.icon;
+//                 return (
+//                   <article
+//                     key={item.number}
+//                     className={`group relative flex min-h-[230px] flex-col justify-between overflow-hidden border border-[#E3DFE9] bg-white p-6 transition duration-300 hover:border-[#6055A6] sm:p-7 ${
+//                       index % 3 === 0
+//                         ? "rounded-tl-[2.8rem]"
+//                         : index % 3 === 1
+//                         ? "rounded-tr-[2.8rem]"
+//                         : "rounded-br-[2.8rem]"
+//                     }`}
+//                   >
+//                     <span className="absolute right-5 top-5 text-[10px] font-black tracking-[0.15em] text-[#D5D0E0]">
+//                       {item.number}
+//                     </span>
+
+//                     <div className="flex h-13 w-13 items-center justify-center rounded-[20px_20px_6px_20px] bg-[#F0EDF7] text-[#6055A6] transition group-hover:bg-[#6055A6] group-hover:text-white">
+//                       <Icon size={22} strokeWidth={1.6} />
+//                     </div>
+
+//                     <div className="mt-10">
+//                       <h3 className="text-lg font-black tracking-[-0.03em]">
+//                         {item.title}
+//                       </h3>
+//                       <p className="mt-2 max-w-xs text-xs leading-6 text-[#827D89]">
+//                         {item.text}
+//                       </p>
+//                     </div>
+
+//                     <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#6055A6] transition-all duration-300 group-hover:w-full" />
+//                   </article>
+//                 );
+//               })}
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== LOCAL AREA ========== */}
+//       <section className="bg-[#17151B] text-white">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div className="grid overflow-hidden rounded-[2rem_2rem_2rem_0] lg:grid-cols-[0.9fr_1.1fr]">
+//             <div className="relative flex min-h-[400px] flex-col justify-between overflow-hidden bg-[#6055A6] p-8 sm:p-10 lg:min-h-[520px] lg:p-14">
+//               <div
+//                 className="pointer-events-none absolute -right-16 -top-10 h-72 w-72 opacity-30"
+//                 style={{
+//                   clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+//                   background: "linear-gradient(135deg, white, transparent)",
+//                 }}
+//               />
+
+//               <div className="relative">
+//                 <span className="text-[9px] font-black uppercase tracking-[0.25em] text-white/60">
+//                   06 / Our local area
+//                 </span>
+//                 <div className="mt-7 flex h-14 w-14 items-center justify-center rounded-full border border-white/30">
+//                   <MapPin size={22} />
+//                 </div>
+//               </div>
+
+//               <div className="relative mt-12">
+//                 <h2 className="text-[clamp(2.8rem,5.5vw,5.6rem)] font-black leading-[0.85] tracking-[-0.07em]">
+//                   BRIGHTON.
+//                 </h2>
+//                 <p className="mt-4 text-sm font-bold uppercase tracking-[0.15em] text-white/65">
+//                   London · Nearby areas
+//                 </p>
+//               </div>
+
+//               <div className="relative mt-8 flex items-center gap-3 border-t border-white/20 pt-5">
+//                 <span className="h-2 w-2 rounded-full bg-[#D9D4FA]" />
+//                 <span className="text-[9px] font-black uppercase tracking-[0.16em] text-white/70">
+//                   Local pest-control support
+//                 </span>
+//               </div>
+//             </div>
+
+//             <div className="flex flex-col justify-between bg-[#24212D] p-8 sm:p-10 lg:p-14">
+//               <div>
+//                 <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#B9B1ED]">
+//                   Local knowledge. Practical support.
+//                 </span>
+//                 <h3 className="mt-6 max-w-xl text-[clamp(2.3rem,4vw,4.2rem)] font-black leading-[0.9] tracking-[-0.06em]">
+//                   Nearby when
+//                   <span className="block text-[#A9A2D8]">you need a plan.</span>
+//                 </h3>
+//                 <p className="mt-6 max-w-lg text-sm leading-8 text-white/55">
+//                   {LOCAL.company} provides pest-control support across{" "}
+//                   {LOCAL.area} and nearby areas. Tell us what you have noticed
+//                   and where the activity is occurring so we can discuss a
+//                   suitable next step.
+//                 </p>
+//               </div>
+
+//               <div className="mt-10 border-t border-white/10">
+//                 <div className="grid gap-6 border-b border-white/10 py-6 sm:grid-cols-2">
+//                   <div>
+//                     <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/35">
+//                       Address
+//                     </span>
+//                     <p className="mt-2 text-sm font-bold leading-6 text-white/85">
+//                       {LOCAL.fullAddress}
+//                     </p>
+//                   </div>
+//                   <div>
+//                     <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/35">
+//                       Areas served
+//                     </span>
+//                     <p className="mt-2 text-sm font-bold leading-6 text-white/85">
+//                       Brighton and nearby areas
+//                     </p>
+//                   </div>
+//                 </div>
+
+//                 <div className="flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
+//                   <a
+//                     href={`tel:${LOCAL.phoneTel}`}
+//                     className="flex items-center gap-3 text-lg font-black tracking-[-0.03em] transition hover:text-[#B9B1ED]"
+//                   >
+//                     <Phone size={17} />
+//                     {LOCAL.phoneDisplay}
+//                   </a>
+
+//                   <Link
+//                     to="/contact-us/"
+//                     className="group inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.15em] text-white"
+//                   >
+//                     Contact our team
+//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6055A6] transition group-hover:bg-white group-hover:text-[#6055A6]">
+//                       <ArrowUpRight size={15} />
+//                     </span>
+//                   </Link>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== FINAL CTA ========== */}
+//       <section className="bg-white">
+//         <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+//           <div
+//             className="relative overflow-hidden bg-[#EAE7F2]"
+//             style={{
+//               clipPath: "polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%)",
+//             }}
+//           >
+//             <div
+//               className="pointer-events-none absolute -right-16 -top-20 h-80 w-80 opacity-20"
+//               style={{
+//                 background:
+//                   "radial-gradient(circle, #6055A6 0%, transparent 70%)",
+//               }}
+//             />
+
+//             <div className="relative grid gap-12 px-7 py-12 sm:px-10 sm:py-16 lg:grid-cols-[1fr_320px] lg:items-center lg:px-16 lg:py-20">
+//               <div>
+//                 <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
+//                   Let's start with what you've noticed
+//                 </span>
+
+//                 <h2 className="mt-6 max-w-3xl text-[clamp(2.8rem,6vw,5.8rem)] font-black leading-[0.88] tracking-[-0.07em]">
+//                   SOMETHING
+//                   <span className="block text-[#6055A6]">NOT RIGHT?</span>
+//                 </h2>
+
+//                 <p className="mt-6 max-w-xl text-sm leading-8 text-[#77727F]">
+//                   You do not need to identify the pest yourself. Tell us what
+//                   you have seen, where you have noticed it and any signs of
+//                   activity. We can discuss the next practical step.
+//                 </p>
+
+//                 <div className="mt-9 flex flex-wrap gap-4">
+//                   <Link
+//                     to="/contact-us/"
+//                     className="group inline-flex min-h-[52px] items-center gap-4 rounded-full bg-[#6055A6] px-6 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-white transition hover:bg-[#4F468D]"
+//                   >
+//                     Contact SuperGuard
+//                     <ArrowRight
+//                       size={15}
+//                       className="transition-transform group-hover:translate-x-1"
+//                     />
+//                   </Link>
+
+//                   <a
+//                     href={`tel:${LOCAL.phoneTel}`}
+//                     className="inline-flex min-h-[52px] items-center gap-3 rounded-full border border-[#D4CFDF] bg-white px-5 text-[11px] font-black uppercase tracking-[0.12em] text-[#24212D] transition hover:border-[#6055A6] hover:text-[#6055A6]"
+//                   >
+//                     <Phone size={14} />
+//                     Call our team
+//                   </a>
+//                 </div>
+//               </div>
+
+//               <div className="relative mx-auto w-full max-w-[300px]">
+//                 <div className="absolute -right-3 -top-3 h-full w-full rounded-[2rem_2rem_2rem_0] border-2 border-[#6055A6]/25" />
+
+//                 <div className="relative overflow-hidden rounded-[2rem_2rem_2rem_0] bg-[#6055A6] p-7 text-white shadow-xl">
+//                   <div className="flex items-center justify-between">
+//                     <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/60">
+//                       SuperGuard
+//                     </span>
+//                     <ShieldCheck size={20} />
+//                   </div>
+
+//                   <div className="mt-12">
+//                     <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/55">
+//                       Your local area
+//                     </span>
+//                     <p className="mt-2 text-3xl font-black leading-none tracking-[-0.05em]">
+//                       {LOCAL.area}
+//                     </p>
+//                     <p className="mt-2 text-xs font-bold text-white/65">
+//                       London · Nearby areas
+//                     </p>
+//                   </div>
+
+//                   <div className="mt-8 border-t border-white/20 pt-5">
+//                     <a
+//                       href={`tel:${LOCAL.phoneTel}`}
+//                       className="flex items-center justify-between gap-3 text-sm font-black"
+//                     >
+//                       <span>{LOCAL.phoneDisplay}</span>
+//                       <ArrowUpRight size={16} />
+//                     </a>
+//                   </div>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* ========== BOTTOM STRIP ========== */}
+//       <section className="border-t border-[#DDD9E3] bg-[#F3F1F6]">
+//         <div className="mx-auto max-w-[1540px] px-5 py-7 sm:px-8 lg:px-12">
+//           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+//             <div className="flex items-start gap-3">
+//               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px_14px_4px_14px] bg-white text-[#6055A6]">
+//                 <MapPin size={16} />
+//               </span>
+//               <div>
+//                 <span className="block text-[8px] font-black uppercase tracking-[0.18em] text-[#918B99]">
+//                   Local address
+//                 </span>
+//                 <span className="mt-1 block text-xs font-bold leading-6 text-[#29262F]">
+//                   {LOCAL.fullAddress}
+//                 </span>
+//               </div>
+//             </div>
+
+//             <div className="flex flex-wrap items-center gap-5">
+//               <a
+//                 href={`tel:${LOCAL.phoneTel}`}
+//                 className="flex items-center gap-2 text-sm font-black text-[#6055A6]"
+//               >
+//                 <Phone size={15} />
+//                 {LOCAL.phoneDisplay}
+//               </a>
+
+//               <Link
+//                 to="/contact-us/"
+//                 className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] text-[#29262F] transition hover:text-[#6055A6]"
+//               >
+//                 Get in touch
+//                 <ArrowUpRight
+//                   size={14}
+//                   className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+//                 />
+//               </Link>
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+//     </main>
+//   );
+// };
+
+// export default About;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import {
+//   ArrowDown,
+//   ArrowUpRight,
+//   Building2,
+//   House,
+//   MapPin,
+//   Phone,
+//   Plus,
+//   ScanLine,
+// } from "lucide-react";
+// import { Link } from "react-router-dom";
+
+// const PHONE = "07448 701144";
+// const CALL = "tel:+447448701144";
+// const CONTACT = "/contact-us/";
+// const site = "https://superguardpestcontrol.uk";
+
+// const wrap = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-16";
+// const display = "text-[clamp(2.35rem,5.8vw,5.4rem)] font-semibold leading-[.98] tracking-[-.06em] text-balance";
+// const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6055A6]";
+// const button = `inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-bold motion-safe:transition-colors ${focus}`;
+// const whiteButton = `${button} bg-white text-[#221530] hover:bg-[#ece6f9]`;
+// const darkButton = `${button} bg-[#371B4F] text-white hover:bg-[#6055A6]`;
+
+// export const aboutMetadata = {
+//   path: "/about-us/",
+//   title: "About Superguard Pest Control UK | London Pest Control",
+//   description:
+//     "Get to know Superguard Pest Control UK. Learn how we inspect, treat and help prevent pest problems in homes and businesses across London.",
+// };
+
+// const structuredData = {
+//   "@context": "https://schema.org",
+//   "@graph": [
+//     {
+//       "@type": "AboutPage",
+//       "@id": `${site}/about-us/#webpage`,
+//       url: `${site}/about-us/`,
+//       name: aboutMetadata.title,
+//       description: aboutMetadata.description,
+//       inLanguage: "en-GB",
+//       mainEntity: { "@id": `${site}/#organization` },
+//       breadcrumb: { "@id": `${site}/about-us/#breadcrumb` },
+//     },
+//     {
+//       "@type": "Organization",
+//       "@id": `${site}/#organization`,
+//       name: "Superguard Pest Control UK",
+//       url: `${site}/`,
+//       telephone: "+447448701144",
+//       email: "info@superguardpestcontrol.uk",
+//       areaServed: { "@type": "City", name: "London" },
+//     },
+//     {
+//       "@type": "BreadcrumbList",
+//       "@id": `${site}/about-us/#breadcrumb`,
+//       itemListElement: [
+//         { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+//         { "@type": "ListItem", position: 2, name: "About Us", item: `${site}/about-us/` },
+//       ],
+//     },
+//   ],
+// };
+
+// const steps = [
+//   {
+//     title: "Start with what you’ve seen",
+//     description:
+//       "Tell us when the activity began, where it shows up and whether it has happened before. A postcode and clear room or site references help us discuss what needs checking.",
+//   },
+//   {
+//     title: "Check the affected areas",
+//     description:
+//       "We focus on accessible areas where activity has been reported and consider nearby routes that could explain it. For shared walls, risers or bin stores, a landlord or facilities contact may need to arrange access.",
+//   },
+//   {
+//     title: "Explain what the findings mean",
+//     description:
+//       "We discuss which treatment, proofing or monitoring options suit the property. If more access or further investigation is needed, we explain what would help before setting the scope.",
+//   },
+//   {
+//     title: "Agree what to watch for afterwards",
+//     description:
+//       "Ask what to record if activity returns, who should follow up on maintenance and whether another visit is appropriate. For ongoing commercial work, agree who should receive site findings.",
+//   },
+// ];
+
+// const settings = [
+//   {
+//     title: "Homes, flats and rentals",
+//     description:
+//       "Tell us which rooms are affected and what you’ve noticed. We help with issues including mice and rats, bed bugs, cockroaches, ants, and pests that damage carpets and textiles. We can also discuss wasp nests, suspected bumblebee activity and suitable bird proofing.",
+//     link: "/residential-pest-control/",
+//     action: "Explore residential pest control",
+//     Icon: House,
+//     theme: "bg-[#e9e1f6] text-[#221530]",
+//   },
+//   {
+//     title: "Businesses and managed sites",
+//     description:
+//       "For kitchens, hotels, offices, warehouses and other premises, we discuss how access, trading hours and shared spaces affect the work. Contact us about a specific issue, recurring monitoring or a programme for several sites.",
+//     link: "/commercial-pest-control/",
+//     action: "Explore commercial pest control",
+//     Icon: Building2,
+//     theme: "bg-[#6055A6] text-white",
+//   },
+// ];
+
+// const questions = [
+//   [
+//     "Where in London do you provide pest control?",
+//     "Superguard Pest Control UK covers residential and commercial properties across London. Include your full postcode when you contact us so we can discuss your property and available appointment options.",
+//   ],
+//   [
+//     "Can I contact you if I’m unsure which pest I’ve seen?",
+//     "Yes. Tell us what you saw, heard or found and where it happened. If you already have a photograph, mention it in your enquiry. That information helps us discuss where an inspection should focus.",
+//   ],
+//   [
+//     "Do you offer pest proofing as well as treatment?",
+//     "Yes. Depending on the property and what we find, we can discuss suitable measures for accessible entry points or bird proofing for ledges, balconies and rooflines. Ask which areas would be included in the work.",
+//   ],
+//   [
+//     "Can tenants and managing agents both get in touch?",
+//     "Yes. Tell us which property or units are affected, who can grant access and whether a landlord, tenant or managing agent is coordinating the visit.",
+//   ],
+//   [
+//     "What information helps when asking for a quote?",
+//     "Share your postcode, property type, affected areas and any previous work. For a business, include the number of sites and relevant access constraints. The price depends on the work and visits agreed.",
+//   ],
+//   [
+//     "Can I discuss ongoing commercial pest management?",
+//     "Yes. Include the site locations, operating hours and any recurring issues. We can discuss the areas you want covered, visit frequency and who should receive updates.",
+//   ],
+// ];
+
+// function Photo({ src, alt, eager = false, className }) {
+//   return (
+//     <img
+//       src={src}
+//       alt={alt}
+//       loading={eager ? "eager" : "lazy"}
+//       fetchPriority={eager ? "high" : undefined}
+//       decoding="async"
+//       onError={(event) => { event.currentTarget.hidden = true; }}
+//       className={className}
+//     />
+//   );
+// }
+
+// export default function About() {
+//   return (
+//     <main className="bg-white text-[#221530]">
+//       <script type="application/ld+json">
+//         {JSON.stringify(structuredData)}
+//       </script>
+
+//       <header className="relative isolate overflow-hidden bg-[#221530] text-white">
+//         <div
+//           aria-hidden="true"
+//           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#6055A6_0%,#371B4F_32%,transparent_68%)]"
+//         />
+//         <div className={wrap}>
+//           <nav aria-label="Breadcrumb" className="flex items-center gap-3 border-b border-white/25 py-4 text-sm text-white/85">
+//             <Link to="/" className={`hover:underline ${focus}`}>Home</Link>
+//             <span aria-hidden="true">/</span>
+//             <span aria-current="page">About us</span>
+//           </nav>
+
+//           <div className="grid items-end gap-8 py-10 sm:py-14 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
+//             <div>
+//               <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#e8e0fc]">
+//                 <MapPin size={17} aria-hidden="true" /> Serving London
+//               </p>
+//               <h1 className="text-[clamp(2.65rem,7vw,7.1rem)] font-semibold leading-[.93] tracking-[-.064em]">
+//                 About Superguard <span className="block text-[#d8caf4]">Pest Control UK</span>
+//               </h1>
+//             </div>
+//             <div className="border-l border-white/45 pl-5 sm:pl-7">
+//               <p className="max-w-[44ch] text-lg leading-relaxed text-white/90 sm:text-xl">
+//                 We provide pest inspections, treatment and proofing for homes and
+//                 businesses across London. Tell us what you’ve noticed and we’ll
+//                 discuss what needs checking at your property.
+//               </p>
+//               <div className="mt-6 flex flex-wrap gap-3">
+//                 <Link to={CONTACT} className={whiteButton}>
+//                   Discuss a pest problem <ArrowUpRight size={17} aria-hidden="true" />
+//                 </Link>
+//                 <a href="#our-approach" className={`${button} border border-white/40 hover:bg-white/10`}>
+//                   How we work <ArrowDown size={16} aria-hidden="true" />
+//                 </a>
+//               </div>
+//             </div>
+//           </div>
+
+//           <div className="relative mb-6 min-h-56 overflow-hidden rounded-t-[1.6rem] bg-[#371B4F] sm:min-h-80 lg:min-h-[27rem]">
+//             <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-linear-to-br from-[#6055A6] to-[#371B4F] text-white/55">
+//               <ScanLine size={54} strokeWidth={1} />
+//             </div>
+//             <Photo
+//               src="/images/about-superguard-banner.webp"
+//               alt="Superguard Pest Control technician at work"
+//               eager
+//               className="absolute inset-0 size-full object-cover"
+//             />
+//           </div>
+//         </div>
+//       </header>
+
+//       <section className={`${wrap} grid items-start gap-9 py-16 sm:py-24 lg:grid-cols-[.85fr_1.15fr] lg:gap-20`} aria-labelledby="about-overview">
+//         <h2 id="about-overview" className={display}>The property tells part of the story.</h2>
+//         <div className="max-w-[62ch] space-y-5 text-lg leading-relaxed text-[#371B4F]">
+//           <p>
+//             Scratching beside a kitchen cupboard, recurring insect activity in a
+//             hotel room and birds gathering above a shop entrance each call for
+//             different checks. We start with where the issue appears, how the
+//             space is used and which areas can be accessed.
+//           </p>
+//           <p>
+//             In a London flat, that might mean asking who can open a communal
+//             service cupboard. On a commercial site, it could mean planning access
+//             around deliveries or asking staff to identify the exact bay or room
+//             where activity was reported. Those details help define the visit and
+//             the options we can discuss with you.
+//           </p>
+//         </div>
+//       </section>
+
+//       <section id="our-approach" className="scroll-mt-36 bg-[#371B4F] text-white" aria-labelledby="approach-title">
+//         <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-[.88fr_1.12fr] lg:gap-20`}>
+//           <div>
+//             <h2 id="approach-title" className={display}>What happens when you call.</h2>
+//             <div className="relative mt-7 min-h-56 overflow-hidden rounded-2xl rounded-tr-[4rem] bg-[#6055A6] sm:min-h-72">
+//               <Photo
+//                 src="/images/about-story.webp"
+//                 alt="Superguard Pest Control technician inspecting a property"
+//                 className="absolute inset-0 size-full object-cover"
+//               />
+//             </div>
+//           </div>
+
+//           <ol className="border-t border-white/30">
+//             {steps.map(({ title, description }, index) => (
+//               <li key={title} className="grid grid-cols-[2.6rem_minmax(0,1fr)] gap-4 border-b border-white/30 py-5 sm:py-6">
+//                 <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-white text-sm font-bold text-[#371B4F]">
+//                   {String(index + 1).padStart(2, "0")}
+//                 </span>
+//                 <div>
+//                   <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
+//                   <p className="mt-2 max-w-[58ch] leading-relaxed text-white/85">{description}</p>
+//                 </div>
+//               </li>
+//             ))}
+//           </ol>
+//         </div>
+//       </section>
+
+//       <section className={`${wrap} py-16 sm:py-24`} aria-labelledby="properties-title">
+//         <h2 id="properties-title" className={display}>Who we work with.</h2>
+//         <div className="mt-8 grid gap-4 lg:grid-cols-[1.05fr_.95fr]">
+//           {settings.map(({ title, description, link, action, Icon, theme }) => (
+//             <article key={link} className={`${theme} flex flex-col items-start rounded-[1.6rem] p-6 sm:p-10`}>
+//               <span className="grid size-12 place-items-center rounded-xl bg-white text-[#371B4F]">
+//                 <Icon size={23} aria-hidden="true" />
+//               </span>
+//               <h3 className="mt-6 text-[clamp(1.75rem,3.7vw,3.2rem)] font-semibold leading-tight tracking-[-.04em]">{title}</h3>
+//               <p className="mt-4 max-w-[53ch] leading-relaxed sm:text-lg">{description}</p>
+//               <div className="mt-auto pt-6">
+//                 <Link to={link} className={whiteButton}>
+//                   {action} <ArrowUpRight size={17} aria-hidden="true" />
+//                 </Link>
+//               </div>
+//             </article>
+//           ))}
+//         </div>
+//       </section>
+
+//       <section className="border-y border-[#371B4F]/15 bg-[#f4effb]" aria-labelledby="coverage-title">
+//         <div className={`${wrap} grid items-center gap-8 py-14 sm:py-18 lg:grid-cols-[1fr_.86fr] lg:gap-20`}>
+//           <div>
+//             <MapPin size={27} className="mb-5 text-[#6055A6]" aria-hidden="true" />
+//             <h2 id="coverage-title" className={display}>Pest control across London.</h2>
+//           </div>
+//           <div>
+//             <p className="max-w-[52ch] text-lg leading-relaxed text-[#371B4F]">
+//               We cover homes and businesses across London. Send your postcode and
+//               tell us whether the activity is indoors, outdoors or in a shared
+//               part of the building. If you manage multiple locations, include a
+//               postcode and access contact for each site.
+//             </p>
+//             <Link to={CONTACT} className={`${darkButton} mt-6`}>
+//               Discuss your London postcode <ArrowUpRight size={17} aria-hidden="true" />
+//             </Link>
+//           </div>
+//         </div>
+//       </section>
+
+//       <section className={`${wrap} grid gap-9 py-16 sm:py-24 lg:grid-cols-[.75fr_1.25fr] lg:gap-16`} aria-labelledby="about-faq-title">
+//         <div>
+//           <h2 id="about-faq-title" className={display}>Good to know before you book.</h2>
+//           <p className="mt-5 max-w-[39ch] leading-relaxed text-[#371B4F]">
+//             Answers for homeowners, tenants and site managers arranging pest control in London.
+//           </p>
+//         </div>
+//         <div className="divide-y divide-[#371B4F]/20 border-y border-[#371B4F]/20">
+//           {questions.map(([question, answer]) => (
+//             <details key={question} className="group open:bg-[#f4effb]">
+//               <summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-semibold hover:bg-[#f4effb] [&::-webkit-details-marker]:hidden ${focus}`}>
+//                 {question}
+//                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#e9e1f6] text-[#371B4F]">
+//                   <Plus size={17} className="group-open:rotate-45 motion-safe:transition-transform" aria-hidden="true" />
+//                 </span>
+//               </summary>
+//               <p className="max-w-[66ch] px-4 pb-5 leading-relaxed text-[#371B4F]">{answer}</p>
+//             </details>
+//           ))}
+//         </div>
+//       </section>
+
+//       <section className="bg-linear-to-br from-[#221530] via-[#371B4F] to-[#6055A6] text-white" aria-labelledby="about-contact-title">
+//         <div className={`${wrap} flex flex-wrap items-end justify-between gap-8 py-14 sm:py-20`}>
+//           <div>
+//             <h2 id="about-contact-title" className={display}>Tell us what you’ve noticed.</h2>
+//             <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-white/90">
+//               Start with your London postcode, property type and where the activity
+//               appeared. We’ll discuss the next step with you.
+//             </p>
+//           </div>
+//           <div className="flex flex-wrap gap-3">
+//             <Link to={CONTACT} className={whiteButton}>
+//               Send an enquiry <ArrowUpRight size={17} aria-hidden="true" />
+//             </Link>
+//             <a href={CALL} className={`${button} border border-white/50 hover:bg-white/10`}>
+//               <Phone size={16} aria-hidden="true" /> {PHONE}
+//             </a>
+//           </div>
+//         </div>
+//       </section>
+//     </main>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import {
+//   ArrowDown,
+//   ArrowUpRight,
+//   Building2,
+//   CheckCircle2,
+//   House,
+//   MapPin,
+//   Phone,
+//   Plus,
+//   ScanLine,
+//   ShieldCheck,
+// } from "lucide-react";
+// import { Link } from "react-router-dom";
+
+// const PHONE = "07448 701144";
+// const CALL = "tel:+447448701144";
+// const CONTACT = "/contact-us/";
+// const site = "https://superguardpestcontrol.uk";
+
+// const wrap = "mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12";
+// const display =
+//   "text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance";
+// const focus =
+//   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c6fd6]";
+// const baseBtn = `inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold tracking-[-0.01em] motion-safe:transition-all motion-safe:duration-200 ${focus}`;
+// const primaryLightBtn = `${baseBtn} bg-white text-[#1e122b] shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-[#f3eeff]`;
+// const secondaryGhostBtn = `${baseBtn} border border-white/20 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.12]`;
+// const primaryDarkBtn = `${baseBtn} bg-[#2b1540] text-white shadow-md shadow-[#2b1540]/20 hover:-translate-y-0.5 hover:bg-[#4b3882]`;
+
+// export const aboutMetadata = {
+//   path: "/about-us/",
+//   title: "About Superguard Pest Control UK | London Pest Control",
+//   description:
+//     "Get to know Superguard Pest Control UK. Learn how we inspect, treat and help prevent pest problems in homes and businesses across London.",
+// };
+
+// const structuredData = {
+//   "@context": "https://schema.org",
+//   "@graph": [
+//     {
+//       "@type": "AboutPage",
+//       "@id": `${site}/about-us/#webpage`,
+//       url: `${site}/about-us/`,
+//       name: aboutMetadata.title,
+//       description: aboutMetadata.description,
+//       inLanguage: "en-GB",
+//       mainEntity: { "@id": `${site}/#organization` },
+//       breadcrumb: { "@id": `${site}/about-us/#breadcrumb` },
+//     },
+//     {
+//       "@type": "Organization",
+//       "@id": `${site}/#organization`,
+//       name: "Superguard Pest Control UK",
+//       url: `${site}/`,
+//       telephone: "+447448701144",
+//       email: "info@superguardpestcontrol.uk",
+//       areaServed: { "@type": "City", name: "London" },
+//     },
+//     {
+//       "@type": "BreadcrumbList",
+//       "@id": `${site}/about-us/#breadcrumb`,
+//       itemListElement: [
+//         { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+//         { "@type": "ListItem", position: 2, name: "About Us", item: `${site}/about-us/` },
+//       ],
+//     },
+//   ],
+// };
+
+// const highlights = [
+//   "Residential & commercial across London",
+//   "Targeted inspection, treatment & proofing",
+//   "Clear advice on access & next steps",
+// ];
+
+// const steps = [
+//   {
+//     title: "Start with what you’ve seen",
+//     description:
+//       "Tell us when the activity began, where it shows up and whether it has happened before. A postcode and clear room or site references help us discuss what needs checking.",
+//   },
+//   {
+//     title: "Check the affected areas",
+//     description:
+//       "We focus on accessible areas where activity has been reported and consider nearby routes that could explain it. For shared walls, risers or bin stores, a landlord or facilities contact may need to arrange access.",
+//   },
+//   {
+//     title: "Explain what the findings mean",
+//     description:
+//       "We discuss which treatment, proofing or monitoring options suit the property. If more access or further investigation is needed, we explain what would help before setting the scope.",
+//   },
+//   {
+//     title: "Agree what to watch for afterwards",
+//     description:
+//       "Ask what to record if activity returns, who should follow up on maintenance and whether another visit is appropriate. For ongoing commercial work, agree who should receive site findings.",
+//   },
+// ];
+
+// const settings = [
+//   {
+//     title: "Homes, flats and rentals",
+//     badge: "Residential",
+//     description:
+//       "Tell us which rooms are affected and what you’ve noticed. We help with issues including mice and rats, bed bugs, cockroaches, ants, and pests that damage carpets and textiles. We can also discuss wasp nests, suspected bumblebee activity and suitable bird proofing.",
+//     link: "/residential-pest-control/",
+//     action: "Explore residential pest control",
+//     Icon: House,
+//     cardClass:
+//       "border border-[#4b3882]/15 bg-gradient-to-br from-[#f6f2fc] via-[#efe8fa] to-[#e6dcf8] text-[#1e122b] shadow-sm hover:border-[#6055A6]/35 hover:shadow-xl hover:shadow-[#371B4F]/10",
+//     iconClass: "bg-white text-[#2b1540] ring-1 ring-[#371B4F]/10 shadow-xs",
+//     badgeClass: "bg-white/80 text-[#371B4F] ring-1 ring-[#371B4F]/10",
+//     btnClass:
+//       "bg-[#2b1540] text-white hover:bg-[#4b3882] shadow-md shadow-[#2b1540]/15",
+//   },
+//   {
+//     title: "Businesses and managed sites",
+//     badge: "Commercial",
+//     description:
+//       "For kitchens, hotels, offices, warehouses and other premises, we discuss how access, trading hours and shared spaces affect the work. Contact us about a specific issue, recurring monitoring or a programme for several sites.",
+//     link: "/commercial-pest-control/",
+//     action: "Explore commercial pest control",
+//     Icon: Building2,
+//     cardClass:
+//       "border border-white/10 bg-gradient-to-br from-[#341c4e] via-[#452c73] to-[#5d4fa3] text-white shadow-xl shadow-[#221530]/20 hover:border-white/25 hover:shadow-2xl hover:shadow-[#221530]/30",
+//     iconClass: "bg-white/12 text-white ring-1 ring-white/20 backdrop-blur-sm",
+//     badgeClass: "bg-white/12 text-[#e8e0fc] ring-1 ring-white/15",
+//     btnClass:
+//       "bg-white text-[#1e122b] hover:bg-[#f3eeff] shadow-md shadow-black/20",
+//   },
+// ];
+
+// const questions = [
+//   [
+//     "Where in London do you provide pest control?",
+//     "Superguard Pest Control UK covers residential and commercial properties across London. Include your full postcode when you contact us so we can discuss your property and available appointment options.",
+//   ],
+//   [
+//     "Can I contact you if I’m unsure which pest I’ve seen?",
+//     "Yes. Tell us what you saw, heard or found and where it happened. If you already have a photograph, mention it in your enquiry. That information helps us discuss where an inspection should focus.",
+//   ],
+//   [
+//     "Do you offer pest proofing as well as treatment?",
+//     "Yes. Depending on the property and what we find, we can discuss suitable measures for accessible entry points or bird proofing for ledges, balconies and rooflines. Ask which areas would be included in the work.",
+//   ],
+//   [
+//     "Can tenants and managing agents both get in touch?",
+//     "Yes. Tell us which property or units are affected, who can grant access and whether a landlord, tenant or managing agent is coordinating the visit.",
+//   ],
+//   [
+//     "What information helps when asking for a quote?",
+//     "Share your postcode, property type, affected areas and any previous work. For a business, include the number of sites and relevant access constraints. The price depends on the work and visits agreed.",
+//   ],
+//   [
+//     "Can I discuss ongoing commercial pest management?",
+//     "Yes. Include the site locations, operating hours and any recurring issues. We can discuss the areas you want covered, visit frequency and who should receive updates.",
+//   ],
+// ];
+
+// function Photo({ src, alt, eager = false, className }) {
+//   return (
+//     <img
+//       src={src}
+//       alt={alt}
+//       loading={eager ? "eager" : "lazy"}
+//       fetchPriority={eager ? "high" : undefined}
+//       decoding="async"
+//       onError={(event) => {
+//         event.currentTarget.hidden = true;
+//       }}
+//       className={className}
+//     />
+//   );
+// }
+
+// export default function About() {
+//   return (
+//     <main className="bg-[#fcfbfe] text-[#1e122b] selection:bg-[#6055A6] selection:text-white">
+//       <script type="application/ld+json">
+//         {JSON.stringify(structuredData)}
+//       </script>
+
+//       {/* Modern Hero with Ambient Glows & Framed Visual */}
+//       <header className="relative isolate overflow-hidden bg-[#180d24] text-white">
+//         <div
+//           aria-hidden="true"
+//           className="pointer-events-none absolute -top-28 right-[-8%] -z-10 h-[34rem] w-[34rem] rounded-full bg-[#6d5dfc]/30 blur-[120px]"
+//         />
+//         <div
+//           aria-hidden="true"
+//           className="pointer-events-none absolute bottom-10 left-[-10%] -z-10 h-[26rem] w-[26rem] rounded-full bg-[#3b1c63]/60 blur-[110px]"
+//         />
+
+//         <div className={wrap}>
+//           <nav
+//             aria-label="Breadcrumb"
+//             className="flex items-center gap-2.5 border-b border-white/10 py-4 text-xs font-medium tracking-wide text-white/70 sm:text-sm"
+//           >
+//             <Link to="/" className={`hover:text-white ${focus}`}>
+//               Home
+//             </Link>
+//             <span aria-hidden="true" className="text-white/35">
+//               /
+//             </span>
+//             <span aria-current="page" className="text-white">
+//               About us
+//             </span>
+//           </nav>
+
+//           <div className="grid items-end gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_.8fr] lg:gap-14">
+//             <div>
+//               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-[#e4dcff] backdrop-blur-md">
+//                 <MapPin size={14} className="text-[#a599ff]" aria-hidden="true" />
+//                 <span>Serving Greater London</span>
+//               </div>
+
+//               <h1 className="text-[clamp(2.5rem,6.5vw,6rem)] font-semibold leading-[0.96] tracking-[-0.05em]">
+//                 About Superguard{" "}
+//                 <span className="mt-1 block bg-gradient-to-r from-white via-[#dfd6ff] to-[#b5a7f8] bg-clip-text text-transparent">
+//                   Pest Control UK
+//                 </span>
+//               </h1>
+//             </div>
+
+//             <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-md sm:p-7">
+//               <p className="max-w-[44ch] text-base leading-relaxed text-white/85 sm:text-lg">
+//                 We provide pest inspections, treatment and proofing for homes and
+//                 businesses across London. Tell us what you’ve noticed and we’ll
+//                 discuss what needs checking at your property.
+//               </p>
+
+//               <div className="mt-6 flex flex-wrap gap-3">
+//                 <Link to={CONTACT} className={primaryLightBtn}>
+//                   Discuss a pest problem{" "}
+//                   <ArrowUpRight size={17} aria-hidden="true" />
+//                 </Link>
+//                 <a href="#our-approach" className={secondaryGhostBtn}>
+//                   How we work <ArrowDown size={16} aria-hidden="true" />
+//                 </a>
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Hero Banner Container */}
+//           <div className="relative mt-2 overflow-hidden rounded-t-[2rem] border-x border-t border-white/15 bg-[#251538] shadow-2xl shadow-black/40">
+//             <div className="relative min-h-60 sm:min-h-80 lg:min-h-[29rem]">
+//               <div
+//                 aria-hidden="true"
+//                 className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#4b3882]/60 to-[#221530] text-white/40"
+//               >
+//                 <ScanLine size={56} strokeWidth={1.2} />
+//               </div>
+//               <Photo
+//                 src="/images/about-superguard-banner.webp"
+//                 alt="Superguard Pest Control technician at work"
+//                 eager
+//                 className="absolute inset-0 size-full object-cover"
+//               />
+//               <div
+//                 aria-hidden="true"
+//                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#180d24]/70 via-transparent to-transparent"
+//               />
+//             </div>
+//           </div>
+//         </div>
+//       </header>
+
+//       {/* Overview Editorial Section */}
+//       <section
+//         className={`${wrap} py-20 sm:py-28`}
+//         aria-labelledby="about-overview"
+//       >
+//         <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+//           <div className="lg:sticky lg:top-28">
+//             <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#6055A6] uppercase">
+//               <ShieldCheck size={15} aria-hidden="true" /> Context First
+//             </span>
+//             <h2 id="about-overview" className={`${display} mt-3`}>
+//               The property tells part of the story.
+//             </h2>
+
+//             <ul className="mt-8 space-y-3 border-t border-[#221530]/10 pt-6 text-sm font-medium text-[#371B4F]">
+//               {highlights.map((item) => (
+//                 <li key={item} className="flex items-center gap-2.5">
+//                   <CheckCircle2
+//                     size={17}
+//                     className="shrink-0 text-[#6055A6]"
+//                     aria-hidden="true"
+//                   />
+//                   <span>{item}</span>
+//                 </li>
+//               ))}
+//             </ul>
+//           </div>
+
+//           <div className="space-y-6 rounded-3xl border border-[#221530]/10 bg-white p-7 shadow-sm sm:p-10">
+//             <p className="max-w-[62ch] text-lg leading-relaxed text-[#2b193d] sm:text-xl">
+//               Scratching beside a kitchen cupboard, recurring insect activity in a
+//               hotel room and birds gathering above a shop entrance each call for
+//               different checks. We start with where the issue appears, how the
+//               space is used and which areas can be accessed.
+//             </p>
+//             <div className="h-px w-full bg-gradient-to-r from-[#6055A6]/20 via-[#221530]/10 to-transparent" />
+//             <p className="max-w-[62ch] text-base leading-relaxed text-[#47335c] sm:text-lg">
+//               In a London flat, that might mean asking who can open a communal
+//               service cupboard. On a commercial site, it could mean planning
+//               access around deliveries or asking staff to identify the exact bay
+//               or room where activity was reported. Those details help define the
+//               visit and the options we can discuss with you.
+//             </p>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Process / Approach Section */}
+//       <section
+//         id="our-approach"
+//         className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-[#2a1540] via-[#371B4F] to-[#231136] text-white"
+//         aria-labelledby="approach-title"
+//       >
+//         <div
+//           aria-hidden="true"
+//           className="pointer-events-none absolute top-0 right-0 h-[28rem] w-[28rem] rounded-full bg-[#7c6fd6]/20 blur-[120px]"
+//         />
+
+//         <div
+//           className={`${wrap} grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}
+//         >
+//           <div className="lg:sticky lg:top-28 lg:self-start">
+//             <span className="text-xs font-bold tracking-[0.14em] text-[#c7baff] uppercase">
+//               Our Process
+//             </span>
+//             <h2 id="approach-title" className={`${display} mt-3`}>
+//               What happens when you call.
+//             </h2>
+//             <p className="mt-4 max-w-[40ch] text-base leading-relaxed text-white/75">
+//               A clear, practical four-step conversation from initial symptoms to
+//               ongoing prevention.
+//             </p>
+
+//             <div className="relative mt-8 min-h-60 overflow-hidden rounded-3xl border border-white/15 bg-[#4b3882]/50 shadow-2xl sm:min-h-72">
+//               <Photo
+//                 src="/images/about-story.webp"
+//                 alt="Superguard Pest Control technician inspecting a property"
+//                 className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+//               />
+//             </div>
+//           </div>
+
+//           <ol className="space-y-4">
+//             {steps.map(({ title, description }, index) => (
+//               <li
+//                 key={title}
+//                 className="group rounded-2xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-xs transition-all duration-200 hover:border-white/25 hover:bg-white/[0.07] sm:p-7"
+//               >
+//                 <div className="flex items-start gap-4 sm:gap-5">
+//                   <span
+//                     aria-hidden="true"
+//                     className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-[#2b1540] shadow-sm transition-transform duration-200 group-hover:scale-105"
+//                   >
+//                     {String(index + 1).padStart(2, "0")}
+//                   </span>
+//                   <div>
+//                     <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+//                       {title}
+//                     </h3>
+//                     <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base">
+//                       {description}
+//                     </p>
+//                   </div>
+//                 </div>
+//               </li>
+//             ))}
+//           </ol>
+//         </div>
+//       </section>
+
+//       {/* Settings / Who We Work With */}
+//       <section className={`${wrap} py-20 sm:py-28`} aria-labelledby="properties-title">
+//         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+//           <div>
+//             <span className="text-xs font-bold tracking-[0.14em] text-[#6055A6] uppercase">
+//               Tailored Support
+//             </span>
+//             <h2 id="properties-title" className={`${display} mt-2`}>
+//               Who we work with.
+//             </h2>
+//           </div>
+//         </div>
+
+//         <div className="mt-10 grid gap-6 lg:grid-cols-2">
+//           {settings.map(
+//             ({
+//               title,
+//               badge,
+//               description,
+//               link,
+//               action,
+//               Icon,
+//               cardClass,
+//               iconClass,
+//               badgeClass,
+//               btnClass,
+//             }) => (
+//               <article
+//                 key={link}
+//                 className={`${cardClass} flex flex-col items-start rounded-[2rem] p-7 transition-all duration-300 sm:p-10`}
+//               >
+//                 <div className="flex w-full items-center justify-between gap-4">
+//                   <span
+//                     className={`grid size-13 place-items-center rounded-2xl ${iconClass}`}
+//                   >
+//                     <Icon size={24} aria-hidden="true" />
+//                   </span>
+//                   <span
+//                     className={`rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide ${badgeClass}`}
+//                   >
+//                     {badge}
+//                   </span>
+//                 </div>
+
+//                 <h3 className="mt-7 text-[clamp(1.75rem,3.3vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
+//                   {title}
+//                 </h3>
+
+//                 <p className="mt-4 max-w-[54ch] text-base leading-relaxed opacity-90 sm:text-lg">
+//                   {description}
+//                 </p>
+
+//                 <div className="mt-8 pt-2">
+//                   <Link to={link} className={`${baseBtn} ${btnClass}`}>
+//                     {action} <ArrowUpRight size={17} aria-hidden="true" />
+//                   </Link>
+//                 </div>
+//               </article>
+//             )
+//           )}
+//         </div>
+//       </section>
+
+//       {/* London Coverage Callout */}
+//       <section
+//         className="border-y border-[#371B4F]/10 bg-gradient-to-r from-[#f5f0fc] via-[#efe8fa] to-[#f7f4fd]"
+//         aria-labelledby="coverage-title"
+//       >
+//         <div
+//           className={`${wrap} grid items-center gap-8 py-16 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16`}
+//         >
+//           <div>
+//             <div className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-[#6055A6]/12 text-[#4b3882]">
+//               <MapPin size={24} aria-hidden="true" />
+//             </div>
+//             <h2 id="coverage-title" className={display}>
+//               Pest control across London.
+//             </h2>
+//           </div>
+
+//           <div className="rounded-3xl border border-[#371B4F]/10 bg-white/80 p-6 backdrop-blur-xs sm:p-8">
+//             <p className="max-w-[52ch] text-base leading-relaxed text-[#2f1b45] sm:text-lg">
+//               We cover homes and businesses across London. Send your postcode and
+//               tell us whether the activity is indoors, outdoors or in a shared
+//               part of the building. If you manage multiple locations, include a
+//               postcode and access contact for each site.
+//             </p>
+//             <Link to={CONTACT} className={`${primaryDarkBtn} mt-6`}>
+//               Discuss your London postcode{" "}
+//               <ArrowUpRight size={17} aria-hidden="true" />
+//             </Link>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* FAQ Accordion */}
+//       <section
+//         className={`${wrap} grid gap-10 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}
+//         aria-labelledby="about-faq-title"
+//       >
+//         <div className="lg:sticky lg:top-28 lg:self-start">
+//           <span className="text-xs font-bold tracking-[0.14em] text-[#6055A6] uppercase">
+//             Quick Answers
+//           </span>
+//           <h2 id="about-faq-title" className={`${display} mt-2`}>
+//             Good to know before you book.
+//           </h2>
+//           <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-[#47335c]">
+//             Answers for homeowners, tenants and site managers arranging pest
+//             control in London.
+//           </p>
+//         </div>
+
+//         <div className="space-y-3">
+//           {questions.map(([question, answer]) => (
+//             <details
+//               key={question}
+//               className="group overflow-hidden rounded-2xl border border-[#221530]/12 bg-white transition-colors open:border-[#6055A6]/35 open:bg-[#f8f5fd]"
+//             >
+//               <summary
+//                 className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#1e122b] transition-colors hover:bg-[#f6f2fc] sm:px-6 sm:text-lg [&::-webkit-details-marker]:hidden ${focus}`}
+//               >
+//                 <span>{question}</span>
+//                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ede7f8] text-[#371B4F] transition-colors group-open:bg-[#371B4F] group-open:text-white">
+//                   <Plus
+//                     size={17}
+//                     className="transition-transform duration-200 group-open:rotate-45"
+//                     aria-hidden="true"
+//                   />
+//                 </span>
+//               </summary>
+//               <p className="max-w-[66ch] px-5 pt-1 pb-5 text-sm leading-relaxed text-[#47335c] sm:px-6 sm:text-base">
+//                 {answer}
+//               </p>
+//             </details>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Bottom CTA Banner */}
+//       <section
+//         className="relative overflow-hidden bg-gradient-to-br from-[#180d24] via-[#371B4F] to-[#58499c] text-white"
+//         aria-labelledby="about-contact-title"
+//       >
+//         <div
+//           aria-hidden="true"
+//           className="pointer-events-none absolute -right-20 -bottom-24 h-80 w-80 rounded-full bg-[#8e80ff]/25 blur-[100px]"
+//         />
+
+//         <div
+//           className={`${wrap} relative flex flex-wrap items-end justify-between gap-8 py-16 sm:py-24`}
+//         >
+//           <div>
+//             <h2 id="about-contact-title" className={display}>
+//               Tell us what you’ve noticed.
+//             </h2>
+//             <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-white/85 sm:text-lg">
+//               Start with your London postcode, property type and where the
+//               activity appeared. We’ll discuss the next step with you.
+//             </p>
+//           </div>
+
+//           <div className="flex flex-wrap gap-3">
+//             <Link to={CONTACT} className={primaryLightBtn}>
+//               Send an enquiry <ArrowUpRight size={17} aria-hidden="true" />
+//             </Link>
+//             <a href={CALL} className={secondaryGhostBtn}>
+//               <Phone size={16} aria-hidden="true" /> {PHONE}
+//             </a>
+//           </div>
+//         </div>
+//       </section>
+//     </main>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import {
-  ArrowRight,
+  ArrowDown,
   ArrowUpRight,
+  Building2,
+  CheckCircle2,
+  House,
   MapPin,
   Phone,
+  Plus,
+  ScanLine,
   ShieldCheck,
-  Wrench,
-  Home,
-  Building2,
-  Crosshair,
-  Eye,
-  Route,
-  Check,
-  MoveUpRight,
-  Shield,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const About = () => {
-  const LOCAL = {
-    company: "SuperGuard Pest Control",
-    shortName: "SuperGuard",
-    area: "Brighton",
-    city: "London",
-    postcode: "",
-    streetAddress: "Brighton",
-    fullAddress: "Brighton, London",
-    phoneDisplay: "07748 870519",
-    phoneTel: "+447748870519",
-  };
+const PHONE = "07448 701144";
+const CALL = "tel:+447448701144";
+const CONTACT = "/contact-us/";
+const site = "https://superguardpestcontrol.uk";
 
-  const principles = [
-    {
-      number: "01",
-      icon: Eye,
-      eyebrow: "Observe",
-      title: "Look beyond the obvious.",
-      text: "Droppings, damage, scratching sounds, insects and nests can all reveal part of a pest problem. Understanding the wider picture helps establish what may be happening.",
-    },
-    {
-      number: "02",
-      icon: Crosshair,
-      eyebrow: "Identify",
-      title: "Find the reason behind the activity.",
-      text: "Entry gaps, harbourage and conditions around a property can help explain why pests are present. Identifying possible causes helps guide the next steps.",
-    },
-    {
-      number: "03",
-      icon: Wrench,
-      eyebrow: "Respond",
-      title: "Choose an approach that fits.",
-      text: "A mouse problem in a home is different from cockroach activity in a workplace. The pest, property and circumstances all matter when considering treatment.",
-    },
-    {
-      number: "04",
-      icon: Route,
-      eyebrow: "Prevent",
-      title: "Think about what happens next.",
-      text: "Where appropriate, practical recommendations can help reduce pest access, remove attractive conditions and lower the likelihood of recurring activity.",
-    },
-  ];
+const wrap = "mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12";
+const display =
+  "text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-balance";
+const focus =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c6fd6]";
+const baseBtn = `inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold tracking-[-0.01em] motion-safe:transition-all motion-safe:duration-200 ${focus}`;
+const primaryLightBtn = `${baseBtn} bg-white text-[#1e122b] shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-[#f3eeff]`;
+const secondaryGhostBtn = `${baseBtn} border border-white/20 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.12]`;
+const primaryDarkBtn = `${baseBtn} bg-[#2b1540] text-white shadow-md shadow-[#2b1540]/20 hover:-translate-y-0.5 hover:bg-[#4b3882]`;
 
-  const serviceGroups = [
+export const aboutMetadata = {
+  path: "/about-us/",
+  title: "About Superguard Pest Control UK | London Pest Control",
+  description:
+    "Get to know Superguard Pest Control UK. Learn how we inspect, treat and help prevent pest problems in homes and businesses across London.",
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      number: "01",
-      title: "Insect management",
-      label: "INSIDE & OUTSIDE",
-      description:
-        "Support for common crawling and flying insect problems in residential and commercial properties.",
-      services: [
-        "Ant Control",
-        "Bed Bug Treatment",
-        "Carpet Moth Treatment",
-        "Carpet Beetle Control",
-        "Cockroach Control",
-        "Flea Treatment",
-        "Wasp Nest Control",
-        "Bee Activity Support",
+      "@type": "AboutPage",
+      "@id": `${site}/about-us/#webpage`,
+      url: `${site}/about-us/`,
+      name: aboutMetadata.title,
+      description: aboutMetadata.description,
+      inLanguage: "en-GB",
+      mainEntity: { "@id": `${site}/#organization` },
+      breadcrumb: { "@id": `${site}/about-us/#breadcrumb` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site}/#organization`,
+      name: "Superguard Pest Control UK",
+      url: `${site}/`,
+      telephone: "+447448701144",
+      email: "info@superguardpestcontrol.uk",
+      areaServed: { "@type": "City", name: "London" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${site}/about-us/#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+        { "@type": "ListItem", position: 2, name: "About Us", item: `${site}/about-us/` },
       ],
     },
-    {
-      number: "02",
-      title: "Rodent management",
-      label: "TRACK · CONTROL · PREVENT",
-      description:
-        "Practical support for rodent activity, with attention to signs, access points and property conditions.",
-      services: ["Rats & Mice Control", "Squirrel Control"],
-    },
-    {
-      number: "03",
-      title: "Protection & proofing",
-      label: "PROPERTY PROTECTION",
-      description:
-        "Measures to help address access points and reduce opportunities for pest activity around a property.",
-      services: ["Bird Control", "Property Proofing", "General Pest Inspection"],
-    },
-  ];
+  ],
+};
 
-  const propertyTypes = [
-    {
-      icon: Home,
-      number: "01",
-      title: "Homes & flats",
-      text: "Pest-control support for everyday residential settings across Brighton.",
-    },
-    {
-      icon: Building2,
-      number: "02",
-      title: "Rental properties",
-      text: "Practical help for rented homes and accommodation.",
-    },
-    {
-      icon: ShieldCheck,
-      number: "03",
-      title: "Landlords",
-      text: "Property-focused support when pest activity is reported.",
-    },
-    {
-      icon: Building2,
-      number: "04",
-      title: "Offices",
-      text: "Solutions considered around workplace requirements.",
-    },
-    {
-      icon: Home,
-      number: "05",
-      title: "Retail premises",
-      text: "Support for shops and customer-facing environments.",
-    },
-    {
-      icon: Building2,
-      number: "06",
-      title: "Commercial buildings",
-      text: "Approaches tailored to different commercial spaces.",
-    },
-  ];
+const highlights = [
+  "Residential & commercial across London",
+  "Targeted inspection, treatment & proofing",
+  "Clear advice on access & next steps",
+];
 
-  const serviceHighlights = [
-    "Residential properties",
-    "Rental accommodation",
-    "Workplaces",
-    "Commercial premises",
-  ];
+const steps = [
+  {
+    title: "Start with what you’ve seen",
+    description:
+      "Tell us when the activity began, where it shows up and whether it has happened before. A postcode and clear room or site references help us discuss what needs checking.",
+  },
+  {
+    title: "Check the affected areas",
+    description:
+      "We focus on accessible areas where activity has been reported and consider nearby routes that could explain it. For shared walls, risers or bin stores, a landlord or facilities contact may need to arrange access.",
+  },
+  {
+    title: "Explain what the findings mean",
+    description:
+      "We discuss which treatment, proofing or monitoring options suit the property. If more access or further investigation is needed, we explain what would help before setting the scope.",
+  },
+  {
+    title: "Agree what to watch for afterwards",
+    description:
+      "Ask what to record if activity returns, who should follow up on maintenance and whether another visit is appropriate. For ongoing commercial work, agree who should receive site findings.",
+  },
+];
 
+const settings = [
+  {
+    title: "Homes, flats and rentals",
+    badge: "Residential",
+    description:
+      "Tell us which rooms are affected and what you’ve noticed. We help with issues including mice and rats, bed bugs, cockroaches, ants, and pests that damage carpets and textiles. We can also discuss wasp nests, suspected bumblebee activity and suitable bird proofing.",
+    link: "/residential-pest-control/",
+    action: "Explore residential pest control",
+    Icon: House,
+    cardClass:
+      "border border-[#4b3882]/15 bg-gradient-to-br from-[#f6f2fc] via-[#efe8fa] to-[#e6dcf8] text-[#1e122b] shadow-sm hover:border-[#6055A6]/35 hover:shadow-xl hover:shadow-[#371B4F]/10",
+    iconClass: "bg-white text-[#2b1540] ring-1 ring-[#371B4F]/10 shadow-xs",
+    badgeClass: "bg-white/80 text-[#371B4F] ring-1 ring-[#371B4F]/10",
+    btnClass:
+      "bg-[#2b1540] text-white hover:bg-[#4b3882] shadow-md shadow-[#2b1540]/15",
+  },
+  {
+    title: "Businesses and managed sites",
+    badge: "Commercial",
+    description:
+      "For kitchens, hotels, offices, warehouses and other premises, we discuss how access, trading hours and shared spaces affect the work. Contact us about a specific issue, recurring monitoring or a programme for several sites.",
+    link: "/commercial-pest-control/",
+    action: "Explore commercial pest control",
+    Icon: Building2,
+    cardClass:
+      "border border-white/10 bg-gradient-to-br from-[#341c4e] via-[#452c73] to-[#5d4fa3] text-white shadow-xl shadow-[#221530]/20 hover:border-white/25 hover:shadow-2xl hover:shadow-[#221530]/30",
+    iconClass: "bg-white/12 text-white ring-1 ring-white/20 backdrop-blur-sm",
+    badgeClass: "bg-white/12 text-[#e8e0fc] ring-1 ring-white/15",
+    btnClass:
+      "bg-white text-[#1e122b] hover:bg-[#f3eeff] shadow-md shadow-black/20",
+  },
+];
+
+const questions = [
+  [
+    "Where in London do you provide pest control?",
+    "Superguard Pest Control UK covers residential and commercial properties across London. Include your full postcode when you contact us so we can discuss your property and available appointment options.",
+  ],
+  [
+    "Can I contact you if I’m unsure which pest I’ve seen?",
+    "Yes. Tell us what you saw, heard or found and where it happened. If you already have a photograph, mention it in your enquiry. That information helps us discuss where an inspection should focus.",
+  ],
+  [
+    "Do you offer pest proofing as well as treatment?",
+    "Yes. Depending on the property and what we find, we can discuss suitable measures for accessible entry points or bird proofing for ledges, balconies and rooflines. Ask which areas would be included in the work.",
+  ],
+  [
+    "Can tenants and managing agents both get in touch?",
+    "Yes. Tell us which property or units are affected, who can grant access and whether a landlord, tenant or managing agent is coordinating the visit.",
+  ],
+  [
+    "What information helps when asking for a quote?",
+    "Share your postcode, property type, affected areas and any previous work. For a business, include the number of sites and relevant access constraints. The price depends on the work and visits agreed.",
+  ],
+  [
+    "Can I discuss ongoing commercial pest management?",
+    "Yes. Include the site locations, operating hours and any recurring issues. We can discuss the areas you want covered, visit frequency and who should receive updates.",
+  ],
+];
+
+function Photo({ src, alt, eager = false, className }) {
   return (
-    <main className="overflow-hidden mt-10 bg-[#F7F6FA] text-[#17151B]">
-      {/* ========== NEW HERO – COMPLETELY DIFFERENT ========== */}
-      <section className="relative min-h-[90vh] flex items-end bg-[#17151B] text-white overflow-hidden">
-        {/* Background layers */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#6055A6] via-[#4A4190] to-[#17151B]" />
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 20% 30%, rgba(201,195,240,0.25) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(96,85,166,0.4) 0%, transparent 50%)",
-            }}
-          />
-        </div>
+    <img
+      src={src}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
+      onError={(event) => {
+        event.currentTarget.hidden = true;
+      }}
+      className={className}
+    />
+  );
+}
 
-        {/* Large floating organic shapes */}
+export default function About() {
+  return (
+    <main className="bg-[#fcfbfe] text-[#1e122b] selection:bg-[#6055A6] selection:text-white">
+      <script type="application/ld+json">
+        {JSON.stringify(structuredData)}
+      </script>
+
+      {/* Modern Hero with Ambient Glows & Framed Visual */}
+      <header className="relative isolate overflow-hidden bg-[#180d24] text-white">
         <div
-          className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] opacity-20"
-          style={{
-            clipPath: "polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)",
-            background: "linear-gradient(160deg, #C9C3F0, transparent)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 right-[-8%] -z-10 h-[34rem] w-[34rem] rounded-full bg-[#6d5dfc]/30 blur-[120px]"
         />
         <div
-          className="pointer-events-none absolute -left-32 bottom-0 h-[380px] w-[380px] opacity-25"
-          style={{
-            clipPath: "polygon(0 0, 100% 25%, 70% 100%, 0 80%)",
-            background: "linear-gradient(45deg, #6055A6, transparent)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-10 left-[-10%] -z-10 h-[26rem] w-[26rem] rounded-full bg-[#3b1c63]/60 blur-[110px]"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1540px] px-5 pb-16 pt-24 sm:px-8 lg:px-12 lg:pb-24">
-          {/* Top meta */}
-          <div className="mb-12 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm">
-                <Shield size={18} />
-              </span>
-              <div>
-                <span className="block text-[11px] font-black uppercase tracking-[0.18em]">
-                  SuperGuard
-                </span>
-                <span className="block text-[9px] uppercase tracking-[0.2em] text-white/60">
-                  Brighton · Pest Control
-                </span>
-              </div>
-            </div>
-            <span className="rounded-full border border-white/25 bg-white/5 px-4 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/70">
+        <div className={wrap}>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2.5 border-b border-white/10 py-4 text-xs font-medium tracking-wide text-white/70 sm:text-sm"
+          >
+            <Link to="/" className={`hover:text-white ${focus}`}>
+              Home
+            </Link>
+            <span aria-hidden="true" className="text-white/35">
+              /
+            </span>
+            <span aria-current="page" className="text-white">
               About us
             </span>
-          </div>
+          </nav>
 
-          <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-            {/* Left content */}
+          <div className="grid items-end gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_.8fr] lg:gap-14">
             <div>
-              <p className="mb-6 text-[10px] font-black uppercase tracking-[0.28em] text-[#C9C3F0]">
-                A different way of thinking
-              </p>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-[#e4dcff] backdrop-blur-md">
+                <MapPin size={14} className="text-[#a599ff]" aria-hidden="true" />
+                <span>Serving Greater London</span>
+              </div>
 
-              <h1 className="max-w-3xl text-[clamp(3.6rem,9vw,8.2rem)] font-black leading-[0.82] tracking-[-0.075em]">
-                We look
-                <span className="block text-white/50">past the</span>
-                <span className="block">obvious.</span>
+              <h1 className="text-[clamp(2.5rem,6.5vw,6rem)] font-semibold leading-[0.96] tracking-[-0.05em]">
+                About Superguard{" "}
+                <span className="mt-1 block bg-gradient-to-r from-white via-[#dfd6ff] to-[#b5a7f8] bg-clip-text text-transparent">
+                  Pest Control UK
+                </span>
               </h1>
+            </div>
 
-              <p className="mt-8 max-w-lg text-base leading-8 text-white/75 sm:text-lg">
-                SuperGuard approaches every pest issue by first understanding
-                the property, the signs and the conditions around it. Practical
-                support for homes and businesses across Brighton and nearby areas.
+            <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-md sm:p-7">
+              <p className="max-w-[44ch] text-base leading-relaxed text-white/85 sm:text-lg">
+                We provide pest inspections, treatment and proofing for homes and
+                businesses across London. Tell us what you’ve noticed and we’ll
+                discuss what needs checking at your property.
               </p>
 
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  to="/contact-us/"
-                  className="group inline-flex min-h-[56px] items-center gap-5 rounded-full bg-white px-7 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-[#51478F] transition hover:bg-[#E9E5FF]"
-                >
-                  Talk to our team
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6055A6] text-white transition group-hover:translate-x-0.5">
-                    <ArrowRight size={16} />
-                  </span>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link to={CONTACT} className={primaryLightBtn}>
+                  Discuss a pest problem{" "}
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>
-
-                <a
-                  href={`tel:${LOCAL.phoneTel}`}
-                  className="inline-flex min-h-[56px] items-center gap-3 rounded-full border border-white/35 px-6 text-[11px] font-black uppercase tracking-[0.12em] transition hover:bg-white/10"
-                >
-                  <Phone size={15} />
-                  {LOCAL.phoneDisplay}
+                <a href="#our-approach" className={secondaryGhostBtn}>
+                  How we work <ArrowDown size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
+          </div>
 
-            {/* Right floating info card */}
-            <div className="relative lg:justify-self-end">
+          {/* Hero Banner Container */}
+          <div className="relative mt-2 overflow-hidden rounded-t-[2rem] border-x border-t border-white/15 bg-[#251538] shadow-2xl shadow-black/40">
+            <div className="relative aspect-video">
               <div
-                className="relative overflow-hidden bg-white/10 p-8 backdrop-blur-md sm:p-9"
-                style={{
-                  clipPath: "polygon(0 0, 100% 0, 100% 88%, 90% 100%, 0 100%)",
-                }}
+                aria-hidden="true"
+                className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#4b3882]/60 to-[#221530] text-white/40"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#6055A6]">
-                    <MapPin size={18} />
+                <ScanLine size={56} strokeWidth={1.2} />
+              </div>
+              <Photo
+                src="/images/about-superguard-banner.webp"
+                alt="Superguard Pest Control technician at work"
+                eager
+                className="absolute inset-0 size-full object-contain"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#180d24]/70 via-transparent to-transparent"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Overview Editorial Section */}
+      <section
+        className={`${wrap} py-20 sm:py-28`}
+        aria-labelledby="about-overview"
+      >
+        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#6055A6] uppercase">
+              <ShieldCheck size={15} aria-hidden="true" /> Context First
+            </span>
+            <h2 id="about-overview" className={`${display} mt-3`}>
+              The property tells part of the story.
+            </h2>
+
+            <ul className="mt-8 space-y-3 border-t border-[#221530]/10 pt-6 text-sm font-medium text-[#371B4F]">
+              {highlights.map((item) => (
+                <li key={item} className="flex items-center gap-2.5">
+                  <CheckCircle2
+                    size={17}
+                    className="shrink-0 text-[#6055A6]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-6 rounded-3xl border border-[#221530]/10 bg-white p-7 shadow-sm sm:p-10">
+            <p className="max-w-[62ch] text-lg leading-relaxed text-[#2b193d] sm:text-xl">
+              Scratching beside a kitchen cupboard, recurring insect activity in a
+              hotel room and birds gathering above a shop entrance each call for
+              different checks. We start with where the issue appears, how the
+              space is used and which areas can be accessed.
+            </p>
+            <div className="h-px w-full bg-gradient-to-r from-[#6055A6]/20 via-[#221530]/10 to-transparent" />
+            <p className="max-w-[62ch] text-base leading-relaxed text-[#47335c] sm:text-lg">
+              In a London flat, that might mean asking who can open a communal
+              service cupboard. On a commercial site, it could mean planning
+              access around deliveries or asking staff to identify the exact bay
+              or room where activity was reported. Those details help define the
+              visit and the options we can discuss with you.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Process / Approach Section */}
+      <section
+        id="our-approach"
+        className="relative scroll-mt-28 overflow-hidden bg-gradient-to-b from-[#2a1540] via-[#371B4F] to-[#231136] text-white"
+        aria-labelledby="approach-title"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 h-[28rem] w-[28rem] rounded-full bg-[#7c6fd6]/20 blur-[120px]"
+        />
+
+        <div
+          className={`${wrap} grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}
+        >
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <span className="text-xs font-bold tracking-[0.14em] text-[#c7baff] uppercase">
+              Our Process
+            </span>
+            <h2 id="approach-title" className={`${display} mt-3`}>
+              What happens when you call.
+            </h2>
+            <p className="mt-4 max-w-[40ch] text-base leading-relaxed text-white/75">
+              A clear, practical four-step conversation from initial symptoms to
+              ongoing prevention.
+            </p>
+
+            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border border-white/15 bg-[#4b3882]/50 shadow-2xl">
+              <Photo
+                src="/images/about-story.webp"
+                alt="Superguard Pest Control technician inspecting a property"
+                className="absolute inset-0 size-full object-contain"
+              />
+            </div>
+          </div>
+
+          <ol className="space-y-4">
+            {steps.map(({ title, description }, index) => (
+              <li
+                key={title}
+                className="group rounded-2xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-xs transition-all duration-200 hover:border-white/25 hover:bg-white/[0.07] sm:p-7"
+              >
+                <div className="flex items-start gap-4 sm:gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-[#2b1540] shadow-sm transition-transform duration-200 group-hover:scale-105"
+                  >
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-white/55">
-                      Service area
-                    </span>
-                    <span className="block text-lg font-black">
-                      Brighton & nearby
-                    </span>
+                    <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-white/80 sm:text-base">
+                      {description}
+                    </p>
                   </div>
                 </div>
-
-                <div className="space-y-4 border-t border-white/20 pt-6">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-white/60">Approach</span>
-                    <span className="font-bold">Observe → Identify → Act</span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-white/60">Focus</span>
-                    <span className="font-bold">Homes & commercial</span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-white/60">Coverage</span>
-                    <span className="font-bold">Brighton + nearby</span>
-                  </div>
-                </div>
-
-                <Link
-                  to="/contact-us/"
-                  className="mt-8 flex items-center justify-between rounded-full bg-white/15 px-5 py-3 text-[10px] font-black uppercase tracking-[0.14em] transition hover:bg-white/25"
-                >
-                  Start a conversation
-                  <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom process strip */}
-          <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/5 sm:grid-cols-4">
-            {[
-              ["01", "Observe the signs"],
-              ["02", "Identify the cause"],
-              ["03", "Match the setting"],
-              ["04", "Plan the response"],
-            ].map(([num, label]) => (
-              <div key={num} className="bg-[#17151B]/40 px-5 py-5 backdrop-blur-sm">
-                <span className="text-[10px] font-black text-[#C9C3F0]">{num}</span>
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-white/75">
-                  {label}
-                </p>
-              </div>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Settings / Who We Work With */}
+      <section className={`${wrap} py-20 sm:py-28`} aria-labelledby="properties-title">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="text-xs font-bold tracking-[0.14em] text-[#6055A6] uppercase">
+              Tailored Support
+            </span>
+            <h2 id="properties-title" className={`${display} mt-2`}>
+              Who we work with.
+            </h2>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {settings.map(
+            ({
+              title,
+              badge,
+              description,
+              link,
+              action,
+              Icon,
+              cardClass,
+              iconClass,
+              badgeClass,
+              btnClass,
+            }) => (
+              <article
+                key={link}
+                className={`${cardClass} flex flex-col items-start rounded-[2rem] p-7 transition-all duration-300 sm:p-10`}
+              >
+                <div className="flex w-full items-center justify-between gap-4">
+                  <span
+                    className={`grid size-13 place-items-center rounded-2xl ${iconClass}`}
+                  >
+                    <Icon size={24} aria-hidden="true" />
+                  </span>
+                  <span
+                    className={`rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide ${badgeClass}`}
+                  >
+                    {badge}
+                  </span>
+                </div>
+
+                <h3 className="mt-7 text-[clamp(1.75rem,3.3vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
+                  {title}
+                </h3>
+
+                <p className="mt-4 max-w-[54ch] text-base leading-relaxed opacity-90 sm:text-lg">
+                  {description}
+                </p>
+
+                <div className="mt-8 pt-2">
+                  <Link to={link} className={`${baseBtn} ${btnClass}`}>
+                    {action} <ArrowUpRight size={17} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            )
+          )}
+        </div>
+      </section>
+
+      {/* London Coverage Callout */}
+      <section
+        className="border-y border-[#371B4F]/10 bg-gradient-to-r from-[#f5f0fc] via-[#efe8fa] to-[#f7f4fd]"
+        aria-labelledby="coverage-title"
+      >
+        <div
+          className={`${wrap} grid items-center gap-8 py-16 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-16`}
+        >
+          <div>
+            <div className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-[#6055A6]/12 text-[#4b3882]">
+              <MapPin size={24} aria-hidden="true" />
+            </div>
+            <h2 id="coverage-title" className={display}>
+              Pest control across London.
+            </h2>
+          </div>
+
+          <div className="rounded-3xl border border-[#371B4F]/10 bg-white/80 p-6 backdrop-blur-xs sm:p-8">
+            <p className="max-w-[52ch] text-base leading-relaxed text-[#2f1b45] sm:text-lg">
+              We cover homes and businesses across London. Send your postcode and
+              tell us whether the activity is indoors, outdoors or in a shared
+              part of the building. If you manage multiple locations, include a
+              postcode and access contact for each site.
+            </p>
+            <Link to={CONTACT} className={`${primaryDarkBtn} mt-6`}>
+              Discuss your London postcode{" "}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ========== INTRO ========== */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
-                01 / Our point of view
-              </span>
-              <div className="mt-8 flex h-16 w-16 items-center justify-center rounded-[28px_28px_8px_28px] bg-[#F0EDF7] text-[#6055A6]">
-                <Eye size={28} strokeWidth={1.5} />
-              </div>
-              <p className="mt-7 max-w-[240px] text-sm leading-7 text-[#827D89]">
-                Every property tells a story. The important part is knowing
-                which signs to look for.
-              </p>
-            </div>
+      {/* FAQ Accordion */}
+      <section
+        className={`${wrap} grid gap-10 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}
+        aria-labelledby="about-faq-title"
+      >
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <span className="text-xs font-bold tracking-[0.14em] text-[#6055A6] uppercase">
+            Quick Answers
+          </span>
+          <h2 id="about-faq-title" className={`${display} mt-2`}>
+            Good to know before you book.
+          </h2>
+          <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-[#47335c]">
+            Answers for homeowners, tenants and site managers arranging pest
+            control in London.
+          </p>
+        </div>
 
-            <div>
-              <h2 className="max-w-4xl text-[clamp(2.6rem,6vw,5.8rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                The pest is visible.
-                <span className="block text-[#6055A6]">
-                  The cause may not be.
+        <div className="space-y-3">
+          {questions.map(([question, answer]) => (
+            <details
+              key={question}
+              className="group overflow-hidden rounded-2xl border border-[#221530]/12 bg-white transition-colors open:border-[#6055A6]/35 open:bg-[#f8f5fd]"
+            >
+              <summary
+                className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[#1e122b] transition-colors hover:bg-[#f6f2fc] sm:px-6 sm:text-lg [&::-webkit-details-marker]:hidden ${focus}`}
+              >
+                <span>{question}</span>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ede7f8] text-[#371B4F] transition-colors group-open:bg-[#371B4F] group-open:text-white">
+                  <Plus
+                    size={17}
+                    className="transition-transform duration-200 group-open:rotate-45"
+                    aria-hidden="true"
+                  />
                 </span>
-              </h2>
-
-              <div className="mt-10 grid gap-8 border-t border-[#E5E1EA] pt-8 sm:grid-cols-2">
-                <p className="text-sm leading-8 text-[#77727F]">
-                  Pest activity can begin in hidden spaces, around entry
-                  points or in conditions that attract pests to a property.
-                  What you notice first may not explain the whole situation.
-                </p>
-                <p className="text-sm leading-8 text-[#77727F]">
-                  Our approach considers the signs, the environment and the
-                  type of property before identifying practical options for
-                  dealing with the issue.
-                </p>
-              </div>
-            </div>
-          </div>
+              </summary>
+              <p className="max-w-[66ch] px-5 pt-1 pb-5 text-sm leading-relaxed text-[#47335c] sm:px-6 sm:text-base">
+                {answer}
+              </p>
+            </details>
+          ))}
         </div>
       </section>
 
-      {/* ========== METHOD ========== */}
-      <section className="bg-[#17151B] text-white">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#B9B1ED]">
-                02 / How we approach a problem
-              </span>
-              <h2 className="mt-6 max-w-3xl text-[clamp(2.6rem,5.5vw,5.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                A method built
-                <span className="block text-[#A9A2D8]">around the details.</span>
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-7 text-white/50">
-              There is no single response for every pest or every property.
-              The right next step depends on what the evidence tells us.
+      {/* Bottom CTA Banner */}
+      <section
+        className="relative overflow-hidden bg-gradient-to-br from-[#180d24] via-[#371B4F] to-[#58499c] text-white"
+        aria-labelledby="about-contact-title"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -bottom-24 h-80 w-80 rounded-full bg-[#8e80ff]/25 blur-[100px]"
+        />
+
+        <div
+          className={`${wrap} relative flex flex-wrap items-end justify-between gap-8 py-16 sm:py-24`}
+        >
+          <div>
+            <h2 id="about-contact-title" className={display}>
+              Tell us what you’ve noticed.
+            </h2>
+            <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-white/85 sm:text-lg">
+              Start with your London postcode, property type and where the
+              activity appeared. We’ll discuss the next step with you.
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {principles.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.number}
-                  className={`relative overflow-hidden border border-white/10 bg-[#211E27] p-7 transition-colors duration-300 hover:border-[#A9A2D8]/50 sm:p-9 ${
-                    index === 0
-                      ? "rounded-tl-[3.5rem]"
-                      : index === 1
-                      ? "rounded-tr-[3.5rem] md:translate-y-6"
-                      : index === 2
-                      ? "rounded-bl-[3.5rem]"
-                      : "rounded-br-[3.5rem] md:translate-y-6"
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="text-[11px] font-black tracking-[0.2em] text-[#A9A2D8]">
-                      {item.number}
-                    </span>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-[18px_18px_6px_18px] bg-[#6055A6] text-white">
-                      <Icon size={20} />
-                    </div>
-                  </div>
-
-                  <div className="mt-10">
-                    <span className="text-[8px] font-black uppercase tracking-[0.22em] text-white/40">
-                      {item.eyebrow}
-                    </span>
-                    <h3 className="mt-3 max-w-lg text-2xl font-black leading-tight tracking-[-0.04em] sm:text-3xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-4 max-w-xl text-sm leading-7 text-white/50">
-                      {item.text}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                    <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-white/30">
-                      SuperGuard · Brighton
-                    </span>
-                    <ArrowUpRight size={16} className="text-[#A9A2D8]" />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ========== IMAGE STORY ========== */}
-      <section className="bg-[#E9E6EF]">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-            <div className="relative min-h-[440px] sm:min-h-[560px]">
-              <div
-                className="absolute left-0 top-0 h-[78%] w-[86%] overflow-hidden bg-[#6055A6]"
-                style={{
-                  clipPath:
-                    "polygon(0 0, 100% 0, 100% 85%, 88% 100%, 0 100%)",
-                }}
-              >
-                <img
-                  src="/images/about-story.webp"
-                  alt={`${LOCAL.company} pest-control approach`}
-                  className="h-full w-full object-cover object-center"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#17151B]/75 via-transparent to-[#6055A6]/15" />
-                <div className="absolute bottom-6 left-5 right-5 sm:bottom-9 sm:left-8 sm:right-8">
-                  <span className="text-[8px] font-black uppercase tracking-[0.22em] text-white/70">
-                    The SuperGuard approach
-                  </span>
-                  <p className="mt-2 max-w-md text-xl font-black leading-tight tracking-[-0.04em] text-white sm:text-3xl">
-                    Understand the property. Respond to the problem.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                className="absolute bottom-0 right-0 h-[200px] w-[180px] overflow-hidden border-[7px] border-[#E9E6EF] bg-[#6055A6] sm:h-[250px] sm:w-[230px]"
-                style={{
-                  clipPath:
-                    "polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 20%)",
-                }}
-              >
-                <img
-                  src="/images/about-superguard-banner.webp"
-                  alt={`Local pest-control support from ${LOCAL.shortName}`}
-                  className="h-full w-full object-cover object-center"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="absolute right-[3%] top-[6%] flex h-[72px] w-[72px] items-center justify-center rounded-[22px_22px_8px_22px] border-4 border-[#E9E6EF] bg-[#6055A6] text-white shadow-lg sm:h-[90px] sm:w-[90px]">
-                <ShieldCheck size={28} strokeWidth={1.5} />
-              </div>
-            </div>
-
-            <div>
-              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
-                03 / Every property is different
-              </span>
-
-              <h2 className="mt-6 text-[clamp(2.5rem,5vw,5rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                Context changes
-                <span className="block text-[#6055A6]">the approach.</span>
-              </h2>
-
-              <p className="mt-6 text-sm leading-8 text-[#77727F]">
-                A family home, rental flat, restaurant or office can each
-                present different challenges. The type of building, signs of
-                pest activity and possible access points can all influence
-                how a problem should be approached.
-              </p>
-
-              <div className="mt-8 space-y-0 border-t border-[#D8D3E0]">
-                {serviceHighlights.map((item, index) => (
-                  <div
-                    key={item}
-                    className="flex items-center justify-between gap-4 border-b border-[#D8D3E0] py-4"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="text-[9px] font-black text-[#6055A6]">
-                        0{index + 1}
-                      </span>
-                      <span className="text-sm font-bold text-[#29262F]">
-                        {item}
-                      </span>
-                    </div>
-                    <Check size={16} className="text-[#6055A6]" />
-                  </div>
-                ))}
-              </div>
-
-              <Link
-                to="/contact-us/"
-                className="group mt-8 inline-flex min-h-[50px] items-center gap-4 rounded-full bg-[#6055A6] px-6 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-white transition hover:bg-[#4F468D]"
-              >
-                Discuss your situation
-                <ArrowRight
-                  size={15}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== SERVICES INDEX ========== */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
-            <div>
-              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
-                04 / Areas of support
-              </span>
-              <h2 className="mt-6 max-w-3xl text-[clamp(2.5rem,5.5vw,5.4rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                Different pests.
-                <span className="block text-[#6055A6]">Different responses.</span>
-              </h2>
-            </div>
-            <div>
-              <p className="max-w-md text-sm leading-8 text-[#77727F]">
-                We support a range of common pest problems across residential
-                and commercial environments. The right service depends on
-                the pest and the situation.
-              </p>
-              <Link
-                to="/services/"
-                className="group mt-5 inline-flex items-center gap-3 border-b border-[#6055A6] pb-2 text-[10px] font-black uppercase tracking-[0.15em] text-[#6055A6]"
-              >
-                View all services
-                <MoveUpRight
-                  size={14}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </div>
-          </div>
-
-          <div className="border-t-2 border-[#6055A6]">
-            {serviceGroups.map((group) => (
-              <Link
-                key={group.number}
-                to="/services/"
-                className="group grid gap-6 border-b border-[#E5E1EA] py-8 transition-colors hover:bg-[#F8F7FA] sm:py-10 lg:grid-cols-[80px_0.9fr_1.2fr_40px] lg:items-start lg:gap-8"
-              >
-                <span className="text-sm font-black tracking-[0.15em] text-[#6055A6]">
-                  {group.number}
-                </span>
-
-                <div>
-                  <span className="text-[8px] font-black uppercase tracking-[0.16em] text-[#8D8796]">
-                    {group.label}
-                  </span>
-                  <h3 className="mt-2 text-2xl font-black leading-none tracking-[-0.04em] sm:text-3xl">
-                    {group.title}
-                  </h3>
-                  <p className="mt-3 max-w-sm text-xs leading-6 text-[#827D89]">
-                    {group.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap content-start gap-2">
-                  {group.services.map((service) => (
-                    <span
-                      key={service}
-                      className="rounded-full border border-[#E1DDE8] px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.04em] text-[#615C69] transition group-hover:border-[#C9C2E2]"
-                    >
-                      {service}
-                    </span>
-                  ))}
-                </div>
-
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F0EDF7] text-[#6055A6] transition group-hover:bg-[#6055A6] group-hover:text-white">
-                  <ArrowUpRight size={16} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========== PROPERTY TYPES ========== */}
-      <section className="bg-[#F3F1F6]">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
-                05 / Who we help
-              </span>
-              <h2 className="mt-6 max-w-md text-[clamp(2.5rem,5vw,4.8rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                The property
-                <span className="block text-[#6055A6]">matters, too.</span>
-              </h2>
-              <p className="mt-6 max-w-sm text-sm leading-8 text-[#77727F]">
-                Different buildings have different uses, layouts and
-                requirements. We consider the environment when discussing
-                appropriate pest-control options.
-              </p>
-              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#DCD7E5] bg-white px-4 py-3">
-                <MapPin size={15} className="text-[#6055A6]" />
-                <span className="text-[9px] font-black uppercase tracking-[0.12em]">
-                  Brighton & nearby areas
-                </span>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {propertyTypes.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <article
-                    key={item.number}
-                    className={`group relative flex min-h-[230px] flex-col justify-between overflow-hidden border border-[#E3DFE9] bg-white p-6 transition duration-300 hover:border-[#6055A6] sm:p-7 ${
-                      index % 3 === 0
-                        ? "rounded-tl-[2.8rem]"
-                        : index % 3 === 1
-                        ? "rounded-tr-[2.8rem]"
-                        : "rounded-br-[2.8rem]"
-                    }`}
-                  >
-                    <span className="absolute right-5 top-5 text-[10px] font-black tracking-[0.15em] text-[#D5D0E0]">
-                      {item.number}
-                    </span>
-
-                    <div className="flex h-13 w-13 items-center justify-center rounded-[20px_20px_6px_20px] bg-[#F0EDF7] text-[#6055A6] transition group-hover:bg-[#6055A6] group-hover:text-white">
-                      <Icon size={22} strokeWidth={1.6} />
-                    </div>
-
-                    <div className="mt-10">
-                      <h3 className="text-lg font-black tracking-[-0.03em]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 max-w-xs text-xs leading-6 text-[#827D89]">
-                        {item.text}
-                      </p>
-                    </div>
-
-                    <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#6055A6] transition-all duration-300 group-hover:w-full" />
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== LOCAL AREA ========== */}
-      <section className="bg-[#17151B] text-white">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="grid overflow-hidden rounded-[2rem_2rem_2rem_0] lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="relative flex min-h-[400px] flex-col justify-between overflow-hidden bg-[#6055A6] p-8 sm:p-10 lg:min-h-[520px] lg:p-14">
-              <div
-                className="pointer-events-none absolute -right-16 -top-10 h-72 w-72 opacity-30"
-                style={{
-                  clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-                  background: "linear-gradient(135deg, white, transparent)",
-                }}
-              />
-
-              <div className="relative">
-                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-white/60">
-                  06 / Our local area
-                </span>
-                <div className="mt-7 flex h-14 w-14 items-center justify-center rounded-full border border-white/30">
-                  <MapPin size={22} />
-                </div>
-              </div>
-
-              <div className="relative mt-12">
-                <h2 className="text-[clamp(2.8rem,5.5vw,5.6rem)] font-black leading-[0.85] tracking-[-0.07em]">
-                  BRIGHTON.
-                </h2>
-                <p className="mt-4 text-sm font-bold uppercase tracking-[0.15em] text-white/65">
-                  London · Nearby areas
-                </p>
-              </div>
-
-              <div className="relative mt-8 flex items-center gap-3 border-t border-white/20 pt-5">
-                <span className="h-2 w-2 rounded-full bg-[#D9D4FA]" />
-                <span className="text-[9px] font-black uppercase tracking-[0.16em] text-white/70">
-                  Local pest-control support
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between bg-[#24212D] p-8 sm:p-10 lg:p-14">
-              <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#B9B1ED]">
-                  Local knowledge. Practical support.
-                </span>
-                <h3 className="mt-6 max-w-xl text-[clamp(2.3rem,4vw,4.2rem)] font-black leading-[0.9] tracking-[-0.06em]">
-                  Nearby when
-                  <span className="block text-[#A9A2D8]">you need a plan.</span>
-                </h3>
-                <p className="mt-6 max-w-lg text-sm leading-8 text-white/55">
-                  {LOCAL.company} provides pest-control support across{" "}
-                  {LOCAL.area} and nearby areas. Tell us what you have noticed
-                  and where the activity is occurring so we can discuss a
-                  suitable next step.
-                </p>
-              </div>
-
-              <div className="mt-10 border-t border-white/10">
-                <div className="grid gap-6 border-b border-white/10 py-6 sm:grid-cols-2">
-                  <div>
-                    <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/35">
-                      Address
-                    </span>
-                    <p className="mt-2 text-sm font-bold leading-6 text-white/85">
-                      {LOCAL.fullAddress}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/35">
-                      Areas served
-                    </span>
-                    <p className="mt-2 text-sm font-bold leading-6 text-white/85">
-                      Brighton and nearby areas
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  <a
-                    href={`tel:${LOCAL.phoneTel}`}
-                    className="flex items-center gap-3 text-lg font-black tracking-[-0.03em] transition hover:text-[#B9B1ED]"
-                  >
-                    <Phone size={17} />
-                    {LOCAL.phoneDisplay}
-                  </a>
-
-                  <Link
-                    to="/contact-us/"
-                    className="group inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.15em] text-white"
-                  >
-                    Contact our team
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6055A6] transition group-hover:bg-white group-hover:text-[#6055A6]">
-                      <ArrowUpRight size={15} />
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== FINAL CTA ========== */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1540px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div
-            className="relative overflow-hidden bg-[#EAE7F2]"
-            style={{
-              clipPath: "polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%)",
-            }}
-          >
-            <div
-              className="pointer-events-none absolute -right-16 -top-20 h-80 w-80 opacity-20"
-              style={{
-                background:
-                  "radial-gradient(circle, #6055A6 0%, transparent 70%)",
-              }}
-            />
-
-            <div className="relative grid gap-12 px-7 py-12 sm:px-10 sm:py-16 lg:grid-cols-[1fr_320px] lg:items-center lg:px-16 lg:py-20">
-              <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#6055A6]">
-                  Let's start with what you've noticed
-                </span>
-
-                <h2 className="mt-6 max-w-3xl text-[clamp(2.8rem,6vw,5.8rem)] font-black leading-[0.88] tracking-[-0.07em]">
-                  SOMETHING
-                  <span className="block text-[#6055A6]">NOT RIGHT?</span>
-                </h2>
-
-                <p className="mt-6 max-w-xl text-sm leading-8 text-[#77727F]">
-                  You do not need to identify the pest yourself. Tell us what
-                  you have seen, where you have noticed it and any signs of
-                  activity. We can discuss the next practical step.
-                </p>
-
-                <div className="mt-9 flex flex-wrap gap-4">
-                  <Link
-                    to="/contact-us/"
-                    className="group inline-flex min-h-[52px] items-center gap-4 rounded-full bg-[#6055A6] px-6 py-3 text-[11px] font-black uppercase tracking-[0.14em] text-white transition hover:bg-[#4F468D]"
-                  >
-                    Contact SuperGuard
-                    <ArrowRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-                  </Link>
-
-                  <a
-                    href={`tel:${LOCAL.phoneTel}`}
-                    className="inline-flex min-h-[52px] items-center gap-3 rounded-full border border-[#D4CFDF] bg-white px-5 text-[11px] font-black uppercase tracking-[0.12em] text-[#24212D] transition hover:border-[#6055A6] hover:text-[#6055A6]"
-                  >
-                    <Phone size={14} />
-                    Call our team
-                  </a>
-                </div>
-              </div>
-
-              <div className="relative mx-auto w-full max-w-[300px]">
-                <div className="absolute -right-3 -top-3 h-full w-full rounded-[2rem_2rem_2rem_0] border-2 border-[#6055A6]/25" />
-
-                <div className="relative overflow-hidden rounded-[2rem_2rem_2rem_0] bg-[#6055A6] p-7 text-white shadow-xl">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/60">
-                      SuperGuard
-                    </span>
-                    <ShieldCheck size={20} />
-                  </div>
-
-                  <div className="mt-12">
-                    <span className="text-[8px] font-black uppercase tracking-[0.18em] text-white/55">
-                      Your local area
-                    </span>
-                    <p className="mt-2 text-3xl font-black leading-none tracking-[-0.05em]">
-                      {LOCAL.area}
-                    </p>
-                    <p className="mt-2 text-xs font-bold text-white/65">
-                      London · Nearby areas
-                    </p>
-                  </div>
-
-                  <div className="mt-8 border-t border-white/20 pt-5">
-                    <a
-                      href={`tel:${LOCAL.phoneTel}`}
-                      className="flex items-center justify-between gap-3 text-sm font-black"
-                    >
-                      <span>{LOCAL.phoneDisplay}</span>
-                      <ArrowUpRight size={16} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== BOTTOM STRIP ========== */}
-      <section className="border-t border-[#DDD9E3] bg-[#F3F1F6]">
-        <div className="mx-auto max-w-[1540px] px-5 py-7 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px_14px_4px_14px] bg-white text-[#6055A6]">
-                <MapPin size={16} />
-              </span>
-              <div>
-                <span className="block text-[8px] font-black uppercase tracking-[0.18em] text-[#918B99]">
-                  Local address
-                </span>
-                <span className="mt-1 block text-xs font-bold leading-6 text-[#29262F]">
-                  {LOCAL.fullAddress}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-5">
-              <a
-                href={`tel:${LOCAL.phoneTel}`}
-                className="flex items-center gap-2 text-sm font-black text-[#6055A6]"
-              >
-                <Phone size={15} />
-                {LOCAL.phoneDisplay}
-              </a>
-
-              <Link
-                to="/contact-us/"
-                className="group flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] text-[#29262F] transition hover:text-[#6055A6]"
-              >
-                Get in touch
-                <ArrowUpRight
-                  size={14}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to={CONTACT} className={primaryLightBtn}>
+              Send an enquiry <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+            <a href={CALL} className={secondaryGhostBtn}>
+              <Phone size={16} aria-hidden="true" /> {PHONE}
+            </a>
           </div>
         </div>
       </section>
     </main>
   );
-};
-
-export default About;
+}

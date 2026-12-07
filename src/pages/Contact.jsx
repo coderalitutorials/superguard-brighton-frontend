@@ -8323,43 +8323,888 @@
 
 
 
-import React, { useState } from "react";
+// import React, { useState } from "react";
+// import axios from "axios";
+// import toast, { Toaster } from "react-hot-toast";
+// import {
+//   ArrowDownRight,
+//   ArrowRight,
+//   ArrowUpRight,
+//   Building2,
+//   Check,
+//   ChevronDown,
+//   Clock3,
+//   Home,
+//   Mail,
+//   MapPin,
+//   MessageCircle,
+//   Phone,
+//   Search,
+//   ShieldCheck,
+//   Sparkles,
+//   Shield,
+// } from "lucide-react";
+
+// const LOCAL = {
+//   company: "SuperGuard Pest Control",
+//   shortName: "SuperGuard",
+//   area: "Brighton",
+//   city: "London",
+//   postcode: "",
+//   streetAddress: "Brighton",
+//   address: "Brighton, London",
+//   phoneDisplay: "07748 870519",
+//   phoneTel: "+447748870519",
+//   email: "info@superguardpestcontrol.uk",
+// };
+
+// const API_URL =
+//   "https://superguard-brighton-backend.vercel.app/api/contact";
+
+// const services = [
+//   "Rats & Mice Control",
+//   "Bed Bug Treatment",
+//   "Ant Control",
+//   "Cockroach Control",
+//   "Flea Treatment",
+//   "Carpet Moth Treatment",
+//   "Carpet Beetle Control",
+//   "Wasp Nest Control",
+//   "Bee Activity Guidance",
+//   "Squirrel Control",
+//   "Bird Control & Deterrents",
+//   "Property Proofing",
+//   "General Pest Inspection",
+// ];
+
+// const enquirySteps = [
+//   {
+//     number: "01",
+//     title: "Describe the evidence",
+//     text: "Droppings, scratching, insects, bites or any property damage you have seen.",
+//     icon: Search,
+//   },
+//   {
+//     number: "02",
+//     title: "Pinpoint the location",
+//     text: "Which room, garden area or part of the building is affected?",
+//     icon: MapPin,
+//   },
+//   {
+//     number: "03",
+//     title: "Explain the timing",
+//     text: "When did you first notice activity and is it still happening?",
+//     icon: Clock3,
+//   },
+//   {
+//     number: "04",
+//     title: "Send your enquiry",
+//     text: "Pick a service if you can. Otherwise just describe the signs.",
+//     icon: MessageCircle,
+//   },
+// ];
+
+// const propertyTypes = [
+//   {
+//     number: "01",
+//     title: "Private homes",
+//     text: "Houses, flats and residential properties across Brighton.",
+//     icon: Home,
+//   },
+//   {
+//     number: "02",
+//     title: "Rental properties",
+//     text: "Landlords, agents and tenant-related pest concerns.",
+//     icon: Building2,
+//   },
+//   {
+//     number: "03",
+//     title: "Commercial spaces",
+//     text: "Shops, offices, hospitality and customer-facing premises.",
+//     icon: ShieldCheck,
+//   },
+// ];
+
+// function ContactField({ label, required = false, children, number }) {
+//   return (
+//     <label className="group block">
+//       <span className="mb-3 flex items-center justify-between gap-3">
+//         <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#8E8995] transition-colors group-focus-within:text-[#6055A6]">
+//           {label}
+//           {required && <span className="ml-1 text-[#6055A6]">*</span>}
+//         </span>
+//         {number && (
+//           <span className="text-[9px] font-bold tracking-widest text-[#B3AFB8]">
+//             {number}
+//           </span>
+//         )}
+//       </span>
+//       <div className="border-b border-[#DCD9E2] pb-3 transition-colors duration-300 focus-within:border-[#6055A6]">
+//         {children}
+//       </div>
+//     </label>
+//   );
+// }
+
+// const inputClass =
+//   "w-full bg-transparent text-sm font-semibold text-[#24212D] outline-none placeholder:font-normal placeholder:text-[#B3AFB8]";
+
+// export default function Contact() {
+//   const [formData, setFormData] = useState({
+//     name: "",
+//     email: "",
+//     phone: "",
+//     postcode: "",
+//     service: "",
+//     message: "",
+//   });
+
+//   const [loading, setLoading] = useState(false);
+
+//   const handleChange = (event) => {
+//     const { name, value } = event.target;
+//     setFormData((currentData) => ({
+//       ...currentData,
+//       [name]: value,
+//     }));
+//   };
+
+//   const handleSubmit = async (event) => {
+//     event.preventDefault();
+//     if (loading) return;
+
+//     setLoading(true);
+//     const loadingToast = toast.loading("Sending your enquiry...");
+
+//     try {
+//       await axios.post(API_URL, {
+//         ...formData,
+//         area: LOCAL.area,
+//         business: LOCAL.company,
+//         address: LOCAL.address,
+//       });
+
+//       toast.success(`${LOCAL.shortName} will contact you shortly.`, {
+//         id: loadingToast,
+//         duration: 5000,
+//       });
+
+//       setFormData({
+//         name: "",
+//         email: "",
+//         phone: "",
+//         postcode: "",
+//         service: "",
+//         message: "",
+//       });
+//     } catch (error) {
+//       console.error("Contact form error:", error);
+//       toast.error(
+//         error?.response?.data?.message ||
+//           "Something went wrong. Please try again.",
+//         {
+//           id: loadingToast,
+//           duration: 5000,
+//         }
+//       );
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   return (
+//     <>
+//       <Toaster
+//         position="top-right"
+//         toastOptions={{
+//           style: {
+//             borderRadius: "8px",
+//             background: "#17151C",
+//             color: "#ffffff",
+//             fontWeight: "700",
+//           },
+//         }}
+//       />
+
+//       <main className="sg-brighton-page overflow-hidden bg-[#F7F6FA] text-[#15131A]">
+//         {/* ========== HERO – FULL BLEED IMAGE BG ========== */}
+//         <section
+//           itemScope
+//           itemType="https://schema.org/PestControlService"
+//           aria-labelledby="contact-heading"
+//           className="relative min-h-[92vh] flex items-end mt-10 text-white"
+//         >
+//           <meta itemProp="name" content={LOCAL.company} />
+//           <meta itemProp="areaServed" content="Brighton and nearby areas" />
+//           <meta itemProp="telephone" content={LOCAL.phoneDisplay} />
+//           <meta itemProp="email" content={LOCAL.email} />
+
+//           {/* Full background image – object-contain for proper fit */}
+//           <div className="absolute inset-0  bg-[#15131A]">
+//             <img
+//               src="/images/contact-superguard.webp"
+//               alt={`Contact ${LOCAL.company}`}
+//               className="h-full w-full object-contain object-center"
+//               loading="eager"
+//               fetchPriority="high"
+//             />
+//             <div className="absolute inset-0 bg-gradient-to-t from-[#15131A] via-[#15131A]/70 to-[#6055A6]/40" />
+//             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(96,85,166,0.35),_transparent_60%)]" />
+//           </div>
+
+//           <div
+//             className="pointer-events-none absolute -right-20 top-1/4 h-[420px] w-[420px] opacity-20"
+//             style={{
+//               clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+//               background: "linear-gradient(135deg, #C9C3F0, transparent)",
+//             }}
+//           />
+
+//           <div className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-16 pt-28 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+//             <div className="flex flex-wrap items-center gap-4 mb-10">
+//               <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] backdrop-blur-sm">
+//                 <Shield size={12} />
+//                 Brighton · Pest Control
+//               </span>
+         
+//             </div>
+
+//             <div className="grid gap-12 mt-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+//               <div>
+//                 <h1
+//                   id="contact-heading"
+//                   className="max-w-3xl text-[clamp(3.2rem,7vw,6.8rem)] font-black leading-[0.88] tracking-[-0.07em]"
+//                 >
+//                   Something’s
+//                   <span className="block text-white/70">not right</span>
+//                   <span className="block">at your place?</span>
+//                 </h1>
+
+//                 <p className="mt-7 max-w-lg text-base leading-8 text-white/80 sm:text-lg">
+//                   Tell SuperGuard what you have noticed in Brighton or nearby.
+//                   A clear description is all we need to start — even if you
+//                   cannot name the pest yourself.
+//                 </p>
+
+//                 <div className="mt-9 flex flex-wrap gap-4">
+//                   <a
+//                     href="#contact-form"
+//                     className="group inline-flex min-h-[56px] items-center gap-6 rounded-full bg-white py-2 pl-7 pr-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#6055A6] transition hover:bg-[#F0EEF8]"
+//                   >
+//                     Start enquiry
+//                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#6055A6]/12 transition group-hover:bg-[#6055A6]/20">
+//                       <ArrowDownRight size={18} />
+//                     </span>
+//                   </a>
+
+//                   <a
+//                     href={`tel:${LOCAL.phoneTel}`}
+//                     className="inline-flex min-h-[56px] items-center gap-3 rounded-full border border-white/40 px-6 text-[11px] font-black uppercase tracking-[0.12em] transition hover:bg-white/10"
+//                   >
+//                     <Phone size={16} />
+//                     {LOCAL.phoneDisplay}
+//                   </a>
+//                 </div>
+//               </div>
+
+//               <div className="relative lg:justify-self-end">
+//                 <div
+//                   className="relative overflow-hidden bg-white/10 p-7 backdrop-blur-md sm:p-8"
+//                   style={{
+//                     clipPath:
+//                       "polygon(0 0, 100% 0, 100% 85%, 88% 100%, 0 100%)",
+//                   }}
+//                 >
+//                   <div className="flex items-center gap-3 mb-5">
+//                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6055A6]">
+//                       <MapPin size={18} />
+//                     </span>
+//                     <div>
+//                       <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-white/60">
+//                         Service area
+//                       </span>
+//                       <span className="block text-lg font-black">
+//                         Brighton & nearby
+//                       </span>
+//                     </div>
+//                   </div>
+
+//                   <div className="space-y-3 border-t border-white/20 pt-5">
+//                     <a
+//                       href={`tel:${LOCAL.phoneTel}`}
+//                       className="flex items-center justify-between text-sm font-bold transition hover:text-[#C9C3F0]"
+//                     >
+//                       <span className="flex items-center gap-2">
+//                         <Phone size={15} />
+//                         {LOCAL.phoneDisplay}
+//                       </span>
+//                       <ArrowUpRight size={15} />
+//                     </a>
+//                     <a
+//                       href={`mailto:${LOCAL.email}`}
+//                       className="flex items-center justify-between break-all text-sm font-bold transition hover:text-[#C9C3F0]"
+//                     >
+//                       <span className="flex items-center gap-2">
+//                         <Mail size={15} />
+//                         {LOCAL.email}
+//                       </span>
+//                       <ArrowUpRight size={15} />
+//                     </a>
+//                   </div>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* ========== CONTACT FORM ========== */}
+//         <section
+//           id="contact-form"
+//           className="relative bg-white py-16 sm:py-24 lg:py-28"
+//         >
+//           <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+//             <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+//               <div>
+//                 <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#6055A6]">
+//                   01 / Online enquiry
+//                 </span>
+//                 <h2 className="mt-4 max-w-2xl text-4xl font-black leading-[0.92] tracking-[-0.06em] sm:text-5xl lg:text-6xl">
+//                   Tell us what’s
+//                   <span className="text-[#6055A6]"> happening.</span>
+//                 </h2>
+//               </div>
+//               <p className="max-w-sm text-sm leading-7 text-[#77727C]">
+//                 Required fields are marked with an asterisk. The more detail
+//                 you give, the faster we can help.
+//               </p>
+//             </div>
+
+//             <div className="grid gap-0 lg:grid-cols-[0.75fr_1.25fr]">
+//               <aside className="relative overflow-hidden bg-[#24212D] p-8 text-white sm:p-10 lg:p-12">
+//                 <div
+//                   className="absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-10"
+//                   style={{
+//                     background:
+//                       "radial-gradient(circle, #A59ED8 0%, transparent 70%)",
+//                   }}
+//                 />
+
+//                 <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#A59ED8]">
+//                   How it works
+//                 </span>
+//                 <h3 className="mt-5 max-w-xs text-3xl font-black leading-[1.05] tracking-[-0.04em]">
+//                   Four simple steps to get help.
+//                 </h3>
+
+//                 <div className="mt-10 space-y-0">
+//                   {enquirySteps.map((item) => {
+//                     const Icon = item.icon;
+//                     return (
+//                       <div
+//                         key={item.number}
+//                         className="grid grid-cols-[48px_1fr] gap-4 border-b border-white/10 py-5 last:border-b-0"
+//                       >
+//                         <div className="flex flex-col items-start">
+//                           <span className="text-[10px] font-black text-[#A59ED8]">
+//                             {item.number}
+//                           </span>
+//                           <Icon size={18} className="mt-2 text-white/60" />
+//                         </div>
+//                         <div>
+//                           <h4 className="text-sm font-bold">{item.title}</h4>
+//                           <p className="mt-1.5 text-xs leading-6 text-white/50">
+//                             {item.text}
+//                           </p>
+//                         </div>
+//                       </div>
+//                     );
+//                   })}
+//                 </div>
+
+//                 <div className="mt-10 border-t border-white/15 pt-6">
+//                   <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/45">
+//                     Prefer to talk?
+//                   </span>
+//                   <a
+//                     href={`tel:${LOCAL.phoneTel}`}
+//                     className="mt-3 block text-xl font-black transition hover:text-[#C9C3F0]"
+//                   >
+//                     {LOCAL.phoneDisplay}
+//                   </a>
+//                 </div>
+//               </aside>
+
+//               <div className="border border-[#E7E4ED] border-l-0 p-6 sm:p-10 lg:p-12 xl:p-14">
+//                 <div className="mb-8 flex items-start justify-between gap-4 border-b border-[#E7E4ED] pb-6">
+//                   <div>
+//                     <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#8E8995]">
+//                       Your details
+//                     </span>
+//                     <h3 className="mt-2 text-2xl font-black tracking-[-0.04em] sm:text-3xl">
+//                       How can we help?
+//                     </h3>
+//                   </div>
+//                   <span className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EEF8] text-[#6055A6] sm:flex">
+//                     <MessageCircle size={20} />
+//                   </span>
+//                 </div>
+
+//                 <form onSubmit={handleSubmit}>
+//                   <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+//                     <ContactField label="Full name" required number="01">
+//                       <input
+//                         type="text"
+//                         name="name"
+//                         autoComplete="name"
+//                         required
+//                         value={formData.name}
+//                         onChange={handleChange}
+//                         placeholder="Your full name"
+//                         className={inputClass}
+//                       />
+//                     </ContactField>
+
+//                     <ContactField label="Email address" required number="02">
+//                       <input
+//                         type="email"
+//                         name="email"
+//                         autoComplete="email"
+//                         required
+//                         value={formData.email}
+//                         onChange={handleChange}
+//                         placeholder="you@example.com"
+//                         className={inputClass}
+//                       />
+//                     </ContactField>
+
+//                     <ContactField label="Phone number" required number="03">
+//                       <input
+//                         type="tel"
+//                         name="phone"
+//                         autoComplete="tel"
+//                         inputMode="tel"
+//                         required
+//                         value={formData.phone}
+//                         onChange={handleChange}
+//                         placeholder="Your contact number"
+//                         className={inputClass}
+//                       />
+//                     </ContactField>
+
+//                     <ContactField label="Your postcode" required number="04">
+//                       <input
+//                         type="text"
+//                         name="postcode"
+//                         autoComplete="postal-code"
+//                         required
+//                         value={formData.postcode}
+//                         onChange={handleChange}
+//                         placeholder="e.g. BN1 1AA"
+//                         className={`${inputClass} uppercase`}
+//                       />
+//                     </ContactField>
+//                   </div>
+
+//                   <div className="mt-9">
+//                     <ContactField
+//                       label="Which service do you need?"
+//                       required
+//                       number="05"
+//                     >
+//                       <div className="relative">
+//                         <select
+//                           name="service"
+//                           required
+//                           value={formData.service}
+//                           onChange={handleChange}
+//                           className={`${inputClass} appearance-none pr-9`}
+//                         >
+//                           <option value="">Choose a service</option>
+//                           {services.map((service) => (
+//                             <option key={service} value={service}>
+//                               {service}
+//                             </option>
+//                           ))}
+//                         </select>
+//                         <ChevronDown
+//                           size={17}
+//                           className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#6055A6]"
+//                         />
+//                       </div>
+//                     </ContactField>
+//                   </div>
+
+//                   <div className="mt-9">
+//                     <ContactField
+//                       label="Describe the problem"
+//                       required
+//                       number="06"
+//                     >
+//                       <textarea
+//                         name="message"
+//                         required
+//                         rows={4}
+//                         value={formData.message}
+//                         onChange={handleChange}
+//                         placeholder="What have you noticed, where is it happening, and when did it begin?"
+//                         className={`${inputClass} resize-y leading-7`}
+//                       />
+//                     </ContactField>
+//                   </div>
+
+//                   <div className="mt-9 flex flex-col gap-5 border-t border-[#E7E4ED] pt-7 sm:flex-row sm:items-center sm:justify-between">
+//                     <p className="flex max-w-sm items-start gap-3 text-xs leading-6 text-[#8A8590]">
+//                       <Sparkles
+//                         size={16}
+//                         className="mt-0.5 shrink-0 text-[#6055A6]"
+//                       />
+//                       Not sure which pest it is? Just describe the signs and
+//                       location — that is enough.
+//                     </p>
+
+//                     <button
+//                       type="submit"
+//                       disabled={loading}
+//                       className="group inline-flex min-h-[58px] shrink-0 items-center justify-between gap-6 rounded-full bg-[#6055A6] py-2 pl-7 pr-2 text-[11px] font-black uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 hover:bg-[#51478F] disabled:cursor-not-allowed disabled:opacity-60"
+//                     >
+//                       {loading ? "Sending..." : "Send enquiry"}
+//                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
+//                         {loading ? (
+//                           <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+//                         ) : (
+//                           <ArrowRight
+//                             size={17}
+//                             className="transition-transform group-hover:translate-x-1"
+//                           />
+//                         )}
+//                       </span>
+//                     </button>
+//                   </div>
+//                 </form>
+//               </div>
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* ========== LOCATION + BRIGHTON MAP ========== */}
+//         <section className="bg-[#24212D] text-white">
+//           <div className="mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+//             <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+//               <div>
+//                 <div className="flex items-center gap-3">
+//                   <MapPin size={16} className="text-[#A59ED8]" />
+//                   <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white/60">
+//                     Brighton · London
+//                   </span>
+//                 </div>
+
+//                 <h2 className="mt-8 text-4xl font-black leading-[0.92] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
+//                   Local to
+//                   <span className="block text-[#A59ED8]">Brighton.</span>
+//                 </h2>
+
+//                 <p className="mt-6 max-w-md text-sm leading-7 text-white/65">
+//                   {LOCAL.company} covers Brighton and nearby areas. Use the
+//                   map to see our service location.
+//                 </p>
+
+//                 <div className="mt-7 border-l-2 border-[#A59ED8] pl-5">
+//                   <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-white/45">
+//                     Service area
+//                   </span>
+//                   <address className="mt-2 not-italic text-sm font-bold leading-7">
+//                     {LOCAL.address}
+//                   </address>
+//                   <span className="mt-1 block text-xs text-white/50">
+//                     Brighton and nearby areas
+//                   </span>
+//                 </div>
+
+//                 <a
+//                   href={`tel:${LOCAL.phoneTel}`}
+//                   className="group mt-9 inline-flex min-h-[52px] items-center gap-4 rounded-full bg-[#6055A6] py-2 pl-6 pr-2 text-[11px] font-black uppercase tracking-[0.14em] transition hover:bg-[#51478F]"
+//                 >
+//                   <span className="flex items-center gap-2">
+//                     <Phone size={15} />
+//                     Call SuperGuard
+//                   </span>
+//                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+//                     <ArrowUpRight size={16} />
+//                   </span>
+//                 </a>
+//               </div>
+
+//               <div className="relative min-w-0">
+//                 <div
+//                   className="relative h-[360px] overflow-hidden bg-[#17151C] sm:h-[460px] lg:h-[520px]"
+//                   style={{
+//                     clipPath:
+//                       "polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%)",
+//                   }}
+//                 >
+//                   <iframe
+//                     title={`${LOCAL.company} location map`}
+//                     src="https://www.google.com/maps?q=Brighton,+UK&output=embed"
+//                     className="absolute inset-0 h-full w-full border-0"
+//                     loading="lazy"
+//                     referrerPolicy="no-referrer-when-downgrade"
+//                   />
+
+//                   <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl bg-[#17151C]/95 px-4 py-3 shadow-xl sm:left-6 sm:top-6">
+//                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6055A6]">
+//                       <MapPin size={15} />
+//                     </span>
+//                     <div className="min-w-0">
+//                       <span className="block text-[8px] font-black uppercase tracking-[0.16em] text-white/50">
+//                         Service location
+//                       </span>
+//                       <span className="mt-1 block truncate text-xs font-bold text-white">
+//                         Brighton & nearby areas
+//                       </span>
+//                     </div>
+//                   </div>
+
+//                   <a
+//                     href="https://www.google.com/maps/search/?api=1&query=Brighton+UK"
+//                     target="_blank"
+//                     rel="noopener noreferrer"
+//                     className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[9px] font-black uppercase tracking-[0.13em] text-[#24212D] shadow-xl transition hover:bg-[#F0EEF8] sm:bottom-6 sm:right-6"
+//                   >
+//                     Open Google Maps
+//                     <ArrowUpRight size={14} />
+//                   </a>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </section>
+
+
+//         {/* ========== PROPERTY TYPES – SIMPLE CARDS ========== */}
+//         <section className="bg-[#F7F6FA] py-16 sm:py-24">
+//           <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+//             <div className="mb-12 max-w-2xl">
+//               <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#6055A6]">
+//                 02 / Property types
+//               </span>
+//               <h2 className="mt-4 text-4xl font-black leading-[0.95] tracking-[-0.05em] sm:text-5xl">
+//                 One contact.
+//                 <span className="text-[#6055A6]"> Many settings.</span>
+//               </h2>
+//               <p className="mt-5 text-sm leading-7 text-[#77727C]">
+//                 Let us know the type of property. It helps us understand the
+//                 context of the activity you have noticed.
+//               </p>
+//             </div>
+
+//             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+//               {propertyTypes.map((item) => {
+//                 const Icon = item.icon;
+//                 return (
+//                   <article
+//                     key={item.number}
+//                     className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-[0_10px_40px_rgba(36,33,45,0.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(36,33,45,0.1)]"
+//                   >
+//                     <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#F0EEF8] opacity-60 transition group-hover:scale-110" />
+//                     <span className="relative text-[11px] font-black tracking-widest text-[#6055A6]">
+//                       {item.number}
+//                     </span>
+//                     <div className="relative mt-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EEF8] text-[#6055A6]">
+//                       <Icon size={22} />
+//                     </div>
+//                     <h3 className="relative mt-5 text-xl font-black tracking-[-0.03em]">
+//                       {item.title}
+//                     </h3>
+//                     <p className="relative mt-2 text-sm leading-6 text-[#77727C]">
+//                       {item.text}
+//                     </p>
+//                   </article>
+//                 );
+//               })}
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* ========== SERVICES – SIMPLE E-COMMERCE STYLE CARDS ========== */}
+//         <section className="bg-white py-16 sm:py-24">
+//           <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+//             <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+//               <div>
+//                 <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#6055A6]">
+//                   03 / Services
+//                 </span>
+//                 <h2 className="mt-4 text-4xl font-black leading-[0.95] tracking-[-0.05em] sm:text-5xl">
+//                   What have you
+//                   <span className="text-[#6055A6]"> noticed?</span>
+//                 </h2>
+//               </div>
+//               <p className="max-w-sm text-sm leading-7 text-[#77727C]">
+//                 Tap a service to pre-fill the form. Unsure? Choose General
+//                 Pest Inspection and describe the signs.
+//               </p>
+//             </div>
+
+//             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+//               {services.map((service, index) => (
+//                 <a
+//                   key={service}
+//                   href="#contact-form"
+//                   onClick={() =>
+//                     setFormData((current) => ({
+//                       ...current,
+//                       service,
+//                     }))
+//                   }
+//                   className="group flex items-center gap-4 rounded-2xl border border-[#E7E4ED] bg-[#F7F6FA] px-5 py-4 transition hover:border-[#6055A6] hover:bg-white hover:shadow-[0_8px_30px_rgba(96,85,166,0.12)]"
+//                 >
+//                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[11px] font-black text-[#6055A6] shadow-sm">
+//                     {String(index + 1).padStart(2, "0")}
+//                   </span>
+//                   <span className="flex-1 text-sm font-bold leading-5 text-[#24212D]">
+//                     {service}
+//                   </span>
+//                   <ArrowRight
+//                     size={16}
+//                     className="shrink-0 text-[#6055A6] opacity-0 transition group-hover:opacity-100 group-hover:translate-x-0.5"
+//                   />
+//                 </a>
+//               ))}
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* ========== QUICK CONTACT RIBBON ========== */}
+//         <section className="bg-[#6055A6] text-white">
+//           <div className="mx-auto grid max-w-[1500px] gap-0 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
+//             <a
+//               href={`tel:${LOCAL.phoneTel}`}
+//               className="group flex items-center justify-between gap-5 border-b border-white/20 py-8 md:border-b-0 md:border-r md:pr-10"
+//             >
+//               <div className="flex items-center gap-4">
+//                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+//                   <Phone size={18} />
+//                 </span>
+//                 <div>
+//                   <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-white/60">
+//                     Prefer a phone call?
+//                   </span>
+//                   <span className="mt-1 block text-lg font-black sm:text-xl">
+//                     {LOCAL.phoneDisplay}
+//                   </span>
+//                 </div>
+//               </div>
+//               <ArrowUpRight
+//                 size={20}
+//                 className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+//               />
+//             </a>
+
+//             <a
+//               href={`mailto:${LOCAL.email}`}
+//               className="group flex items-center justify-between gap-5 py-8 md:pl-10"
+//             >
+//               <div className="flex min-w-0 items-center gap-4">
+//                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+//                   <Mail size={18} />
+//                 </span>
+//                 <div className="min-w-0">
+//                   <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-white/60">
+//                     Send us an email
+//                   </span>
+//                   <span className="mt-1 block break-all text-sm font-black sm:text-base">
+//                     {LOCAL.email}
+//                   </span>
+//                 </div>
+//               </div>
+//               <ArrowUpRight
+//                 size={20}
+//                 className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+//               />
+//             </a>
+//           </div>
+//         </section>
+
+//         {/* ========== FINAL CTA ========== */}
+//         <section className="bg-[#F7F6FA] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+//           <div
+//             className="relative mx-auto max-w-[1500px] overflow-hidden bg-[#24212D] px-8 py-14 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20"
+//             style={{
+//               clipPath:
+//                 "polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%)",
+//             }}
+//           >
+//             <div
+//               className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 opacity-20"
+//               style={{
+//                 background:
+//                   "radial-gradient(circle, #A59ED8 0%, transparent 70%)",
+//               }}
+//             />
+
+//             <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+//               <div>
+//                 <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#A59ED8]">
+//                   {LOCAL.shortName} · Brighton
+//                 </span>
+//                 <h2 className="mt-5 max-w-3xl text-4xl font-black leading-[0.92] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
+//                   Ready for the
+//                   <span className="block text-[#A59ED8]">next step?</span>
+//                 </h2>
+//                 <p className="mt-5 max-w-xl text-sm leading-7 text-white/70">
+//                   Contact SuperGuard about any pest concern in Brighton or
+//                   nearby areas. We are here to help you move forward.
+//                 </p>
+//               </div>
+
+//               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
+//                 <a
+//                   href={`tel:${LOCAL.phoneTel}`}
+//                   className="inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#6055A6] px-7 text-[11px] font-black uppercase tracking-[0.14em] transition hover:bg-[#51478F]"
+//                 >
+//                   <Phone size={16} />
+//                   {LOCAL.phoneDisplay}
+//                 </a>
+//                 <a
+//                   href="#contact-form"
+//                   className="inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-white/30 px-7 text-[11px] font-black uppercase tracking-[0.14em] transition hover:bg-white/10"
+//                 >
+//                   Complete enquiry
+//                   <ArrowUpRight size={16} />
+//                 </a>
+//               </div>
+//             </div>
+//           </div>
+//         </section>
+//       </main>
+//     </>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useRef, useState } from "react";
 import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Check,
-  ChevronDown,
-  Clock3,
-  Home,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Shield,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const LOCAL = {
-  company: "SuperGuard Pest Control",
-  shortName: "SuperGuard",
-  area: "Brighton",
-  city: "London",
-  postcode: "",
-  streetAddress: "Brighton",
-  address: "Brighton, London",
-  phoneDisplay: "07748 870519",
-  phoneTel: "+447748870519",
-  email: "info@superguardpestcontrol.uk",
-};
-
-const API_URL =
-  "https://superguard-brighton-backend.vercel.app/api/contact";
+const API_URL = "https://superguard-brighton-backend.vercel.app/api/contact";
+const PHONE = "07448 701144";
+const CALL = "tel:+447448701144";
+const EMAIL = "info@superguardpestcontrol.uk";
+const COMPANY = "Superguard Pest Control UK";
+const site = "https://superguardpestcontrol.uk";
 
 const services = [
   "Rats & Mice Control",
@@ -8377,805 +9222,253 @@ const services = [
   "General Pest Inspection",
 ];
 
-const enquirySteps = [
-  {
-    number: "01",
-    title: "Describe the evidence",
-    text: "Droppings, scratching, insects, bites or any property damage you have seen.",
-    icon: Search,
-  },
-  {
-    number: "02",
-    title: "Pinpoint the location",
-    text: "Which room, garden area or part of the building is affected?",
-    icon: MapPin,
-  },
-  {
-    number: "03",
-    title: "Explain the timing",
-    text: "When did you first notice activity and is it still happening?",
-    icon: Clock3,
-  },
-  {
-    number: "04",
-    title: "Send your enquiry",
-    text: "Pick a service if you can. Otherwise just describe the signs.",
-    icon: MessageCircle,
-  },
+export const contactMetadata = {
+  path: "/contact-us/",
+  title: "Contact Superguard Pest Control UK | London Enquiries",
+  description:
+    "Contact Superguard Pest Control UK for residential or commercial pest control across London. Call 07448 701144 or send an online enquiry.",
+};
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${site}/contact-us/#webpage`,
+      url: `${site}/contact-us/`,
+      name: contactMetadata.title,
+      description: contactMetadata.description,
+      inLanguage: "en-GB",
+      mainEntity: { "@id": `${site}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site}/#organization`,
+      name: COMPANY,
+      url: `${site}/`,
+      telephone: "+447448701144",
+      email: EMAIL,
+      areaServed: { "@type": "City", name: "London" },
+    },
+  ],
+};
+
+const questions = [
+  ["How do I contact Superguard Pest Control UK?", "Call 07448 701144, email info@superguardpestcontrol.uk or send the enquiry form on this page."],
+  ["Do you cover my London postcode?", "We cover homes and businesses across London. Include the full postcode of the affected property so we can discuss access and appointment options."],
+  ["What if I don’t know which pest it is?", "Choose General Pest Inspection and describe what you saw, heard or found. Include the affected rooms or site areas and when you first noticed the activity."],
+  ["What should I include in a commercial enquiry?", "Share the site postcode, premises type, affected area and any access restrictions. If you manage several locations, list each postcode and indicate where activity has been reported."],
+  ["What happens after I send the form?", "We use the details you provide to get in touch and discuss the issue, access and next steps. A visit can be arranged once the scope and appointment options have been discussed."],
 ];
 
-const propertyTypes = [
-  {
-    number: "01",
-    title: "Private homes",
-    text: "Houses, flats and residential properties across Brighton.",
-    icon: Home,
-  },
-  {
-    number: "02",
-    title: "Rental properties",
-    text: "Landlords, agents and tenant-related pest concerns.",
-    icon: Building2,
-  },
-  {
-    number: "03",
-    title: "Commercial spaces",
-    text: "Shops, offices, hospitality and customer-facing premises.",
-    icon: ShieldCheck,
-  },
+const fields = [
+  { name: "name", label: "Full name", type: "text", autoComplete: "name" },
+  { name: "email", label: "Email address", type: "email", autoComplete: "email" },
+  { name: "phone", label: "Phone number", type: "tel", autoComplete: "tel" },
+  { name: "postcode", label: "Property postcode", type: "text", autoComplete: "postal-code", autoCapitalize: "characters", placeholder: "e.g. SE13 6AA" },
 ];
 
-function ContactField({ label, required = false, children, number }) {
-  return (
-    <label className="group block">
-      <span className="mb-3 flex items-center justify-between gap-3">
-        <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#8E8995] transition-colors group-focus-within:text-[#6055A6]">
-          {label}
-          {required && <span className="ml-1 text-[#6055A6]">*</span>}
-        </span>
-        {number && (
-          <span className="text-[9px] font-bold tracking-widest text-[#B3AFB8]">
-            {number}
-          </span>
-        )}
-      </span>
-      <div className="border-b border-[#DCD9E2] pb-3 transition-colors duration-300 focus-within:border-[#6055A6]">
-        {children}
-      </div>
-    </label>
-  );
-}
+const wrap = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-16";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6055A6]";
+const input = "min-h-12 w-full min-w-0 rounded-xl border border-[#371B4F]/25 bg-[#f8f5fc] px-4 py-3 text-base font-normal text-[#221530] focus:border-[#6055A6] focus:outline-2 focus:outline-[#6055A6]";
+const heading = "text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[.98] tracking-[-.055em] text-balance";
+const action = `inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-5 py-3 text-sm font-bold motion-safe:transition-colors ${focus}`;
 
-const inputClass =
-  "w-full bg-transparent text-sm font-semibold text-[#24212D] outline-none placeholder:font-normal placeholder:text-[#B3AFB8]";
-
-export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    postcode: "",
-    service: "",
-    message: "",
-  });
-
+function EnquiryForm() {
+  const pending = useRef(false);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((currentData) => ({
-      ...currentData,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (event) => {
+  async function handleSubmit(event) {
     event.preventDefault();
-    if (loading) return;
+    if (pending.current) return;
 
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const formData = Object.fromEntries(
+      [...fields.map(({ name }) => name), "service", "message"].map((name) => [
+        name,
+        String(data.get(name) ?? "").trim(),
+      ]),
+    );
+
+    if (Object.values(formData).some((value) => !value)) {
+      setStatus("Please complete all six fields before sending.");
+      return;
+    }
+
+    formData.postcode = formData.postcode.toUpperCase();
+    pending.current = true;
     setLoading(true);
-    const loadingToast = toast.loading("Sending your enquiry...");
+    setStatus("");
+    const toastId = toast.loading("Sending your enquiry…");
 
     try {
       await axios.post(API_URL, {
         ...formData,
-        area: LOCAL.area,
-        business: LOCAL.company,
-        address: LOCAL.address,
+        area: "London",
+        business: COMPANY,
+        address: "London, UK",
       });
-
-      toast.success(`${LOCAL.shortName} will contact you shortly.`, {
-        id: loadingToast,
-        duration: 5000,
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        postcode: "",
-        service: "",
-        message: "",
-      });
+      form.reset();
+      const message = "Enquiry received. We’ll get in touch to discuss the next step.";
+      setStatus(message);
+      toast.success(message, { id: toastId, duration: 5000 });
     } catch (error) {
-      console.error("Contact form error:", error);
-      toast.error(
-        error?.response?.data?.message ||
-          "Something went wrong. Please try again.",
-        {
-          id: loadingToast,
-          duration: 5000,
-        }
-      );
+      const reason = error?.response?.data?.message;
+      const message =
+        typeof reason === "string" && reason.trim()
+          ? reason
+          : "We couldn’t send your enquiry. Please try again or call 07448 701144.";
+      setStatus(message);
+      toast.error(message, { id: toastId, duration: 5000 });
     } finally {
+      pending.current = false;
       setLoading(false);
     }
-  };
+  }
 
   return (
-    <>
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: {
-            borderRadius: "8px",
-            background: "#17151C",
-            color: "#ffffff",
-            fontWeight: "700",
-          },
-        }}
-      />
+    <section id="contact-form" aria-labelledby="contact-form-title" className="scroll-mt-36 rounded-[1.6rem] bg-white p-6 text-[#221530] shadow-[0_28px_85px_#22153033] sm:p-9 xl:p-11">
+      <h2 id="contact-form-title" className="text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Send a pest control enquiry</h2>
+      <p className="mt-3 leading-relaxed text-[#371B4F]">All fields are required. Use the postcode of the property where you need help.</p>
 
-      <main className="sg-brighton-page overflow-hidden bg-[#F7F6FA] text-[#15131A]">
-        {/* ========== HERO – FULL BLEED IMAGE BG ========== */}
-        <section
-          itemScope
-          itemType="https://schema.org/PestControlService"
-          aria-labelledby="contact-heading"
-          className="relative min-h-[92vh] flex items-end mt-10 text-white"
-        >
-          <meta itemProp="name" content={LOCAL.company} />
-          <meta itemProp="areaServed" content="Brighton and nearby areas" />
-          <meta itemProp="telephone" content={LOCAL.phoneDisplay} />
-          <meta itemProp="email" content={LOCAL.email} />
+      <form className="mt-6" onSubmit={handleSubmit} aria-busy={loading}>
+        <fieldset disabled={loading} className="grid min-w-0 gap-4 sm:grid-cols-2">
+          {fields.map(({ name, label, ...attributes }) => (
+            <label key={name} className="grid gap-2 text-sm font-semibold">
+              {label}
+              <input name={name} {...attributes} className={input} required />
+            </label>
+          ))}
 
-          {/* Full background image – object-contain for proper fit */}
-          <div className="absolute inset-0  bg-[#15131A]">
-            <img
-              src="/images/contact-superguard.webp"
-              alt={`Contact ${LOCAL.company}`}
-              className="h-full w-full object-contain object-center"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#15131A] via-[#15131A]/70 to-[#6055A6]/40" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(96,85,166,0.35),_transparent_60%)]" />
-          </div>
+          <label className="grid gap-2 text-sm font-semibold sm:col-span-2">
+            Service
+            <select name="service" className={input} defaultValue="" required>
+              <option value="" disabled>Choose a service</option>
+              {services.map((service) => <option key={service} value={service}>{service}</option>)}
+            </select>
+          </label>
 
-          <div
-            className="pointer-events-none absolute -right-20 top-1/4 h-[420px] w-[420px] opacity-20"
-            style={{
-              clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-              background: "linear-gradient(135deg, #C9C3F0, transparent)",
-            }}
-          />
+          <label className="grid gap-2 text-sm font-semibold sm:col-span-2">
+            What have you noticed?
+            <textarea name="message" rows={4} required className={`${input} resize-y`}
+              placeholder="Tell us the property type, affected areas and when the activity started." />
+          </label>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-16 pt-28 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-            <div className="flex flex-wrap items-center gap-4 mb-10">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] backdrop-blur-sm">
-                <Shield size={12} />
-                Brighton · Pest Control
-              </span>
-         
-            </div>
+          <button type="submit" className={`${action} mt-2 cursor-pointer bg-[#371B4F] text-white hover:bg-[#6055A6] disabled:cursor-wait disabled:opacity-70 sm:col-span-2`}>
+            {loading ? "Sending your enquiry…" : "Send enquiry"} <ArrowUpRight size={17} aria-hidden="true" />
+          </button>
+        </fieldset>
+        <p role="status" className="mt-3 text-sm font-medium text-[#371B4F] empty:mt-0">{status}</p>
+      </form>
+    </section>
+  );
+}
 
-            <div className="grid gap-12 mt-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-              <div>
-                <h1
-                  id="contact-heading"
-                  className="max-w-3xl text-[clamp(3.2rem,7vw,6.8rem)] font-black leading-[0.88] tracking-[-0.07em]"
-                >
-                  Something’s
-                  <span className="block text-white/70">not right</span>
-                  <span className="block">at your place?</span>
-                </h1>
+export default function Contact() {
+  return (
+    <main className="bg-white text-[#221530]">
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <Toaster position="top-center" />
 
-                <p className="mt-7 max-w-lg text-base leading-8 text-white/80 sm:text-lg">
-                  Tell SuperGuard what you have noticed in Brighton or nearby.
-                  A clear description is all we need to start — even if you
-                  cannot name the pest yourself.
-                </p>
+      <header className="relative isolate bg-[#221530] text-white">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#6055A6_0%,#371B4F_35%,#221530_72%)]" />
+        <div className={wrap}>
+          <nav aria-label="Breadcrumb" className="flex gap-3 border-b border-white/20 py-4 text-sm text-white/90">
+            <Link to="/" className={`hover:underline ${focus}`}>Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Contact us</span>
+          </nav>
 
-                <div className="mt-9 flex flex-wrap gap-4">
-                  <a
-                    href="#contact-form"
-                    className="group inline-flex min-h-[56px] items-center gap-6 rounded-full bg-white py-2 pl-7 pr-2 text-[11px] font-black uppercase tracking-[0.14em] text-[#6055A6] transition hover:bg-[#F0EEF8]"
-                  >
-                    Start enquiry
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#6055A6]/12 transition group-hover:bg-[#6055A6]/20">
-                      <ArrowDownRight size={18} />
-                    </span>
-                  </a>
-
-                  <a
-                    href={`tel:${LOCAL.phoneTel}`}
-                    className="inline-flex min-h-[56px] items-center gap-3 rounded-full border border-white/40 px-6 text-[11px] font-black uppercase tracking-[0.12em] transition hover:bg-white/10"
-                  >
-                    <Phone size={16} />
-                    {LOCAL.phoneDisplay}
-                  </a>
-                </div>
-              </div>
-
-              <div className="relative lg:justify-self-end">
-                <div
-                  className="relative overflow-hidden bg-white/10 p-7 backdrop-blur-md sm:p-8"
-                  style={{
-                    clipPath:
-                      "polygon(0 0, 100% 0, 100% 85%, 88% 100%, 0 100%)",
-                  }}
-                >
-                  <div className="flex items-center gap-3 mb-5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6055A6]">
-                      <MapPin size={18} />
-                    </span>
-                    <div>
-                      <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-white/60">
-                        Service area
-                      </span>
-                      <span className="block text-lg font-black">
-                        Brighton & nearby
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3 border-t border-white/20 pt-5">
-                    <a
-                      href={`tel:${LOCAL.phoneTel}`}
-                      className="flex items-center justify-between text-sm font-bold transition hover:text-[#C9C3F0]"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Phone size={15} />
-                        {LOCAL.phoneDisplay}
-                      </span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                    <a
-                      href={`mailto:${LOCAL.email}`}
-                      className="flex items-center justify-between break-all text-sm font-bold transition hover:text-[#C9C3F0]"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Mail size={15} />
-                        {LOCAL.email}
-                      </span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========== CONTACT FORM ========== */}
-        <section
-          id="contact-form"
-          className="relative bg-white py-16 sm:py-24 lg:py-28"
-        >
-          <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-            <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#6055A6]">
-                  01 / Online enquiry
-                </span>
-                <h2 className="mt-4 max-w-2xl text-4xl font-black leading-[0.92] tracking-[-0.06em] sm:text-5xl lg:text-6xl">
-                  Tell us what’s
-                  <span className="text-[#6055A6]"> happening.</span>
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-7 text-[#77727C]">
-                Required fields are marked with an asterisk. The more detail
-                you give, the faster we can help.
+          <div className="grid items-start gap-10 py-10 sm:py-16 lg:grid-cols-[.92fr_1.08fr] xl:gap-20">
+            <div className="min-w-0">
+              <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#e7dcfa]">
+                <MapPin size={17} aria-hidden="true" /> London homes and businesses
               </p>
-            </div>
-
-            <div className="grid gap-0 lg:grid-cols-[0.75fr_1.25fr]">
-              <aside className="relative overflow-hidden bg-[#24212D] p-8 text-white sm:p-10 lg:p-12">
-                <div
-                  className="absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-10"
-                  style={{
-                    background:
-                      "radial-gradient(circle, #A59ED8 0%, transparent 70%)",
-                  }}
-                />
-
-                <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#A59ED8]">
-                  How it works
-                </span>
-                <h3 className="mt-5 max-w-xs text-3xl font-black leading-[1.05] tracking-[-0.04em]">
-                  Four simple steps to get help.
-                </h3>
-
-                <div className="mt-10 space-y-0">
-                  {enquirySteps.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.number}
-                        className="grid grid-cols-[48px_1fr] gap-4 border-b border-white/10 py-5 last:border-b-0"
-                      >
-                        <div className="flex flex-col items-start">
-                          <span className="text-[10px] font-black text-[#A59ED8]">
-                            {item.number}
-                          </span>
-                          <Icon size={18} className="mt-2 text-white/60" />
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-bold">{item.title}</h4>
-                          <p className="mt-1.5 text-xs leading-6 text-white/50">
-                            {item.text}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-10 border-t border-white/15 pt-6">
-                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/45">
-                    Prefer to talk?
-                  </span>
-                  <a
-                    href={`tel:${LOCAL.phoneTel}`}
-                    className="mt-3 block text-xl font-black transition hover:text-[#C9C3F0]"
-                  >
-                    {LOCAL.phoneDisplay}
-                  </a>
-                </div>
-              </aside>
-
-              <div className="border border-[#E7E4ED] border-l-0 p-6 sm:p-10 lg:p-12 xl:p-14">
-                <div className="mb-8 flex items-start justify-between gap-4 border-b border-[#E7E4ED] pb-6">
-                  <div>
-                    <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#8E8995]">
-                      Your details
-                    </span>
-                    <h3 className="mt-2 text-2xl font-black tracking-[-0.04em] sm:text-3xl">
-                      How can we help?
-                    </h3>
-                  </div>
-                  <span className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EEF8] text-[#6055A6] sm:flex">
-                    <MessageCircle size={20} />
-                  </span>
-                </div>
-
-                <form onSubmit={handleSubmit}>
-                  <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-                    <ContactField label="Full name" required number="01">
-                      <input
-                        type="text"
-                        name="name"
-                        autoComplete="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        className={inputClass}
-                      />
-                    </ContactField>
-
-                    <ContactField label="Email address" required number="02">
-                      <input
-                        type="email"
-                        name="email"
-                        autoComplete="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="you@example.com"
-                        className={inputClass}
-                      />
-                    </ContactField>
-
-                    <ContactField label="Phone number" required number="03">
-                      <input
-                        type="tel"
-                        name="phone"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        required
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="Your contact number"
-                        className={inputClass}
-                      />
-                    </ContactField>
-
-                    <ContactField label="Your postcode" required number="04">
-                      <input
-                        type="text"
-                        name="postcode"
-                        autoComplete="postal-code"
-                        required
-                        value={formData.postcode}
-                        onChange={handleChange}
-                        placeholder="e.g. BN1 1AA"
-                        className={`${inputClass} uppercase`}
-                      />
-                    </ContactField>
-                  </div>
-
-                  <div className="mt-9">
-                    <ContactField
-                      label="Which service do you need?"
-                      required
-                      number="05"
-                    >
-                      <div className="relative">
-                        <select
-                          name="service"
-                          required
-                          value={formData.service}
-                          onChange={handleChange}
-                          className={`${inputClass} appearance-none pr-9`}
-                        >
-                          <option value="">Choose a service</option>
-                          {services.map((service) => (
-                            <option key={service} value={service}>
-                              {service}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          size={17}
-                          className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[#6055A6]"
-                        />
-                      </div>
-                    </ContactField>
-                  </div>
-
-                  <div className="mt-9">
-                    <ContactField
-                      label="Describe the problem"
-                      required
-                      number="06"
-                    >
-                      <textarea
-                        name="message"
-                        required
-                        rows={4}
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="What have you noticed, where is it happening, and when did it begin?"
-                        className={`${inputClass} resize-y leading-7`}
-                      />
-                    </ContactField>
-                  </div>
-
-                  <div className="mt-9 flex flex-col gap-5 border-t border-[#E7E4ED] pt-7 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="flex max-w-sm items-start gap-3 text-xs leading-6 text-[#8A8590]">
-                      <Sparkles
-                        size={16}
-                        className="mt-0.5 shrink-0 text-[#6055A6]"
-                      />
-                      Not sure which pest it is? Just describe the signs and
-                      location — that is enough.
-                    </p>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="group inline-flex min-h-[58px] shrink-0 items-center justify-between gap-6 rounded-full bg-[#6055A6] py-2 pl-7 pr-2 text-[11px] font-black uppercase tracking-[0.14em] text-white transition hover:-translate-y-0.5 hover:bg-[#51478F] disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {loading ? "Sending..." : "Send enquiry"}
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
-                        {loading ? (
-                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                        ) : (
-                          <ArrowRight
-                            size={17}
-                            className="transition-transform group-hover:translate-x-1"
-                          />
-                        )}
-                      </span>
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========== LOCATION + BRIGHTON MAP ========== */}
-        <section className="bg-[#24212D] text-white">
-          <div className="mx-auto max-w-[1500px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-            <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
-              <div>
-                <div className="flex items-center gap-3">
-                  <MapPin size={16} className="text-[#A59ED8]" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white/60">
-                    Brighton · London
-                  </span>
-                </div>
-
-                <h2 className="mt-8 text-4xl font-black leading-[0.92] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
-                  Local to
-                  <span className="block text-[#A59ED8]">Brighton.</span>
-                </h2>
-
-                <p className="mt-6 max-w-md text-sm leading-7 text-white/65">
-                  {LOCAL.company} covers Brighton and nearby areas. Use the
-                  map to see our service location.
-                </p>
-
-                <div className="mt-7 border-l-2 border-[#A59ED8] pl-5">
-                  <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-white/45">
-                    Service area
-                  </span>
-                  <address className="mt-2 not-italic text-sm font-bold leading-7">
-                    {LOCAL.address}
-                  </address>
-                  <span className="mt-1 block text-xs text-white/50">
-                    Brighton and nearby areas
-                  </span>
-                </div>
-
-                <a
-                  href={`tel:${LOCAL.phoneTel}`}
-                  className="group mt-9 inline-flex min-h-[52px] items-center gap-4 rounded-full bg-[#6055A6] py-2 pl-6 pr-2 text-[11px] font-black uppercase tracking-[0.14em] transition hover:bg-[#51478F]"
-                >
-                  <span className="flex items-center gap-2">
-                    <Phone size={15} />
-                    Call SuperGuard
-                  </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </a>
-              </div>
-
-              <div className="relative min-w-0">
-                <div
-                  className="relative h-[360px] overflow-hidden bg-[#17151C] sm:h-[460px] lg:h-[520px]"
-                  style={{
-                    clipPath:
-                      "polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%)",
-                  }}
-                >
-                  <iframe
-                    title={`${LOCAL.company} location map`}
-                    src="https://www.google.com/maps?q=Brighton,+UK&output=embed"
-                    className="absolute inset-0 h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-
-                  <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl bg-[#17151C]/95 px-4 py-3 shadow-xl sm:left-6 sm:top-6">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6055A6]">
-                      <MapPin size={15} />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-[8px] font-black uppercase tracking-[0.16em] text-white/50">
-                        Service location
-                      </span>
-                      <span className="mt-1 block truncate text-xs font-bold text-white">
-                        Brighton & nearby areas
-                      </span>
-                    </div>
-                  </div>
-
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=Brighton+UK"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[9px] font-black uppercase tracking-[0.13em] text-[#24212D] shadow-xl transition hover:bg-[#F0EEF8] sm:bottom-6 sm:right-6"
-                  >
-                    Open Google Maps
-                    <ArrowUpRight size={14} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* ========== PROPERTY TYPES – SIMPLE CARDS ========== */}
-        <section className="bg-[#F7F6FA] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-            <div className="mb-12 max-w-2xl">
-              <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#6055A6]">
-                02 / Property types
-              </span>
-              <h2 className="mt-4 text-4xl font-black leading-[0.95] tracking-[-0.05em] sm:text-5xl">
-                One contact.
-                <span className="text-[#6055A6]"> Many settings.</span>
-              </h2>
-              <p className="mt-5 text-sm leading-7 text-[#77727C]">
-                Let us know the type of property. It helps us understand the
-                context of the activity you have noticed.
+              <h1 className="text-[clamp(2.65rem,6.6vw,6.8rem)] leading-[.94] font-semibold tracking-[-.065em]">
+                Contact Superguard <span className="block text-[#d9c9f4]">Pest Control UK</span>
+              </h1>
+              <p className="mt-6 max-w-[45ch] text-lg leading-relaxed text-white/90">
+                Need pest control in London? Tell us where you’ve noticed activity and how the
+                property is used. We’ll discuss what needs checking and how to arrange access.
               </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {propertyTypes.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <article
-                    key={item.number}
-                    className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-[0_10px_40px_rgba(36,33,45,0.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(36,33,45,0.1)]"
-                  >
-                    <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#F0EEF8] opacity-60 transition group-hover:scale-110" />
-                    <span className="relative text-[11px] font-black tracking-widest text-[#6055A6]">
-                      {item.number}
-                    </span>
-                    <div className="relative mt-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EEF8] text-[#6055A6]">
-                      <Icon size={22} />
-                    </div>
-                    <h3 className="relative mt-5 text-xl font-black tracking-[-0.03em]">
-                      {item.title}
-                    </h3>
-                    <p className="relative mt-2 text-sm leading-6 text-[#77727C]">
-                      {item.text}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ========== SERVICES – SIMPLE E-COMMERCE STYLE CARDS ========== */}
-        <section className="bg-white py-16 sm:py-24">
-          <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-            <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#6055A6]">
-                  03 / Services
-                </span>
-                <h2 className="mt-4 text-4xl font-black leading-[0.95] tracking-[-0.05em] sm:text-5xl">
-                  What have you
-                  <span className="text-[#6055A6]"> noticed?</span>
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-7 text-[#77727C]">
-                Tap a service to pre-fill the form. Unsure? Choose General
-                Pest Inspection and describe the signs.
-              </p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {services.map((service, index) => (
-                <a
-                  key={service}
-                  href="#contact-form"
-                  onClick={() =>
-                    setFormData((current) => ({
-                      ...current,
-                      service,
-                    }))
-                  }
-                  className="group flex items-center gap-4 rounded-2xl border border-[#E7E4ED] bg-[#F7F6FA] px-5 py-4 transition hover:border-[#6055A6] hover:bg-white hover:shadow-[0_8px_30px_rgba(96,85,166,0.12)]"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[11px] font-black text-[#6055A6] shadow-sm">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex-1 text-sm font-bold leading-5 text-[#24212D]">
-                    {service}
-                  </span>
-                  <ArrowRight
-                    size={16}
-                    className="shrink-0 text-[#6055A6] opacity-0 transition group-hover:opacity-100 group-hover:translate-x-0.5"
-                  />
+              <div className="mt-7 grid divide-y divide-white/25 border-y border-white/25">
+                <a href={CALL} className={`flex min-h-14 items-center gap-4 py-3 font-semibold hover:text-[#e7dcfa] ${focus}`}>
+                  <Phone size={19} className="shrink-0" aria-hidden="true" /> {PHONE}
+                  <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0" />
                 </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ========== QUICK CONTACT RIBBON ========== */}
-        <section className="bg-[#6055A6] text-white">
-          <div className="mx-auto grid max-w-[1500px] gap-0 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
-            <a
-              href={`tel:${LOCAL.phoneTel}`}
-              className="group flex items-center justify-between gap-5 border-b border-white/20 py-8 md:border-b-0 md:border-r md:pr-10"
-            >
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
-                  <Phone size={18} />
-                </span>
-                <div>
-                  <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-white/60">
-                    Prefer a phone call?
-                  </span>
-                  <span className="mt-1 block text-lg font-black sm:text-xl">
-                    {LOCAL.phoneDisplay}
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight
-                size={20}
-                className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </a>
-
-            <a
-              href={`mailto:${LOCAL.email}`}
-              className="group flex items-center justify-between gap-5 py-8 md:pl-10"
-            >
-              <div className="flex min-w-0 items-center gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15">
-                  <Mail size={18} />
-                </span>
-                <div className="min-w-0">
-                  <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-white/60">
-                    Send us an email
-                  </span>
-                  <span className="mt-1 block break-all text-sm font-black sm:text-base">
-                    {LOCAL.email}
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight
-                size={20}
-                className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </a>
-          </div>
-        </section>
-
-        {/* ========== FINAL CTA ========== */}
-        <section className="bg-[#F7F6FA] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
-          <div
-            className="relative mx-auto max-w-[1500px] overflow-hidden bg-[#24212D] px-8 py-14 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20"
-            style={{
-              clipPath:
-                "polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%)",
-            }}
-          >
-            <div
-              className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 opacity-20"
-              style={{
-                background:
-                  "radial-gradient(circle, #A59ED8 0%, transparent 70%)",
-              }}
-            />
-
-            <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
-              <div>
-                <span className="text-[9px] font-black uppercase tracking-[0.23em] text-[#A59ED8]">
-                  {LOCAL.shortName} · Brighton
-                </span>
-                <h2 className="mt-5 max-w-3xl text-4xl font-black leading-[0.92] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
-                  Ready for the
-                  <span className="block text-[#A59ED8]">next step?</span>
-                </h2>
-                <p className="mt-5 max-w-xl text-sm leading-7 text-white/70">
-                  Contact SuperGuard about any pest concern in Brighton or
-                  nearby areas. We are here to help you move forward.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
-                <a
-                  href={`tel:${LOCAL.phoneTel}`}
-                  className="inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#6055A6] px-7 text-[11px] font-black uppercase tracking-[0.14em] transition hover:bg-[#51478F]"
-                >
-                  <Phone size={16} />
-                  {LOCAL.phoneDisplay}
-                </a>
-                <a
-                  href="#contact-form"
-                  className="inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-white/30 px-7 text-[11px] font-black uppercase tracking-[0.14em] transition hover:bg-white/10"
-                >
-                  Complete enquiry
-                  <ArrowUpRight size={16} />
+                <a href={`mailto:${EMAIL}`} className={`flex min-h-14 items-center gap-4 py-3 font-semibold hover:text-[#e7dcfa] ${focus}`}>
+                  <Mail size={19} className="shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 wrap-anywhere">{EMAIL}</span>
+                  <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0" />
                 </a>
               </div>
+              <a href="#contact-form" className={`${action} mt-5 bg-white text-[#221530] hover:bg-[#eee6fa] lg:hidden`}>
+                Go to enquiry form <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <EnquiryForm />
+          </div>
+        </div>
+      </header>
+
+      <section aria-labelledby="enquiry-details" className={`${wrap} grid items-center gap-9 py-16 sm:py-24 lg:grid-cols-[.9fr_1.1fr] xl:gap-20`}>
+        <div className="relative min-h-60 overflow-hidden rounded-tl-[4rem] rounded-br-[4rem] bg-[#371B4F] sm:min-h-96">
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-linear-to-br from-[#6055A6] to-[#371B4F] text-white/75">
+            <MapPin size={55} strokeWidth={1} />
+          </div>
+          <img src="/images/contact-superguard.webp" alt="Superguard pest control technician at a property" loading="lazy" decoding="async"
+            onError={(event) => { event.currentTarget.hidden = true; }}
+            className="absolute inset-0 size-full object-cover" />
+        </div>
+        <div>
+          <h2 id="enquiry-details" className={heading}>What to include in your enquiry</h2>
+          <dl className="mt-6 divide-y divide-[#371B4F]/20 border-y border-[#371B4F]/20">
+            {[
+              ["Where it’s happening", "Name the room, external area, stock aisle or loading bay where activity was reported. Mention shared areas if they are involved."],
+              ["What you’ve noticed", "Describe sightings, damage or sounds and when they started. Mention any earlier work at the property."],
+              ["Who can arrange access", "For a rental or managed building, name the landlord, agent or site contact if known. For a business, include opening hours and access restrictions."],
+            ].map(([label, copy]) => (
+              <div key={label} className="py-4">
+                <dt className="text-lg font-semibold">{label}</dt>
+                <dd className="mt-1 max-w-[58ch] leading-relaxed text-[#371B4F]">{copy}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="bg-[#f0eaf9]" aria-labelledby="contact-coverage">
+        <div className={`${wrap} grid gap-7 py-12 sm:py-16 lg:grid-cols-[1fr_1fr] lg:items-center`}>
+          <h2 id="contact-coverage" className={heading}>Pest control across London</h2>
+          <div>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-[#371B4F]">
+              We cover houses, flats, rented properties and commercial premises across London.
+              For several sites, include a postcode and access contact for each location.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              <Link to="/residential-pest-control/" className={`font-semibold underline underline-offset-4 ${focus}`}>Residential services</Link>
+              <Link to="/commercial-pest-control/" className={`font-semibold underline underline-offset-4 ${focus}`}>Commercial services</Link>
             </div>
           </div>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+
+      <section className={`${wrap} grid gap-8 py-16 sm:py-24 lg:grid-cols-[.8fr_1.2fr] xl:gap-20`} aria-labelledby="contact-faq">
+        <h2 id="contact-faq" className={heading}>Before you get in touch</h2>
+        <div className="divide-y divide-[#371B4F]/20 border-y border-[#371B4F]/20">
+          {questions.map(([question, answer]) => (
+            <details key={question} className="group open:bg-[#f8f5fc]">
+              <summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden ${focus}`}>
+                {question}
+                <Plus size={20} className="shrink-0 text-[#6055A6] group-open:rotate-45 motion-safe:transition-transform" aria-hidden="true" />
+              </summary>
+              <p className="max-w-[65ch] px-4 pb-5 leading-relaxed text-[#371B4F]">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }

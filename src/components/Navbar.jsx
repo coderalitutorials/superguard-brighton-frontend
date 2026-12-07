@@ -4624,331 +4624,2109 @@
 
 
 
-import React, { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+// import React, { useEffect, useState } from "react";
+// import { Link, NavLink } from "react-router-dom";
+// import {
+//   ArrowRight,
+//   ArrowUpRight,
+//   MapPin,
+//   Menu,
+//   Phone,
+//   X,
+//   ChevronRight,
+//   Shield,
+// } from "lucide-react";
+
+// const LOCAL = {
+//   company: "SuperGuard Pest Control",
+//   shortName: "SuperGuard",
+//   area: "Brighton",
+//   city: "London",
+//   postcode: "",
+//   streetAddress: "Brighton",
+//   address: "Brighton, London",
+//   phoneDisplay: "07748 870519",
+//   phoneTel: "+447748870519",
+// };
+
+// const MENU_ITEMS = [
+//   { number: "01", label: "Home", path: "/" },
+//   { number: "02", label: "Services", path: "/services/" },
+//   { number: "03", label: "About Us", path: "/about-us/" },
+//   { number: "04", label: "Contact", path: "/contact-us/" },
+// ];
+
+// export default function Navbar() {
+//   const [menuOpen, setMenuOpen] = useState(false);
+//   const [isScrolled, setIsScrolled] = useState(false);
+
+//   useEffect(() => {
+//     const handleScroll = () => setIsScrolled(window.scrollY > 16);
+//     handleScroll();
+//     window.addEventListener("scroll", handleScroll, { passive: true });
+//     return () => window.removeEventListener("scroll", handleScroll);
+//   }, []);
+
+//   useEffect(() => {
+//     document.body.style.overflow = menuOpen ? "hidden" : "";
+//     return () => {
+//       document.body.style.overflow = "";
+//     };
+//   }, [menuOpen]);
+
+//   useEffect(() => {
+//     const onKey = (e) => {
+//       if (e.key === "Escape") setMenuOpen(false);
+//     };
+//     window.addEventListener("keydown", onKey);
+//     return () => window.removeEventListener("keydown", onKey);
+//   }, []);
+
+//   const closeMenu = () => setMenuOpen(false);
+
+//   return (
+//     <>
+//       {/* Structured data */}
+//       <div className="hidden" itemScope itemType="https://schema.org/LocalBusiness">
+//         <meta itemProp="name" content={LOCAL.company} />
+//         <meta itemProp="telephone" content={LOCAL.phoneDisplay} />
+//         <meta itemProp="areaServed" content={`${LOCAL.area} and nearby areas`} />
+//         <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+//           <meta itemProp="streetAddress" content={LOCAL.streetAddress} />
+//           <meta itemProp="addressLocality" content={LOCAL.city} />
+//           <meta itemProp="addressRegion" content="Greater London" />
+//           <meta itemProp="postalCode" content={LOCAL.postcode} />
+//           <meta itemProp="addressCountry" content="GB" />
+//         </div>
+//       </div>
+
+//       <header className="fixed inset-x-0 top-0 z-50">
+//         {/* Floating pill navbar */}
+//         <div
+//           className={`mx-auto transition-all duration-500 ${
+//             isScrolled
+//               ? "max-w-[1280px] px-3 pt-3 sm:px-5"
+//               : "max-w-[1600px] px-0 pt-0"
+//           }`}
+//         >
+//           <nav
+//             aria-label="Main navigation"
+//             className={`relative flex items-center justify-between gap-3 overflow-hidden bg-[#6055A6] text-white transition-all duration-500 ${
+//               isScrolled
+//                 ? "rounded-2xl border border-white/10 shadow-[0_12px_40px_rgba(36,33,45,0.28)] min-h-[64px] px-4 sm:px-5"
+//                 : "rounded-none border-b border-white/10 min-h-[78px] px-4 sm:px-6 lg:px-10 xl:px-12"
+//             }`}
+//           >
+//             {/* Soft organic accent */}
+//             <div
+//               className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 opacity-20"
+//               style={{
+//                 clipPath: "polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)",
+//                 background: "linear-gradient(135deg, #C9C3F0, transparent)",
+//               }}
+//             />
+
+//             {/* Brand */}
+//             <Link
+//               to="/"
+//               onClick={closeMenu}
+//               aria-label={`${LOCAL.company} homepage`}
+//               className="group relative z-10 flex min-w-0 shrink-0 items-center gap-3"
+//             >
+//               <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F7F6FA] sm:h-12 sm:w-12">
+//                 <img
+//                   src="/images/superguard-logo.webp"
+//                   alt={`${LOCAL.company} logo`}
+//                   className="h-[70%] w-[70%] object-contain"
+//                   loading="eager"
+//                 />
+//               </span>
+
+//               <span className="min-w-0">
+//                 <span className="block text-[15px] font-black leading-none tracking-[-0.03em] sm:text-[17px]">
+//                   SuperGuard
+//                 </span>
+//                 <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.16em] text-white/55">
+//                   Brighton · Pest Control
+//                 </span>
+//               </span>
+//             </Link>
+
+//             {/* Desktop centre links – pill style */}
+//             <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-1.5 py-1.5 backdrop-blur-sm lg:flex">
+//               {MENU_ITEMS.map((item) => (
+//                 <NavLink
+//                   key={item.path}
+//                   to={item.path}
+//                   end={item.path === "/"}
+//                   className={({ isActive }) =>
+//                     `rounded-full px-4 py-2 text-[11px] font-bold tracking-wide transition-all duration-300 ${
+//                       isActive
+//                         ? "bg-white text-[#6055A6] shadow-sm"
+//                         : "text-white/70 hover:bg-white/10 hover:text-white"
+//                     }`
+//                   }
+//                 >
+//                   {item.label}
+//                 </NavLink>
+//               ))}
+//             </div>
+
+//             {/* Right actions */}
+//             <div className="relative z-10 flex shrink-0 items-center gap-2 sm:gap-3">
+//               <a
+//                 href={`tel:${LOCAL.phoneTel}`}
+//                 className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-[11px] font-bold transition hover:bg-white/15 xl:flex"
+//               >
+//                 <Phone size={14} className="text-[#D8D2F3]" />
+//                 {LOCAL.phoneDisplay}
+//               </a>
+
+//               <Link
+//                 to="/contact-us/"
+//                 className="group hidden items-center gap-2 rounded-full bg-[#F7F6FA] px-4 py-2.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#6055A6] transition hover:bg-[#D8D2F3] lg:inline-flex"
+//               >
+//                 Get a Quote
+//                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6055A6] text-white transition group-hover:translate-x-0.5">
+//                   <ArrowUpRight size={12} />
+//                 </span>
+//               </Link>
+
+//               {/* Mobile trigger */}
+//               <button
+//                 type="button"
+//                 onClick={() => setMenuOpen(true)}
+//                 aria-label="Open menu"
+//                 aria-expanded={menuOpen}
+//                 aria-controls="mobile-navigation"
+//                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 transition hover:bg-white hover:text-[#6055A6] lg:hidden"
+//               >
+//                 <Menu size={19} />
+//               </button>
+//             </div>
+//           </nav>
+//         </div>
+//       </header>
+
+//       {/* Backdrop */}
+//       <button
+//         type="button"
+//         aria-label="Close menu"
+//         onClick={closeMenu}
+//         tabIndex={menuOpen ? 0 : -1}
+//         className={`fixed inset-0 z-[60] bg-[#15131A]/55 backdrop-blur-[6px] transition-all duration-400 lg:hidden ${
+//           menuOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
+//         }`}
+//       />
+
+//       {/* Full-screen mobile menu – different from before */}
+//       <aside
+//         id="mobile-navigation"
+//         aria-label="Mobile navigation"
+//         aria-hidden={!menuOpen}
+//         className={`fixed inset-y-0 right-0 z-[70] flex w-full max-w-[380px] flex-col bg-[#17151B] text-white transition-transform duration-500 ease-out lg:hidden ${
+//           menuOpen ? "translate-x-0" : "translate-x-full"
+//         }`}
+//       >
+//         {/* Top */}
+//         <div className="flex items-center justify-between px-5 pt-5 pb-4">
+//           <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5">
+//             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F6FA]">
+//               <img
+//                 src="/images/superguard-logo.webp"
+//                 alt=""
+//                 className="h-[65%] w-[65%] object-contain"
+//               />
+//             </span>
+//             <span>
+//               <span className="block text-[14px] font-black">SuperGuard</span>
+//               <span className="block text-[9px] uppercase tracking-[0.14em] text-white/50">
+//                 Brighton
+//               </span>
+//             </span>
+//           </Link>
+
+//           <button
+//             type="button"
+//             onClick={closeMenu}
+//             aria-label="Close menu"
+//             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition hover:bg-white hover:text-[#17151B]"
+//           >
+//             <X size={18} />
+//           </button>
+//         </div>
+
+//         {/* Links */}
+//         <div className="flex-1 overflow-y-auto px-5 pt-6">
+//           <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+//             Menu
+//           </p>
+
+//           <nav className="space-y-1">
+//             {MENU_ITEMS.map((item, i) => (
+//               <NavLink
+//                 key={item.path}
+//                 to={item.path}
+//                 end={item.path === "/"}
+//                 onClick={closeMenu}
+//                 tabIndex={menuOpen ? 0 : -1}
+//                 className={({ isActive }) =>
+//                   `flex items-center justify-between rounded-2xl px-4 py-4 transition-all ${
+//                     isActive
+//                       ? "bg-[#6055A6] text-white"
+//                       : "text-white/80 hover:bg-white/5"
+//                   }`
+//                 }
+//               >
+//                 {({ isActive }) => (
+//                   <>
+//                     <span className="flex items-center gap-4">
+//                       <span
+//                         className={`text-[11px] font-black tabular-nums ${
+//                           isActive ? "text-white/60" : "text-white/30"
+//                         }`}
+//                       >
+//                         {item.number}
+//                       </span>
+//                       <span className="text-[17px] font-bold tracking-[-0.02em]">
+//                         {item.label}
+//                       </span>
+//                     </span>
+//                     <ChevronRight
+//                       size={18}
+//                       className={isActive ? "text-white/70" : "text-white/25"}
+//                     />
+//                   </>
+//                 )}
+//               </NavLink>
+//             ))}
+//           </nav>
+//         </div>
+
+//         {/* Bottom CTA block */}
+//         <div className="shrink-0 border-t border-white/10 p-5">
+//           <div className="mb-4 flex items-center gap-2 text-[11px] text-white/50">
+//             <MapPin size={13} className="text-[#A59ED8]" />
+//             Brighton & nearby areas
+//           </div>
+
+//           <a
+//             href={`tel:${LOCAL.phoneTel}`}
+//             tabIndex={menuOpen ? 0 : -1}
+//             className="mb-2 flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 text-[#17151B] transition hover:bg-[#D8D2F3]"
+//           >
+//             <span className="flex items-center gap-3">
+//               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6055A6] text-white">
+//                 <Phone size={15} />
+//               </span>
+//               <span>
+//                 <span className="block text-[9px] font-bold uppercase tracking-[0.12em] text-[#17151B]/50">
+//                   Call now
+//                 </span>
+//                 <span className="block text-[14px] font-black">
+//                   {LOCAL.phoneDisplay}
+//                 </span>
+//               </span>
+//             </span>
+//             <ArrowUpRight size={16} />
+//           </a>
+
+//           <Link
+//             to="/contact-us/"
+//             onClick={closeMenu}
+//             tabIndex={menuOpen ? 0 : -1}
+//             className="flex items-center justify-between rounded-2xl bg-[#6055A6] px-4 py-3.5 text-white transition hover:bg-[#51478F]"
+//           >
+//             <span>
+//               <span className="block text-[11px] font-black uppercase tracking-[0.08em]">
+//                 Get a Quote
+//               </span>
+//               <span className="block text-[10px] text-white/60">
+//                 Contact our team
+//               </span>
+//             </span>
+//             <ArrowRight size={16} />
+//           </Link>
+//         </div>
+//       </aside>
+//     </>
+//   );
+// }
+
+
+
+
+
+
+// import { useEffect, useId, useRef, useState } from "react";
+// import { ChevronDown, Menu, Phone, X } from "lucide-react";
+// import { Link, NavLink, useLocation } from "react-router-dom";
+
+// const menus = [
+//   {
+//     id: "residential",
+//     label: "Residential",
+//     path: "/residential-pest-control/",
+//     groups: [
+//       {
+//         title: "Rodents",
+//         items: [
+//           ["Mouse control", "mice-control", "rodents.webp", "Rodent control inspection at a property"],
+//           ["Rat control", "rat-control", "rodents.webp", "Rodent activity inspection at a property"],
+//         ],
+//       },
+//       {
+//         title: "Indoor insects",
+//         items: [
+//           ["Bed bug treatment", "bed-bug-treatment", "bedbugs.webp", "Bed bug inspection around mattress seams"],
+//           ["Cockroach control", "cockroach-control", "cockroach.webp", "Cockroach activity in a property"],
+//           ["Ant control", "ant-control", "ants.webp", "Ant activity along an indoor surface"],
+//           ["Carpet moth treatment", "carpet-moth-treatment", "moths.webp", "Carpet moth identification"],
+//           ["Carpet beetle treatment", "carpet-beetle-treatment", "beetle.webp", "Carpet beetle identification"],
+//         ],
+//       },
+//       {
+//         title: "Nests & birds",
+//         items: [
+//           ["Wasp nest treatment", "wasp-nest-treatment", "wasps.webp", "Wasp nest requiring assessment"],
+//           ["Bumblebee nest assessment", "bumblebee-nest-assessment", "bee.webp", "Bumblebee activity near a nest site"],
+//           ["Bird proofing", "bird-proofing", "birds.webp", "Bird proofing on a building"],
+//         ],
+//       },
+//     ],
+//   },
+//   {
+//     id: "commercial",
+//     label: "Commercial",
+//     path: "/commercial-pest-control/",
+//     groups: [
+//       {
+//         title: "Food & hospitality",
+//         items: [
+//           ["Restaurants & commercial kitchens", "restaurant-pest-control", "commercial-kitchen-pest-control.webp", "Technician inspecting a commercial kitchen"],
+//           ["Hotels & guest houses", "hotel-pest-control", "hotel-pest-control.webp", "Technician inspecting a hotel guest room"],
+//           ["Pubs, bars & cafés", "pub-bar-cafe-pest-control", "pub-bar-cafe-pest-control.webp", "Technician checking beneath a bar counter"],
+//           ["Food manufacturing", "food-manufacturing-pest-control", "food-manufacturing-pest-control.webp", "Pest monitoring at a food production facility"],
+//         ],
+//       },
+//       {
+//         title: "Workplaces & distribution",
+//         items: [
+//           ["Office pest control", "office-pest-control", "office-pest-control.webp", "Technician inspecting an office utility area"],
+//           ["Warehouses & distribution centres", "warehouse-pest-control", "warehouse-pest-control.webp", "Technician checking a warehouse monitoring point"],
+//           ["Retail & supermarkets", "retail-pest-control", "retail-pest-control.webp", "Pest inspection in a supermarket stockroom"],
+//           ["Managed properties", "property-management-pest-control", "property-management-pest-control.webp", "Inspection of a communal area in a managed property"],
+//         ],
+//       },
+//       {
+//         title: "Facilities & ongoing protection",
+//         items: [
+//           ["Schools & education", "school-pest-control", "school-pest-control.webp", "Technician inspecting an empty school service corridor"],
+//           ["Healthcare facilities", "healthcare-pest-control", "healthcare-pest-control.webp", "Technician inspecting a healthcare service area"],
+//           ["Pest management contracts", "pest-management-contracts", "commercial-pest-management.webp", "Technician documenting a commercial pest inspection"],
+//           ["Commercial bird proofing", "bird-proofing", "commercial-bird-proofing.webp", "Bird deterrent spikes installed on a commercial roofline"],
+//         ],
+//       },
+//     ],
+//   },
+// ];
+
+// const directLinks = [
+//   ["Our Locations", "/our-locations/"],
+//   ["About", "/about-us/"],
+//   ["FAQs", "/faqs/"],
+//   ["Portfolio", "/portfolio/"],
+//   ["Blog", "/blog/"],
+//   ["Contact", "/contact-us/"],
+// ];
+
+// function PreviewImage({ filename, alt }) {
+//   const [failed, setFailed] = useState(false);
+
+//   return failed ? null : (
+//     <img
+//       src={`/images/${filename}`}
+//       alt={alt}
+//       decoding="async"
+//       onError={() => setFailed(true)}
+//     />
+//   );
+// }
+
+// function ServicePanel({ menu, panelId, onNavigate }) {
+//   const [selected, setSelected] = useState(menu.groups[0].items[0]);
+//   const [label, slug, filename, alt] = selected;
+
+//   return (
+//     <div id={panelId} className="sg-menu-position">
+//       <div className="sg-mega">
+//         <div className="sg-menu-content">
+//           <div className="sg-menu-heading">
+//             <p>{menu.label} Pest Control</p>
+//             <Link to={menu.path} className="sg-view-all" onClick={onNavigate}>
+//               View all {menu.label.toLowerCase()} services
+//             </Link>
+//           </div>
+
+//           <div className="sg-service-columns">
+//             {menu.groups.map((group) => (
+//               <div key={group.title}>
+//                 <p className="sg-group-title">{group.title}</p>
+//                 <ul>
+//                   {group.items.map((item) => (
+//                     <li key={item[1]}>
+//                       <NavLink
+//                         to={`${menu.path}${item[1]}/`}
+//                         className="sg-service"
+//                         data-previewed={item[1] === slug ? "true" : undefined}
+//                         onPointerEnter={(event) => {
+//                           if (event.pointerType === "mouse") setSelected(item);
+//                         }}
+//                         onFocus={() => setSelected(item)}
+//                         onClick={onNavigate}
+//                       >
+//                         {item[0]}
+//                       </NavLink>
+//                     </li>
+//                   ))}
+//                 </ul>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+
+//         <Link
+//           to={`${menu.path}${slug}/`}
+//           className="sg-preview"
+//           onClick={onNavigate}
+//         >
+//           <div className="sg-preview-image">
+//             <PreviewImage key={filename} filename={filename} alt={alt} />
+//           </div>
+//           <span className="sg-preview-title">{label}</span>
+//         </Link>
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default function Navbar() {
+//   const { key: routeKey } = useLocation();
+//   const navigationId = useId();
+//   const header = useRef(null);
+//   const mobileToggle = useRef(null);
+//   const activeTrigger = useRef(null);
+
+//   const [mobileOpen, setMobileOpen] = useState(false);
+//   const [openMenu, setOpenMenu] = useState(null);
+
+//   useEffect(() => {
+//     setOpenMenu(null);
+//     setMobileOpen(false);
+//   }, [routeKey]);
+
+//   useEffect(() => {
+//     const desktop = window.matchMedia("(min-width: 1180px)");
+
+//     function closeOnResize() {
+//       setOpenMenu(null);
+//       setMobileOpen(false);
+//     }
+
+//     function closeOnOutsidePress(event) {
+//       if (!header.current?.contains(event.target)) {
+//         setOpenMenu(null);
+//         setMobileOpen(false);
+//       }
+//     }
+
+//     desktop.addEventListener("change", closeOnResize);
+//     document.addEventListener("pointerdown", closeOnOutsidePress);
+
+//     return () => {
+//       desktop.removeEventListener("change", closeOnResize);
+//       document.removeEventListener("pointerdown", closeOnOutsidePress);
+//     };
+//   }, []);
+
+//   function closeNavigation() {
+//     setOpenMenu(null);
+//     setMobileOpen(false);
+//   }
+
+//   function handleEscape(event) {
+//     if (event.key !== "Escape") return;
+
+//     if (openMenu) {
+//       setOpenMenu(null);
+//       activeTrigger.current?.focus();
+//     } else if (mobileOpen) {
+//       setMobileOpen(false);
+//       mobileToggle.current?.focus();
+//     }
+//   }
+
+//   return (
+//     <header
+//       ref={header}
+//       className="sg-header"
+//       onKeyDown={handleEscape}
+//       onBlur={(event) => {
+//         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+//           closeNavigation();
+//         }
+//       }}
+//     >
+//       <style>{`
+//         .sg-header {
+//           --sg-ink: #221530;
+//           --sg-plum: #371B4F;
+//           --sg-violet: #6055A6;
+//           position: sticky;
+//           top: 0;
+//           z-index: 60;
+//           color: white;
+//           background: var(--sg-ink);
+//           background: color-mix(in srgb, var(--sg-ink) 94%, transparent);
+//           backdrop-filter: blur(18px);
+//           border-bottom: 1px solid #ffffff24;
+//         }
+
+//         .sg-header a { text-decoration: none; }
+//         .sg-header button { font: inherit; }
+//         .sg-header :is(a, button):focus-visible {
+//           outline: 2px solid white;
+//           outline-offset: 3px;
+//         }
+
+//         .sg-bar {
+//           position: relative;
+//           display: grid;
+//           grid-template-columns: auto minmax(0, 1fr) auto;
+//           align-items: center;
+//           max-width: 1580px;
+//           min-height: 78px;
+//           margin-inline: auto;
+//           padding-inline: clamp(16px, 3vw, 46px);
+//           gap: clamp(12px, 2vw, 28px);
+//         }
+
+//         .sg-brand {
+//           display: inline-flex;
+//           align-items: center;
+//           gap: 10px;
+//           width: fit-content;
+//           color: white;
+//           white-space: nowrap;
+//         }
+//         .sg-brand img { width: 48px; height: 48px; object-fit: contain; }
+//         .sg-brand strong {
+//           display: block;
+//           font-size: 1.05rem;
+//           letter-spacing: -.035em;
+//           line-height: 1.05;
+//         }
+//         .sg-brand small {
+//           display: block;
+//           margin-top: 4px;
+//           color: #ffffffb8;
+//           font-size: .72rem;
+//           line-height: 1.15;
+//         }
+
+//         .sg-navigation {
+//           display: flex;
+//           justify-content: center;
+//           align-items: center;
+//           min-width: 0;
+//           gap: 3px;
+//         }
+//         .sg-menu-slot { display: flex; align-items: center; min-height: 78px; }
+//         .sg-nav-link {
+//           position: relative;
+//           display: inline-flex;
+//           align-items: center;
+//           justify-content: space-between;
+//           gap: 6px;
+//           min-height: 42px;
+//           padding: 0 clamp(7px, .8vw, 13px);
+//           border: 0;
+//           border-radius: 8px;
+//           background: transparent;
+//           color: #ffffffe0;
+//           font-size: .875rem;
+//           font-weight: 650;
+//           white-space: nowrap;
+//           cursor: pointer;
+//         }
+//         .sg-nav-link:hover,
+//         .sg-nav-link[aria-current="page"],
+//         .sg-nav-link[aria-expanded="true"] {
+//           color: white;
+//           background: #6055A646;
+//         }
+//         .sg-nav-link[aria-expanded="true"]::after {
+//           content: "";
+//           position: absolute;
+//           bottom: 0;
+//           left: 10px;
+//           right: 10px;
+//           height: 1px;
+//           background: #ffffffa0;
+//         }
+//         .sg-chevron { transition: transform 200ms ease; }
+//         [aria-expanded="true"] > .sg-chevron { transform: rotate(180deg); }
+
+//         .sg-actions { display: flex; align-items: center; gap: 8px; }
+//         .sg-call, .sg-mobile-toggle {
+//           display: inline-flex;
+//           align-items: center;
+//           justify-content: center;
+//           gap: 8px;
+//           min-height: 44px;
+//           padding: 0 13px;
+//           color: white;
+//           border: 1px solid #ffffff35;
+//           border-radius: 9px;
+//           font-size: .875rem;
+//           font-weight: 750;
+//           white-space: nowrap;
+//         }
+//         .sg-call {
+//           background: linear-gradient(135deg, var(--sg-violet), var(--sg-plum));
+//           box-shadow: inset 0 1px #ffffff38, 0 6px 20px #22153088;
+//         }
+//         .sg-call:hover { background: var(--sg-violet); }
+//         .sg-mobile-toggle {
+//           display: none;
+//           background: var(--sg-plum);
+//           cursor: pointer;
+//         }
+
+//         .sg-menu-position {
+//           position: absolute;
+//           top: 100%;
+//           left: clamp(16px, 3vw, 46px);
+//           right: clamp(16px, 3vw, 46px);
+//           padding-top: 9px;
+//           perspective: 1100px;
+//         }
+//         .sg-mega {
+//           display: grid;
+//           grid-template-columns: minmax(0, 1fr) minmax(200px, 24%);
+//           gap: clamp(20px, 2.6vw, 38px);
+//           max-height: calc(100dvh - 100px);
+//           overflow-y: auto;
+//           padding: clamp(21px, 2.7vw, 39px);
+//           border: 1px solid #ffffff2b;
+//           border-radius: 17px;
+//           background:
+//             radial-gradient(ellipse at 100% 0%, #6055A65c, transparent 56%),
+//             linear-gradient(130deg, var(--sg-plum), var(--sg-ink) 67%);
+//           box-shadow: inset 0 1px #ffffff1a, 0 24px 64px #221530a8;
+//           transform-origin: top center;
+//           animation: sg-open-panel 240ms cubic-bezier(.22,.75,.25,1) both;
+//         }
+//         @keyframes sg-open-panel {
+//           from { opacity: 0; transform: rotateX(-8deg) translateY(-6px); }
+//           to { opacity: 1; transform: rotateX(0) translateY(0); }
+//         }
+
+//         .sg-menu-heading {
+//           display: flex;
+//           justify-content: space-between;
+//           align-items: center;
+//           flex-wrap: wrap;
+//           gap: 12px;
+//           padding-bottom: 16px;
+//           border-bottom: 1px solid #ffffff25;
+//         }
+//         .sg-menu-heading p {
+//           margin: 0;
+//           font-size: clamp(1.3rem, 2.2vw, 2.1rem);
+//           font-weight: 750;
+//           letter-spacing: -.05em;
+//           line-height: 1.1;
+//         }
+//         .sg-view-all {
+//           display: inline-flex;
+//           align-items: center;
+//           min-height: 39px;
+//           padding: 0 11px;
+//           border: 1px solid #ffffff35;
+//           border-radius: 8px;
+//           color: white;
+//           font-size: .85rem;
+//           font-weight: 700;
+//         }
+//         .sg-view-all:hover { background: var(--sg-violet); }
+//         .sg-service-columns {
+//           display: grid;
+//           grid-template-columns: repeat(3, minmax(0, 1fr));
+//           gap: clamp(10px, 1.8vw, 24px);
+//           margin-top: 19px;
+//         }
+//         .sg-group-title {
+//           margin: 0 0 8px;
+//           padding-left: 9px;
+//           color: #ffffffb9;
+//           font-size: .76rem;
+//           font-weight: 750;
+//           line-height: 1.35;
+//         }
+//         .sg-service-columns ul { display: grid; gap: 3px; padding: 0; margin: 0; list-style: none; }
+//         .sg-service {
+//           display: flex;
+//           align-items: center;
+//           min-height: 38px;
+//           padding: 7px 9px;
+//           border-left: 2px solid transparent;
+//           border-radius: 0 7px 7px 0;
+//           color: #ffffffdc;
+//           font-size: .875rem;
+//           line-height: 1.3;
+//         }
+//         .sg-service:hover, .sg-service:focus-visible,
+//         .sg-service[data-previewed="true"], .sg-service[aria-current="page"] {
+//           background: #6055A64f;
+//           border-left-color: #ffffff9a;
+//           color: white;
+//         }
+
+//         .sg-preview {
+//           position: relative;
+//           isolation: isolate;
+//           min-height: 238px;
+//           perspective: 780px;
+//           color: white;
+//         }
+//         .sg-preview::before, .sg-preview-image {
+//           position: absolute;
+//           inset: 0;
+//           border: 1px solid #ffffff36;
+//           border-radius: 14px;
+//         }
+//         .sg-preview::before {
+//           content: "";
+//           background: var(--sg-violet);
+//           transform: rotate(3deg) translate(5px, 3px);
+//           opacity: .48;
+//         }
+//         .sg-preview-image {
+//           overflow: hidden;
+//           background:
+//             repeating-linear-gradient(132deg, transparent 0 28px, #ffffff13 29px 30px),
+//             radial-gradient(ellipse at 84% 13%, var(--sg-violet), var(--sg-ink) 80%);
+//           transform: rotateY(-7deg);
+//           transition: transform 260ms ease;
+//         }
+//         .sg-preview:hover .sg-preview-image,
+//         .sg-preview:focus-visible .sg-preview-image { transform: rotateY(0); }
+//         .sg-preview-image img {
+//           width: 100%;
+//           height: 100%;
+//           object-fit: cover;
+//           animation: sg-preview-enter 240ms ease-out both;
+//         }
+//         .sg-preview-image::after {
+//           content: "";
+//           position: absolute;
+//           inset: 0;
+//           background: linear-gradient(transparent 35%, #221530f7);
+//         }
+//         @keyframes sg-preview-enter {
+//           from { opacity: .5; transform: scale(1.05); }
+//           to { opacity: 1; transform: scale(1); }
+//         }
+//         .sg-preview-title {
+//           position: absolute;
+//           inset: auto 15px 16px;
+//           font-size: 1.15rem;
+//           font-weight: 750;
+//           line-height: 1.15;
+//         }
+
+//         @media (max-width: 1179px) {
+//           .sg-bar { grid-template-columns: 1fr auto; min-height: 70px; gap: 9px; }
+//           .sg-actions { grid-column: 2; grid-row: 1; }
+//           .sg-mobile-toggle { display: inline-flex; }
+//           .sg-navigation {
+//             display: none;
+//             position: absolute;
+//             top: 100%;
+//             left: 12px;
+//             right: 12px;
+//             flex-direction: column;
+//             align-items: stretch;
+//             justify-content: start;
+//             padding: 12px;
+//             max-height: calc(100dvh - 82px);
+//             overflow-y: auto;
+//             overscroll-behavior: contain;
+//             border: 1px solid #ffffff2b;
+//             border-radius: 13px;
+//             background: var(--sg-ink);
+//             box-shadow: 0 20px 45px #221530a8;
+//           }
+//           .sg-navigation[data-mobile-open="true"] { display: flex; }
+//           .sg-menu-slot { display: block; min-height: auto; }
+//           .sg-nav-link { width: 100%; padding-inline: 12px; }
+//           .sg-menu-position { position: static; padding-top: 3px; }
+//           .sg-mega {
+//             grid-template-columns: 1fr;
+//             max-height: none;
+//             overflow: visible;
+//             padding: 16px 12px;
+//             box-shadow: none;
+//             animation: none;
+//           }
+//           .sg-preview { display: none; }
+//         }
+
+//         @media (max-width: 600px) {
+//           .sg-service-columns { grid-template-columns: 1fr; gap: 14px; }
+//           .sg-brand img { width: 39px; height: 39px; }
+//           .sg-brand { gap: 6px; }
+//           .sg-call span { display: none; }
+//           .sg-call, .sg-mobile-toggle { padding-inline: 10px; }
+//         }
+
+//         @media (prefers-reduced-motion: reduce) {
+//           .sg-mega, .sg-preview-image img { animation: none; }
+//           .sg-chevron, .sg-preview-image { transition: none; }
+//           .sg-preview-image, .sg-preview::before { transform: none; }
+//         }
+//       `}</style>
+
+//       <div className="sg-bar">
+//         <Link to="/" className="sg-brand" onClick={closeNavigation}>
+//           <img src="/images/superguard-logo.webp" alt="" width="48" height="48" />
+//           <span>
+//             <strong>Superguard</strong>
+//             <small>Pest Control UK</small>
+//           </span>
+//         </Link>
+
+//         <nav
+//           id={navigationId}
+//           className="sg-navigation"
+//           data-mobile-open={mobileOpen}
+//           aria-label="Main navigation"
+//         >
+//           {menus.map((menu) => {
+//             const expanded = openMenu === menu.id;
+//             const panelId = `${navigationId}-${menu.id}`;
+
+//             return (
+//               <div
+//                 className="sg-menu-slot"
+//                 key={menu.id}
+//                 onPointerLeave={(event) => {
+//                   if (event.pointerType !== "mouse" || mobileOpen) return;
+//                   if (event.currentTarget.contains(document.activeElement)) return;
+//                   setOpenMenu((current) => current === menu.id ? null : current);
+//                 }}
+//                 onBlur={(event) => {
+//                   if (!event.currentTarget.contains(event.relatedTarget)) {
+//                     setOpenMenu((current) => current === menu.id ? null : current);
+//                   }
+//                 }}
+//               >
+//                 <button
+//                   type="button"
+//                   className="sg-nav-link"
+//                   aria-expanded={expanded}
+//                   aria-controls={expanded ? panelId : undefined}
+//                   onPointerEnter={(event) => {
+//                     if (
+//                       event.pointerType === "mouse" &&
+//                       window.matchMedia("(min-width: 1180px)").matches
+//                     ) {
+//                       activeTrigger.current = event.currentTarget;
+//                       setOpenMenu(menu.id);
+//                     }
+//                   }}
+//                   onClick={(event) => {
+//                     activeTrigger.current = event.currentTarget;
+
+//                     if (event.detail !== 0 && event.pointerType === "mouse" && !mobileOpen) {
+//                       setOpenMenu(menu.id);
+//                     } else {
+//                       setOpenMenu(expanded ? null : menu.id);
+//                     }
+//                   }}
+//                 >
+//                   {menu.label}
+//                   <ChevronDown className="sg-chevron" size={15} aria-hidden="true" />
+//                 </button>
+
+//                 {expanded && (
+//                   <ServicePanel
+//                     menu={menu}
+//                     panelId={panelId}
+//                     onNavigate={closeNavigation}
+//                   />
+//                 )}
+//               </div>
+//             );
+//           })}
+
+//           {directLinks.map(([label, path]) => (
+//             <NavLink
+//               key={path}
+//               to={path}
+//               className="sg-nav-link"
+//               onClick={closeNavigation}
+//               onPointerEnter={(event) => {
+//                 if (event.pointerType === "mouse" && !mobileOpen) setOpenMenu(null);
+//               }}
+//             >
+//               {label}
+//             </NavLink>
+//           ))}
+//         </nav>
+
+//         <div className="sg-actions">
+//           <a
+//             href="tel:+447448701144"
+//             className="sg-call"
+//             aria-label="Call Superguard on 07448 701144"
+//           >
+//             <Phone size={16} aria-hidden="true" />
+//             <span>07448 701144</span>
+//           </a>
+
+//           <button
+//             ref={mobileToggle}
+//             type="button"
+//             className="sg-mobile-toggle"
+//             aria-controls={navigationId}
+//             aria-expanded={mobileOpen}
+//             onClick={() => {
+//               setOpenMenu(null);
+//               setMobileOpen((current) => !current);
+//             }}
+//           >
+//             {mobileOpen
+//               ? <X size={17} aria-hidden="true" />
+//               : <Menu size={17} aria-hidden="true" />}
+//             {mobileOpen ? "Close" : "Menu"}
+//           </button>
+//         </div>
+//       </div>
+//     </header>
+//   );
+// }
+
+
+
+
+
+
+
+
+// import { useEffect, useId, useRef, useState } from "react";
+// import {
+//   ArrowRight,
+//   Building2,
+//   ChevronDown,
+//   House,
+//   MapPin,
+//   Menu,
+//   Phone,
+//   X,
+// } from "lucide-react";
+// import { Link, NavLink, useLocation } from "react-router-dom";
+
+// const PHONE = "07448 701144";
+// const PHONE_HREF = "tel:+447448701144";
+// const EMAIL = "info@superguardpestcontrol.uk";
+// const DESKTOP = "(min-width: 1280px)";
+
+// const menus = [
+//   {
+//     id: "residential",
+//     label: "Residential Pest Control",
+//     shortLabel: "Residential",
+//     kicker: "LONDON RESIDENTIAL PROTECTION",
+//     summary:
+//       "Fast inspection, targeted treatment and preventative support for homes across London.",
+//     path: "/residential-pest-control/",
+//     action: "View All Services",
+//     Icon: House,
+//     gridClass: "sm:grid-cols-2",
+//     panelMaxWidth: "min-[1280px]:max-w-[900px]",
+//     leftWidth: "min-[1280px]:grid-cols-[270px_minmax(0,1fr)]",
+//     groups: [
+//       {
+//         name: "Rodents",
+//         items: [
+//           ["Mouse control", "mice-control", "Inspection around kitchen units, pipework and possible entry points."],
+//           ["Rat control", "rat-control", "Help investigating rat activity in the home or around the property."],
+//         ],
+//       },
+//       {
+//         name: "Indoor pests",
+//         items: [
+//           ["Bed bug treatment", "bed-bug-treatment", "Inspection of mattress seams, bed frames and nearby furnishings."],
+//           ["Cockroach control", "cockroach-control", "Assess activity around appliances, cupboards and service routes."],
+//           ["Ant control", "ant-control", "Help tracing recurring ant activity and likely entry points."],
+//           ["Carpet moth treatment", "carpet-moth-treatment", "Identify activity around wool carpets, rugs and affected fabrics."],
+//           ["Carpet beetle treatment", "carpet-beetle-treatment", "Investigate damage around carpet edges and stored textiles."],
+//         ],
+//       },
+//       {
+//         name: "Nests & birds",
+//         items: [
+//           ["Wasp nest treatment", "wasp-nest-treatment", "Discuss the suspected nest location and access."],
+//           ["Bumblebee nest assessment", "bumblebee-nest-assessment", "Identify suspected bumblebee activity and discuss suitable next steps."],
+//           ["Bird proofing", "bird-proofing", "Assess ledges, balconies and rooflines for suitable spikes or netting."],
+//         ],
+//       },
+//     ],
+//   },
+//   {
+//     id: "commercial",
+//     label: "Commercial Pest Control",
+//     shortLabel: "Commercial",
+//     kicker: "BUSINESS & SITE COMPLIANCE",
+//     summary:
+//       "Discreet, structured pest control and monitoring for hospitality, workplaces and facilities.",
+//     path: "/commercial-pest-control/",
+//     action: "View All Services",
+//     Icon: Building2,
+//     gridClass: "sm:grid-cols-2 md:grid-cols-3",
+//     panelMaxWidth: "min-[1280px]:max-w-[1040px]",
+//     leftWidth: "min-[1280px]:grid-cols-[275px_minmax(0,1fr)]",
+//     groups: [
+//       {
+//         name: "Food & hospitality",
+//         items: [
+//           ["Restaurants & kitchens", "restaurant-pest-control", "Pest inspections for prep areas, dry stores, deliveries and waste points."],
+//           ["Hotels & guest houses", "hotel-pest-control", "Support for guest rooms, housekeeping areas and back-of-house spaces."],
+//           ["Pubs, bars & cafés", "pub-bar-cafe-pest-control", "Inspection of cellars, back bars, stockrooms and bin areas."],
+//           ["Food manufacturing", "food-manufacturing-pest-control", "Discuss monitoring around production, goods intake and storage."],
+//         ],
+//       },
+//       {
+//         name: "Workplaces & logistics",
+//         items: [
+//           ["Office pest control", "office-pest-control", "Support for staff kitchens, utilities and shared office spaces."],
+//           ["Retail & supermarkets", "retail-pest-control", "Inspection of stockrooms, incoming goods and customer-facing areas."],
+//           ["Warehouses & distribution", "warehouse-pest-control", "Check loading bays, stock areas and possible access routes."],
+//           ["Industrial premises & workshops", "industrial-pest-control", "Discuss pest activity around workshops, service routes and storage."],
+//         ],
+//       },
+//       {
+//         name: "Facilities & protection",
+//         items: [
+//           ["Managed properties", "property-management-pest-control", "Coordinate inspections across affected units and shared areas."],
+//           ["Schools & education", "school-pest-control", "Discuss inspection timing and access around the school day."],
+//           ["Healthcare facilities", "healthcare-pest-control", "Plan an enquiry around affected areas and site access procedures."],
+//           ["Pest management contracts", "pest-management-contracts", "Discuss scheduled monitoring, visit frequency and site coverage."],
+//           ["Commercial bird proofing", "bird-proofing", "Assess suitable ledges and rooflines for spikes or netting."],
+//         ],
+//       },
+//     ],
+//   },
+// ];
+
+// const directLinks = [
+//   ["Our Locations", "/our-locations/"],
+//   ["FAQs", "/faqs/"],
+//   ["Portfolio", "/portfolio/"],
+//   ["Blog", "/blog/"],
+//   ["Contact", "/contact-us/"],
+// ];
+
+// const focus =
+//   "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#6055A6]";
+
+// function MegaPanel({ menu, panelId, onNavigate }) {
+//   const flatItems = menu.groups.flatMap((g) => g.items);
+//   const [hoveredItem, setHoveredItem] = useState(null);
+//   const activeItem = hoveredItem ?? flatItems[0];
+//   const [activeName, activeSlug, activeDesc] = activeItem;
+//   const Icon = menu.Icon;
+
+//   return (
+//     <section
+//       id={panelId}
+//       aria-labelledby={`${panelId}-heading`}
+//       onPointerLeave={(event) => {
+//         if (event.pointerType === "mouse") setHoveredItem(null);
+//       }}
+//       className={[
+//         "mt-1.5 overflow-hidden rounded-[26px] border border-[#371B4F]/15 bg-white",
+//         "min-[1280px]:mt-0 min-[1280px]:max-h-[calc(100dvh-112px)]",
+//         "min-[1280px]:overflow-y-auto min-[1280px]:overscroll-contain",
+//         "min-[1280px]:shadow-[0_26px_70px_rgba(34,21,48,0.22)]",
+//         "motion-safe:transition-[opacity,translate] motion-safe:duration-150",
+//         "motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0",
+//       ].join(" ")}
+//     >
+//       <div className={`grid ${menu.leftWidth}`}>
+//         {/* Left Brand Accent Feature Card */}
+//         <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-br from-[#221530] via-[#371B4F] to-[#4B3A82] p-5 text-white sm:p-6">
+//           <div
+//             aria-hidden="true"
+//             className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-[#6055A6]/35 blur-2xl"
+//           />
+//           <div
+//             aria-hidden="true"
+//             className="pointer-events-none absolute -bottom-14 -left-10 size-40 rounded-full bg-white/8"
+//           />
+
+//           <div className="relative">
+//             <div className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#D8D1FF] shadow-inner backdrop-blur-xs">
+//               <Icon size={22} aria-hidden="true" />
+//             </div>
+
+//             <p className="text-[11px] font-bold tracking-[0.14em] text-[#C8BEFF] uppercase">
+//               {menu.kicker}
+//             </p>
+
+//             <h2
+//               id={`${panelId}-heading`}
+//               className="mt-1.5 text-[22px] leading-[1.15] font-extrabold tracking-tight text-white"
+//             >
+//               {hoveredItem ? activeName : menu.label}
+//             </h2>
+
+//             <p className="mt-2.5 text-[13px] leading-relaxed text-white/80">
+//               {hoveredItem ? activeDesc : menu.summary}
+//             </p>
+//           </div>
+
+//           <div className="relative mt-6 flex flex-col gap-2.5">
+//             <Link
+//               to={hoveredItem ? `${menu.path}${activeSlug}/` : menu.path}
+//               onClick={onNavigate}
+//               className="group inline-flex min-h-10 w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#221530] shadow-sm transition-all hover:bg-[#EFEBFD] hover:pr-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+//             >
+//               <span>{hoveredItem ? "View Service" : menu.action}</span>
+//               <ArrowRight
+//                 size={14}
+//                 aria-hidden="true"
+//                 className="text-[#6055A6] transition-transform group-hover:translate-x-0.5"
+//               />
+//             </Link>
+
+//             <Link
+//               to="/services/"
+//               onClick={onNavigate}
+//               className="w-fit text-xs font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+//             >
+//               All pest control services
+//             </Link>
+//           </div>
+//         </div>
+
+//         {/* Right Compact Service Cards */}
+//         <div className="bg-[#FAF8FC] p-4 sm:p-5">
+//           <div className="space-y-4">
+//             {menu.groups.map((group) => (
+//               <div key={group.name}>
+//                 <div className="mb-1.5 flex items-center gap-2 px-1">
+//                   <span className="h-1.5 w-1.5 rounded-full bg-[#6055A6]" aria-hidden="true" />
+//                   <h3 className="text-[11px] font-extrabold tracking-[0.08em] text-[#5B4F9E] uppercase">
+//                     {group.name}
+//                   </h3>
+//                 </div>
+
+//                 <ul className={`grid gap-2 ${menu.gridClass}`}>
+//                   {group.items.map((item) => (
+//                     <li key={item[1]}>
+//                       <NavLink
+//                         end
+//                         to={`${menu.path}${item[1]}/`}
+//                         onPointerEnter={(event) => {
+//                           if (event.pointerType === "mouse") setHoveredItem(item);
+//                         }}
+//                         onFocus={() => setHoveredItem(item)}
+//                         onClick={onNavigate}
+//                         className={[
+//                           "group flex min-h-[42px] items-center justify-between gap-2 rounded-xl",
+//                           "border border-[#371B4F]/10 bg-white px-3.5 py-2",
+//                           "text-[13px] leading-snug font-bold text-[#221530]",
+//                           "shadow-[0_1px_2px_rgba(34,21,48,0.04)] transition-all duration-150",
+//                           "hover:-translate-y-0.5 hover:border-[#6055A6]/45 hover:text-[#371B4F] hover:shadow-[0_6px_16px_rgba(96,85,166,0.12)]",
+//                           "aria-[current=page]:border-[#6055A6] aria-[current=page]:bg-[#6055A6]/8 aria-[current=page]:text-[#371B4F]",
+//                           focus,
+//                         ].join(" ")}
+//                       >
+//                         <span className="line-clamp-1">{item[0]}</span>
+//                         <ArrowRight
+//                           size={13}
+//                           aria-hidden="true"
+//                           className="shrink-0 text-[#6055A6] opacity-60 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
+//                         />
+//                       </NavLink>
+//                     </li>
+//                   ))}
+//                 </ul>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+// export default function Navbar() {
+//   const id = useId();
+//   const { key: routeKey } = useLocation();
+//   const headerRef = useRef(null);
+//   const mobileButtonRef = useRef(null);
+//   const activeTriggerRef = useRef(null);
+//   const [activeMenu, setActiveMenu] = useState(null);
+//   const [mobileOpen, setMobileOpen] = useState(false);
+
+//   useEffect(() => {
+//     setActiveMenu(null);
+//     setMobileOpen(false);
+//   }, [routeKey]);
+
+//   useEffect(() => {
+//     const desktop = window.matchMedia(DESKTOP);
+
+//     function reset() {
+//       setActiveMenu(null);
+//       setMobileOpen(false);
+//     }
+
+//     function closeOutside(event) {
+//       if (!headerRef.current?.contains(event.target)) reset();
+//     }
+
+//     desktop.addEventListener("change", reset);
+//     document.addEventListener("pointerdown", closeOutside);
+
+//     return () => {
+//       desktop.removeEventListener("change", reset);
+//       document.removeEventListener("pointerdown", closeOutside);
+//     };
+//   }, []);
+
+//   function closeNavigation() {
+//     setActiveMenu(null);
+//     setMobileOpen(false);
+//   }
+
+//   function handleEscape(event) {
+//     if (event.key !== "Escape") return;
+
+//     if (activeMenu) {
+//       event.stopPropagation();
+//       setActiveMenu(null);
+//       activeTriggerRef.current?.focus();
+//     } else if (mobileOpen) {
+//       event.stopPropagation();
+//       setMobileOpen(false);
+//       mobileButtonRef.current?.focus();
+//     }
+//   }
+
+//   const textLink = [
+//     "relative inline-flex min-h-11 items-center rounded-md px-3",
+//     "whitespace-nowrap text-[.875rem] font-semibold text-[#221530]",
+//     "hover:text-[#6055A6] aria-[current=page]:text-[#6055A6]",
+//     "aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3",
+//     "aria-[current=page]:after:bottom-1 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full",
+//     "aria-[current=page]:after:bg-[#6055A6]",
+//     "min-[1280px]:px-2 min-[1440px]:px-3",
+//     focus,
+//   ].join(" ");
+
+//   const serviceButton = [
+//     "inline-flex min-h-11 w-full items-center justify-between gap-2",
+//     "rounded-lg px-3 text-left text-sm font-bold text-[#371B4F]",
+//     "hover:bg-[#6055A6]/10 aria-expanded:bg-white",
+//     "aria-expanded:text-[#221530] aria-expanded:shadow-xs aria-expanded:ring-1 aria-expanded:ring-[#371B4F]/10",
+//     "min-[1280px]:min-h-10 min-[1280px]:w-auto min-[1280px]:whitespace-nowrap",
+//     focus,
+//   ].join(" ");
+
+//   return (
+//     <header
+//       ref={headerRef}
+//       onKeyDown={handleEscape}
+//       onBlur={(event) => {
+//         if (
+//           event.relatedTarget &&
+//           !event.currentTarget.contains(event.relatedTarget)
+//         ) {
+//           closeNavigation();
+//         }
+//       }}
+//       className="sticky top-0 z-[60] border-b border-[#371B4F]/15 bg-white text-[#221530] shadow-[0_8px_26px_rgba(34,21,48,0.08)]"
+//     >
+//       <div className="h-0.5 bg-linear-to-r from-[#221530] via-[#6055A6] to-[#371B4F]" />
+
+//       <div className="relative mx-auto flex min-h-[72px] max-w-[1500px] items-center gap-3 px-4 sm:px-7 min-[1280px]:min-h-[78px] min-[1440px]:gap-5">
+//         <Link
+//           to="/"
+//           aria-label="Superguard Pest Control UK home"
+//           onClick={closeNavigation}
+//           className={`flex shrink-0 items-center rounded-md pr-3 min-[1280px]:border-r min-[1280px]:border-[#371B4F]/15 min-[1440px]:pr-5 ${focus}`}
+//         >
+//           <img
+//             src="/images/superguard-logo.webp"
+//             alt="Superguard Pest Control UK"
+//             width="92"
+//             height="64"
+//             className="h-[54px] w-[76px] object-contain min-[1280px]:h-16 min-[1280px]:w-[92px]"
+//           />
+//         </Link>
+
+//         <div className="ml-auto flex shrink-0 items-center gap-2 min-[1280px]:order-last">
+//           <a
+//             href={PHONE_HREF}
+//             aria-label={`Call Superguard on ${PHONE}`}
+//             className={`group inline-flex min-h-11 items-center gap-2.5 rounded-lg bg-[#221530] p-1.5 pr-3 text-white transition-colors hover:bg-[#371B4F] sm:pr-4 ${focus}`}
+//           >
+//             <span className="grid size-8 shrink-0 place-items-center rounded-md bg-[#6055A6]">
+//               <Phone size={16} aria-hidden="true" />
+//             </span>
+//             <span className="hidden whitespace-nowrap sm:block">
+//               <span className="block text-xs leading-tight text-white/80">
+//                 Call Superguard
+//               </span>
+//               <strong className="block text-sm leading-tight font-extrabold">
+//                 {PHONE}
+//               </strong>
+//             </span>
+//             <span className="text-sm font-bold sm:hidden">Call</span>
+//           </a>
+
+//           <button
+//             ref={mobileButtonRef}
+//             type="button"
+//             aria-label={mobileOpen ? "Close main menu" : "Open main menu"}
+//             aria-expanded={mobileOpen}
+//             aria-controls={`${id}-navigation`}
+//             onClick={() => {
+//               setActiveMenu(null);
+//               setMobileOpen((open) => !open);
+//             }}
+//             className={`grid size-11 place-items-center rounded-lg border border-[#371B4F]/20 text-[#371B4F] hover:bg-[#6055A6]/10 min-[1280px]:hidden ${focus}`}
+//           >
+//             {mobileOpen ? (
+//               <X size={21} aria-hidden="true" />
+//             ) : (
+//               <Menu size={21} aria-hidden="true" />
+//             )}
+//           </button>
+//         </div>
+
+//         <nav
+//           id={`${id}-navigation`}
+//           aria-label="Main navigation"
+//           className={[
+//             mobileOpen ? "flex" : "hidden",
+//             "absolute inset-x-3 top-full max-h-[calc(100dvh-80px)] flex-col gap-1",
+//             "overflow-y-auto overscroll-contain rounded-b-2xl border border-[#371B4F]/15 bg-white p-3 shadow-xl",
+//             "min-[1280px]:static min-[1280px]:flex min-[1280px]:max-h-none min-[1280px]:flex-1",
+//             "min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-center min-[1280px]:gap-1",
+//             "min-[1280px]:overflow-visible min-[1280px]:border-0 min-[1280px]:p-0 min-[1280px]:shadow-none",
+//           ].join(" ")}
+//         >
+//           <NavLink to="/" end className={textLink} onClick={closeNavigation}>
+//             Home
+//           </NavLink>
+//           <NavLink to="/about-us/" className={textLink} onClick={closeNavigation}>
+//             About Us
+//           </NavLink>
+
+//           <div className="grid gap-1 min-[1280px]:flex min-[1280px]:h-12 min-[1280px]:items-center min-[1280px]:rounded-xl min-[1280px]:border min-[1280px]:border-[#6055A6]/15 min-[1280px]:bg-[#6055A6]/8 min-[1280px]:px-1">
+//             {menus.map((menu) => {
+//               const open = activeMenu === menu.id;
+//               const panelId = `${id}-${menu.id}`;
+
+//               return (
+//                 <div
+//                   key={menu.id}
+//                   className="min-[1280px]:flex min-[1280px]:h-[78px] min-[1280px]:items-center"
+//                   onPointerLeave={(event) => {
+//                     if (
+//                       event.pointerType === "mouse" &&
+//                       window.matchMedia(DESKTOP).matches &&
+//                       !event.currentTarget.contains(document.activeElement)
+//                     ) {
+//                       setActiveMenu((current) =>
+//                         current === menu.id ? null : current,
+//                       );
+//                     }
+//                   }}
+//                   onBlur={(event) => {
+//                     if (!event.currentTarget.contains(event.relatedTarget)) {
+//                       setActiveMenu((current) =>
+//                         current === menu.id ? null : current,
+//                       );
+//                     }
+//                   }}
+//                 >
+//                   <button
+//                     type="button"
+//                     className={serviceButton}
+//                     aria-label={menu.label}
+//                     aria-expanded={open}
+//                     aria-controls={open ? panelId : undefined}
+//                     onPointerEnter={(event) => {
+//                       if (
+//                         event.pointerType === "mouse" &&
+//                         window.matchMedia(DESKTOP).matches
+//                       ) {
+//                         activeTriggerRef.current = event.currentTarget;
+//                         setActiveMenu(menu.id);
+//                       }
+//                     }}
+//                     onClick={(event) => {
+//                       activeTriggerRef.current = event.currentTarget;
+//                       const desktopMouse =
+//                         event.detail > 0 &&
+//                         event.nativeEvent.pointerType === "mouse" &&
+//                         window.matchMedia(DESKTOP).matches;
+
+//                       setActiveMenu((current) =>
+//                         desktopMouse || current !== menu.id ? menu.id : null,
+//                       );
+//                     }}
+//                   >
+//                     <span className="min-[1280px]:hidden">{menu.label}</span>
+//                     <span className="hidden min-[1280px]:inline">
+//                       {menu.shortLabel}
+//                     </span>
+//                     <ChevronDown
+//                       size={14}
+//                       aria-hidden="true"
+//                       className={`shrink-0 motion-safe:transition-transform ${
+//                         open ? "rotate-180" : ""
+//                       }`}
+//                     />
+//                   </button>
+
+//                   {open && (
+//                     <div
+//                       className={`min-[1280px]:absolute min-[1280px]:inset-x-7 min-[1280px]:top-full min-[1280px]:mx-auto ${menu.panelMaxWidth} min-[1280px]:pt-2`}
+//                     >
+//                       <MegaPanel
+//                         menu={menu}
+//                         panelId={panelId}
+//                         onNavigate={closeNavigation}
+//                       />
+//                     </div>
+//                   )}
+//                 </div>
+//               );
+//             })}
+//           </div>
+
+//           {directLinks.map(([label, path]) => (
+//             <NavLink
+//               key={path}
+//               to={path}
+//               className={textLink}
+//               onClick={closeNavigation}
+//             >
+//               {label}
+//             </NavLink>
+//           ))}
+
+//           <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#371B4F]/15 px-3 py-3 text-sm text-[#371B4F] min-[1280px]:hidden">
+//             <Link
+//               to="/our-locations/"
+//               onClick={closeNavigation}
+//               className={`inline-flex items-center gap-1.5 font-semibold ${focus}`}
+//             >
+//               <MapPin size={15} aria-hidden="true" />
+//               Serving London
+//             </Link>
+//             <a
+//               href={`mailto:${EMAIL}`}
+//               className={`break-all underline underline-offset-4 ${focus}`}
+//             >
+//               {EMAIL}
+//             </a>
+//           </div>
+//         </nav>
+//       </div>
+//     </header>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
+  Building2,
+  ChevronDown,
+  House,
   MapPin,
   Menu,
   Phone,
   X,
-  ChevronRight,
-  Shield,
 } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
-const LOCAL = {
-  company: "SuperGuard Pest Control",
-  shortName: "SuperGuard",
-  area: "Brighton",
-  city: "London",
-  postcode: "",
-  streetAddress: "Brighton",
-  address: "Brighton, London",
-  phoneDisplay: "07748 870519",
-  phoneTel: "+447748870519",
-};
+const PHONE = "07448 701144";
+const PHONE_HREF = "tel:+447448701144";
+const EMAIL = "info@superguardpestcontrol.uk";
+const DESKTOP = "(min-width: 1280px)";
 
-const MENU_ITEMS = [
-  { number: "01", label: "Home", path: "/" },
-  { number: "02", label: "Services", path: "/services/" },
-  { number: "03", label: "About Us", path: "/about-us/" },
-  { number: "04", label: "Contact", path: "/contact-us/" },
+const menus = [
+  {
+    id: "residential",
+    label: "Residential Pest Control",
+    kicker: "LONDON RESIDENTIAL PROTECTION",
+    summary:
+      "Fast inspection, targeted treatment and preventative support for homes across London.",
+    path: "/residential-pest-control/",
+    action: "View Residential Services",
+    Icon: House,
+    gridClass: "sm:grid-cols-2",
+    panelMaxWidth: "min-[1280px]:max-w-[900px]",
+    leftWidth: "min-[1280px]:grid-cols-[270px_minmax(0,1fr)]",
+    groups: [
+      {
+        name: "Rodents",
+        items: [
+          ["Mouse control", "mice-control", "Inspection around kitchen units, pipework and possible entry points."],
+          ["Rat control", "rat-control", "Help investigating rat activity in the home or around the property."],
+        ],
+      },
+      {
+        name: "Indoor pests",
+        items: [
+          ["Bed bug treatment", "bed-bug-treatment", "Inspection of mattress seams, bed frames and nearby furnishings."],
+          ["Cockroach control", "cockroach-control", "Assess activity around appliances, cupboards and service routes."],
+          ["Ant control", "ant-control", "Help tracing recurring ant activity and likely entry points."],
+          ["Carpet moth treatment", "carpet-moth-treatment", "Identify activity around wool carpets, rugs and affected fabrics."],
+          ["Carpet beetle treatment", "carpet-beetle-treatment", "Investigate damage around carpet edges and stored textiles."],
+        ],
+      },
+      {
+        name: "Nests & birds",
+        items: [
+          ["Wasp nest treatment", "wasp-nest-treatment", "Discuss the suspected nest location and access."],
+          ["Bumblebee nest assessment", "bumblebee-nest-assessment", "Identify suspected bumblebee activity and discuss suitable next steps."],
+          ["Bird proofing", "bird-proofing", "Assess ledges, balconies and rooflines for suitable spikes or netting."],
+        ],
+      },
+    ],
+  },
+  {
+    id: "commercial",
+    label: "Commercial Pest Control",
+    kicker: "BUSINESS & SITE COMPLIANCE",
+    summary:
+      "Discreet, structured pest control and monitoring for hospitality, workplaces and facilities.",
+    path: "/commercial-pest-control/",
+    action: "View Commercial Services",
+    Icon: Building2,
+    gridClass: "sm:grid-cols-2 md:grid-cols-3",
+    panelMaxWidth: "min-[1280px]:max-w-[1040px]",
+    leftWidth: "min-[1280px]:grid-cols-[275px_minmax(0,1fr)]",
+    groups: [
+      {
+        name: "Food & hospitality",
+        items: [
+          ["Restaurants & kitchens", "restaurant-pest-control", "Pest inspections for prep areas, dry stores, deliveries and waste points."],
+          ["Hotels & guest houses", "hotel-pest-control", "Support for guest rooms, housekeeping areas and back-of-house spaces."],
+          ["Pubs, bars & cafés", "pub-bar-cafe-pest-control", "Inspection of cellars, back bars, stockrooms and bin areas."],
+          ["Food manufacturing", "food-manufacturing-pest-control", "Discuss monitoring around production, goods intake and storage."],
+        ],
+      },
+      {
+        name: "Workplaces & logistics",
+        items: [
+          ["Office pest control", "office-pest-control", "Support for staff kitchens, utilities and shared office spaces."],
+          ["Retail & supermarkets", "retail-pest-control", "Inspection of stockrooms, incoming goods and customer-facing areas."],
+          ["Warehouses & distribution", "warehouse-pest-control", "Check loading bays, stock areas and possible access routes."],
+          ["Industrial premises & workshops", "industrial-pest-control", "Discuss pest activity around workshops, service routes and storage."],
+        ],
+      },
+      {
+        name: "Facilities & protection",
+        items: [
+          ["Managed properties", "property-management-pest-control", "Coordinate inspections across affected units and shared areas."],
+          ["Schools & education", "school-pest-control", "Discuss inspection timing and access around the school day."],
+          ["Healthcare facilities", "healthcare-pest-control", "Plan an enquiry around affected areas and site access procedures."],
+          ["Pest management contracts", "pest-management-contracts", "Discuss scheduled monitoring, visit frequency and site coverage."],
+          ["Commercial bird proofing", "bird-proofing", "Assess suitable ledges and rooflines for spikes or netting."],
+        ],
+      },
+    ],
+  },
 ];
 
-export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+const directLinks = [
+  ["All Services", "/services"],
+  ["Our Locations", "/our-locations/"],
+  ["FAQs", "/faqs/"],
+  ["Portfolio", "/portfolio/"],
+  ["Blog", "/blog/"],
+  ["Contact", "/contact-us/"],
+];
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 16);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+const focus =
+  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#6055A6]";
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  const closeMenu = () => setMenuOpen(false);
+function MegaPanel({ menu, panelId, onNavigate }) {
+  const flatItems = menu.groups.flatMap((g) => g.items);
+  const [hoveredItem, setHoveredItem] = useState(null);
+  const activeItem = hoveredItem ?? flatItems[0];
+  const [activeName, activeSlug, activeDesc] = activeItem;
+  const Icon = menu.Icon;
 
   return (
-    <>
-      {/* Structured data */}
-      <div className="hidden" itemScope itemType="https://schema.org/LocalBusiness">
-        <meta itemProp="name" content={LOCAL.company} />
-        <meta itemProp="telephone" content={LOCAL.phoneDisplay} />
-        <meta itemProp="areaServed" content={`${LOCAL.area} and nearby areas`} />
-        <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-          <meta itemProp="streetAddress" content={LOCAL.streetAddress} />
-          <meta itemProp="addressLocality" content={LOCAL.city} />
-          <meta itemProp="addressRegion" content="Greater London" />
-          <meta itemProp="postalCode" content={LOCAL.postcode} />
-          <meta itemProp="addressCountry" content="GB" />
-        </div>
-      </div>
+    <section
+      id={panelId}
+      aria-labelledby={`${panelId}-heading`}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setHoveredItem(null);
+      }}
+      className={[
+        "mt-1.5 overflow-hidden rounded-[26px] border border-[#371B4F]/15 bg-white",
+        "min-[1280px]:mt-0 min-[1280px]:max-h-[calc(100dvh-112px)]",
+        "min-[1280px]:overflow-y-auto min-[1280px]:overscroll-contain",
+        "min-[1280px]:shadow-[0_26px_70px_rgba(34,21,48,0.22)]",
+        "motion-safe:transition-[opacity,translate] motion-safe:duration-150",
+        "motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0",
+      ].join(" ")}
+    >
+      <div className={`grid ${menu.leftWidth}`}>
+        {/* Left Brand Accent Feature Card */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-br from-[#221530] via-[#371B4F] to-[#4B3A82] p-5 text-white sm:p-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-[#6055A6]/35 blur-2xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-14 -left-10 size-40 rounded-full bg-white/8"
+          />
 
-      <header className="fixed inset-x-0 top-0 z-50">
-        {/* Floating pill navbar */}
-        <div
-          className={`mx-auto transition-all duration-500 ${
-            isScrolled
-              ? "max-w-[1280px] px-3 pt-3 sm:px-5"
-              : "max-w-[1600px] px-0 pt-0"
-          }`}
-        >
-          <nav
-            aria-label="Main navigation"
-            className={`relative flex items-center justify-between gap-3 overflow-hidden bg-[#6055A6] text-white transition-all duration-500 ${
-              isScrolled
-                ? "rounded-2xl border border-white/10 shadow-[0_12px_40px_rgba(36,33,45,0.28)] min-h-[64px] px-4 sm:px-5"
-                : "rounded-none border-b border-white/10 min-h-[78px] px-4 sm:px-6 lg:px-10 xl:px-12"
-            }`}
-          >
-            {/* Soft organic accent */}
-            <div
-              className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 opacity-20"
-              style={{
-                clipPath: "polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)",
-                background: "linear-gradient(135deg, #C9C3F0, transparent)",
-              }}
-            />
+          <div className="relative">
+            <div className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#D8D1FF] shadow-inner backdrop-blur-xs">
+              <Icon size={22} aria-hidden="true" />
+            </div>
 
-            {/* Brand */}
-            <Link
-              to="/"
-              onClick={closeMenu}
-              aria-label={`${LOCAL.company} homepage`}
-              className="group relative z-10 flex min-w-0 shrink-0 items-center gap-3"
+            <p className="text-[11px] font-bold tracking-[0.14em] text-[#C8BEFF] uppercase">
+              {menu.kicker}
+            </p>
+
+            <h2
+              id={`${panelId}-heading`}
+              className="mt-1.5 text-[22px] leading-[1.15] font-extrabold tracking-tight text-white"
             >
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F7F6FA] sm:h-12 sm:w-12">
-                <img
-                  src="/images/superguard-logo.webp"
-                  alt={`${LOCAL.company} logo`}
-                  className="h-[70%] w-[70%] object-contain"
-                  loading="eager"
-                />
-              </span>
+              {hoveredItem ? activeName : menu.label}
+            </h2>
 
-              <span className="min-w-0">
-                <span className="block text-[15px] font-black leading-none tracking-[-0.03em] sm:text-[17px]">
-                  SuperGuard
-                </span>
-                <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.16em] text-white/55">
-                  Brighton · Pest Control
-                </span>
-              </span>
+            <p className="mt-2.5 text-[13px] leading-relaxed text-white/80">
+              {hoveredItem ? activeDesc : menu.summary}
+            </p>
+          </div>
+
+          <div className="relative mt-6 flex flex-col gap-2.5">
+            <Link
+              to={hoveredItem ? `${menu.path}${activeSlug}/` : menu.path}
+              onClick={onNavigate}
+              className="group inline-flex min-h-10 w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#221530] shadow-sm transition-all hover:bg-[#EFEBFD] hover:pr-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>{hoveredItem ? "View Service" : menu.action}</span>
+              <ArrowRight
+                size={14}
+                aria-hidden="true"
+                className="text-[#6055A6] transition-transform group-hover:translate-x-0.5"
+              />
             </Link>
 
-            {/* Desktop centre links – pill style */}
-            <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-1.5 py-1.5 backdrop-blur-sm lg:flex">
-              {MENU_ITEMS.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === "/"}
-                  className={({ isActive }) =>
-                    `rounded-full px-4 py-2 text-[11px] font-bold tracking-wide transition-all duration-300 ${
-                      isActive
-                        ? "bg-white text-[#6055A6] shadow-sm"
-                        : "text-white/70 hover:bg-white/10 hover:text-white"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-
-            {/* Right actions */}
-            <div className="relative z-10 flex shrink-0 items-center gap-2 sm:gap-3">
-              <a
-                href={`tel:${LOCAL.phoneTel}`}
-                className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-[11px] font-bold transition hover:bg-white/15 xl:flex"
-              >
-                <Phone size={14} className="text-[#D8D2F3]" />
-                {LOCAL.phoneDisplay}
-              </a>
-
-              <Link
-                to="/contact-us/"
-                className="group hidden items-center gap-2 rounded-full bg-[#F7F6FA] px-4 py-2.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#6055A6] transition hover:bg-[#D8D2F3] lg:inline-flex"
-              >
-                Get a Quote
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6055A6] text-white transition group-hover:translate-x-0.5">
-                  <ArrowUpRight size={12} />
-                </span>
-              </Link>
-
-              {/* Mobile trigger */}
-              <button
-                type="button"
-                onClick={() => setMenuOpen(true)}
-                aria-label="Open menu"
-                aria-expanded={menuOpen}
-                aria-controls="mobile-navigation"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 transition hover:bg-white hover:text-[#6055A6] lg:hidden"
-              >
-                <Menu size={19} />
-              </button>
-            </div>
-          </nav>
+            <Link
+              to="/services/"
+              onClick={onNavigate}
+              className="w-fit text-xs font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              All pest control services
+            </Link>
+          </div>
         </div>
-      </header>
 
-      {/* Backdrop */}
-      <button
-        type="button"
-        aria-label="Close menu"
-        onClick={closeMenu}
-        tabIndex={menuOpen ? 0 : -1}
-        className={`fixed inset-0 z-[60] bg-[#15131A]/55 backdrop-blur-[6px] transition-all duration-400 lg:hidden ${
-          menuOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
-        }`}
-      />
+        {/* Right Compact Service Cards */}
+        <div className="bg-[#FAF8FC] p-4 sm:p-5">
+          <div className="space-y-4">
+            {menu.groups.map((group) => (
+              <div key={group.name}>
+                <div className="mb-1.5 flex items-center gap-2 px-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#6055A6]" aria-hidden="true" />
+                  <h3 className="text-[11px] font-extrabold tracking-[0.08em] text-[#5B4F9E] uppercase">
+                    {group.name}
+                  </h3>
+                </div>
 
-      {/* Full-screen mobile menu – different from before */}
-      <aside
-        id="mobile-navigation"
-        aria-label="Mobile navigation"
-        aria-hidden={!menuOpen}
-        className={`fixed inset-y-0 right-0 z-[70] flex w-full max-w-[380px] flex-col bg-[#17151B] text-white transition-transform duration-500 ease-out lg:hidden ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        {/* Top */}
-        <div className="flex items-center justify-between px-5 pt-5 pb-4">
-          <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F6FA]">
-              <img
-                src="/images/superguard-logo.webp"
-                alt=""
-                className="h-[65%] w-[65%] object-contain"
-              />
+                <ul className={`grid gap-2 ${menu.gridClass}`}>
+                  {group.items.map((item) => (
+                    <li key={item[1]}>
+                      <NavLink
+                        end
+                        to={`${menu.path}${item[1]}/`}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === "mouse") setHoveredItem(item);
+                        }}
+                        onFocus={() => setHoveredItem(item)}
+                        onClick={onNavigate}
+                        className={[
+                          "group flex min-h-[42px] items-center justify-between gap-2 rounded-xl",
+                          "border border-[#371B4F]/10 bg-white px-3.5 py-2",
+                          "text-[13px] leading-snug font-bold text-[#221530]",
+                          "shadow-[0_1px_2px_rgba(34,21,48,0.04)] transition-all duration-150",
+                          "hover:-translate-y-0.5 hover:border-[#6055A6]/45 hover:text-[#371B4F] hover:shadow-[0_6px_16px_rgba(96,85,166,0.12)]",
+                          "aria-[current=page]:border-[#6055A6] aria-[current=page]:bg-[#6055A6]/8 aria-[current=page]:text-[#371B4F]",
+                          focus,
+                        ].join(" ")}
+                      >
+                        <span className="min-w-0">{item[0]}</span>
+                        <ArrowRight
+                          size={13}
+                          aria-hidden="true"
+                          className="shrink-0 text-[#6055A6] opacity-60 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
+                        />
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Navbar() {
+  const id = useId();
+  const { key: routeKey } = useLocation();
+  const headerRef = useRef(null);
+  const mobileButtonRef = useRef(null);
+  const activeTriggerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    window.clearTimeout(closeTimerRef.current);
+    setActiveMenu(null);
+    setMobileOpen(false);
+  }, [routeKey]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia(DESKTOP);
+
+    function reset() {
+      window.clearTimeout(closeTimerRef.current);
+      setActiveMenu(null);
+      setMobileOpen(false);
+    }
+
+    function closeOutside(event) {
+      if (!headerRef.current?.contains(event.target)) reset();
+    }
+
+    desktop.addEventListener("change", reset);
+    document.addEventListener("pointerdown", closeOutside);
+
+    return () => {
+      window.clearTimeout(closeTimerRef.current);
+      desktop.removeEventListener("change", reset);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, []);
+
+  function closeNavigation() {
+    window.clearTimeout(closeTimerRef.current);
+    setActiveMenu(null);
+    setMobileOpen(false);
+  }
+
+  function closeDesktopMenuOnHover(event) {
+    if (event.pointerType === "mouse" && window.matchMedia(DESKTOP).matches) {
+      setActiveMenu(null);
+    }
+  }
+
+  function handleEscape(event) {
+    if (event.key !== "Escape") return;
+    window.clearTimeout(closeTimerRef.current);
+
+    if (activeMenu) {
+      event.stopPropagation();
+      setActiveMenu(null);
+      activeTriggerRef.current?.focus();
+    } else if (mobileOpen) {
+      event.stopPropagation();
+      setMobileOpen(false);
+      mobileButtonRef.current?.focus();
+    }
+  }
+
+  const textLink = [
+    "relative inline-flex min-h-11 items-center rounded-md px-3",
+    "whitespace-nowrap text-sm font-semibold text-[#221530] min-[1280px]:text-[12px] min-[1440px]:text-[13px]",
+    "hover:text-[#6055A6] aria-[current=page]:text-[#6055A6]",
+    "aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3",
+    "aria-[current=page]:after:bottom-1 aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full",
+    "aria-[current=page]:after:bg-[#6055A6]",
+    "min-[1280px]:min-h-10 min-[1280px]:px-[5px] min-[1440px]:px-2",
+    focus,
+  ].join(" ");
+
+  const serviceLink = [
+    "flex min-h-11 min-w-0 flex-1 items-center rounded-l-xl px-3",
+    "text-sm font-bold leading-snug text-[#371B4F] hover:text-[#6055A6]",
+    "aria-[current=page]:text-[#6055A6] aria-[current=page]:underline",
+    "decoration-2 underline-offset-4",
+    "min-[1280px]:min-h-10 min-[1280px]:shrink-0 min-[1280px]:whitespace-nowrap",
+    "min-[1280px]:px-1.5 min-[1280px]:text-[12px] min-[1440px]:px-2 min-[1440px]:text-[13px]",
+    focus,
+  ].join(" ");
+
+  const serviceChevron = [
+    "grid size-11 shrink-0 place-items-center rounded-r-xl",
+    "bg-[#6055A6]/6 text-[#6055A6] hover:bg-[#6055A6]/15",
+    "aria-expanded:bg-[#6055A6] aria-expanded:text-white",
+    "min-[1280px]:h-10 min-[1280px]:w-6 min-[1280px]:rounded-md min-[1280px]:bg-transparent min-[1280px]:hover:bg-[#6055A6]/12 min-[1280px]:aria-expanded:bg-[#6055A6]",
+    focus,
+  ].join(" ");
+
+  return (
+    <header
+      ref={headerRef}
+      onKeyDown={handleEscape}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          closeNavigation();
+        }
+      }}
+      className="sticky top-0 z-[60] border-b border-[#371B4F]/15 bg-white/95 text-[#221530] backdrop-blur-lg shadow-[0_8px_26px_rgba(34,21,48,0.08)]"
+    >
+      <div className="h-0.5 bg-linear-to-r from-[#221530] via-[#6055A6] to-[#371B4F]" />
+
+      <div className="relative mx-auto flex min-h-[64px] max-w-[1560px] items-center gap-2.5 px-4 sm:px-6 min-[1280px]:min-h-[64px] min-[1280px]:px-4 min-[1440px]:gap-4">
+        <Link
+          to="/"
+          aria-label="Superguard Pest Control UK home"
+          onClick={closeNavigation}
+          className={`flex shrink-0 items-center rounded-md pr-3 min-[1280px]:border-r min-[1280px]:border-[#371B4F]/15 min-[1440px]:pr-3 ${focus}`}
+        >
+          <img
+            src="/images/superguard-logo.webp"
+            alt="Superguard Pest Control UK"
+            width="92"
+            height="64"
+            className="h-[54px] w-[76px] object-contain min-[1280px]:h-[48px] min-[1280px]:w-[72px]"
+          />
+        </Link>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2 min-[1280px]:order-last">
+          <a
+            href={PHONE_HREF}
+            aria-label={`Call Superguard on ${PHONE}`}
+            className={`group inline-flex min-h-10 items-center gap-2 rounded-full bg-[#221530] px-3 text-white shadow-sm transition-colors hover:bg-[#371B4F] ${focus}`}
+          >
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#6055A6]">
+              <Phone size={16} aria-hidden="true" />
             </span>
-            <span>
-              <span className="block text-[14px] font-black">SuperGuard</span>
-              <span className="block text-[9px] uppercase tracking-[0.14em] text-white/50">
-                Brighton
-              </span>
+            <span className="hidden whitespace-nowrap sm:block">
+              <strong className="block text-[13px] leading-tight font-bold tabular-nums">
+                {PHONE}
+              </strong>
             </span>
-          </Link>
+            <span className="text-sm font-bold sm:hidden">Call</span>
+          </a>
 
           <button
+            ref={mobileButtonRef}
             type="button"
-            onClick={closeMenu}
-            aria-label="Close menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition hover:bg-white hover:text-[#17151B]"
+            aria-label={mobileOpen ? "Close main menu" : "Open main menu"}
+            aria-expanded={mobileOpen}
+            aria-controls={`${id}-navigation`}
+            onClick={() => {
+              setActiveMenu(null);
+              setMobileOpen((open) => !open);
+            }}
+            className={`grid size-11 place-items-center rounded-lg border border-[#371B4F]/20 text-[#371B4F] hover:bg-[#6055A6]/10 min-[1280px]:hidden ${focus}`}
           >
-            <X size={18} />
+            {mobileOpen ? (
+              <X size={21} aria-hidden="true" />
+            ) : (
+              <Menu size={21} aria-hidden="true" />
+            )}
           </button>
         </div>
 
-        {/* Links */}
-        <div className="flex-1 overflow-y-auto px-5 pt-6">
-          <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
-            Menu
-          </p>
+        <nav
+          id={`${id}-navigation`}
+          aria-label="Main navigation"
+          className={[
+            mobileOpen ? "flex" : "hidden",
+            "absolute inset-x-3 top-full max-h-[calc(100dvh-80px)] flex-col gap-1",
+            "overflow-y-auto overscroll-contain rounded-b-2xl border border-[#371B4F]/15 bg-white p-3 shadow-xl",
+            "min-[1280px]:static min-[1280px]:flex min-[1280px]:max-h-none min-[1280px]:min-w-0 min-[1280px]:flex-1",
+            "min-[1280px]:flex-row min-[1280px]:flex-nowrap min-[1280px]:items-center min-[1280px]:justify-center min-[1280px]:gap-0.5 min-[1440px]:gap-1",
+            "min-[1280px]:overflow-visible min-[1280px]:rounded-none min-[1280px]:border-0 min-[1280px]:bg-transparent min-[1280px]:p-0 min-[1280px]:shadow-none",
+          ].join(" ")}
+        >
+          <NavLink to="/" end className={textLink} onClick={closeNavigation} onPointerEnter={closeDesktopMenuOnHover}>
+            Home
+          </NavLink>
+          <NavLink to="/about-us/" className={textLink} onClick={closeNavigation} onPointerEnter={closeDesktopMenuOnHover}>
+            About Us
+          </NavLink>
 
-          <nav className="space-y-1">
-            {MENU_ITEMS.map((item, i) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === "/"}
-                onClick={closeMenu}
-                tabIndex={menuOpen ? 0 : -1}
-                className={({ isActive }) =>
-                  `flex items-center justify-between rounded-2xl px-4 py-4 transition-all ${
-                    isActive
-                      ? "bg-[#6055A6] text-white"
-                      : "text-white/80 hover:bg-white/5"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <span className="flex items-center gap-4">
-                      <span
-                        className={`text-[11px] font-black tabular-nums ${
-                          isActive ? "text-white/60" : "text-white/30"
-                        }`}
-                      >
-                        {item.number}
-                      </span>
-                      <span className="text-[17px] font-bold tracking-[-0.02em]">
-                        {item.label}
-                      </span>
-                    </span>
-                    <ChevronRight
-                      size={18}
-                      className={isActive ? "text-white/70" : "text-white/25"}
-                    />
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
+          <div className="grid gap-1 min-[1280px]:contents">
+            {menus.map((menu) => {
+              const open = activeMenu === menu.id;
+              const panelId = `${id}-${menu.id}`;
 
-        {/* Bottom CTA block */}
-        <div className="shrink-0 border-t border-white/10 p-5">
-          <div className="mb-4 flex items-center gap-2 text-[11px] text-white/50">
-            <MapPin size={13} className="text-[#A59ED8]" />
-            Brighton & nearby areas
+              return (
+                <div
+                  key={menu.id}
+                  className="min-[1280px]:flex min-[1280px]:items-center"
+                  onPointerLeave={(event) => {
+                    if (
+                      event.pointerType === "mouse" &&
+                      window.matchMedia(DESKTOP).matches &&
+                      !event.currentTarget.contains(document.activeElement)
+                    ) {
+                      window.clearTimeout(closeTimerRef.current);
+                      closeTimerRef.current = window.setTimeout(() => {
+                        setActiveMenu((current) => current === menu.id ? null : current);
+                      }, 180);
+                    }
+                  }}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setActiveMenu((current) =>
+                        current === menu.id ? null : current,
+                      );
+                    }
+                  }}
+                >
+                  <div
+                    className={[
+                      "flex items-center rounded-xl border p-0.5 transition-colors min-[1280px]:rounded-lg min-[1280px]:p-0",
+                      open
+                        ? "border-[#6055A6]/35 bg-[#EFEBFD]"
+                        : "border-[#6055A6]/15 bg-[#F8F6FC] hover:border-[#6055A6]/30 min-[1280px]:border-transparent min-[1280px]:bg-transparent",
+                    ].join(" ")}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse" && window.matchMedia(DESKTOP).matches) {
+                        window.clearTimeout(closeTimerRef.current);
+                        activeTriggerRef.current = event.currentTarget.querySelector("button");
+                        setActiveMenu(menu.id);
+                      }
+                    }}
+                  >
+                    <NavLink
+                      to={menu.path}
+                      className={serviceLink}
+                      onClick={closeNavigation}
+                    >
+                      {menu.label}
+                    </NavLink>
+                    <button
+                      type="button"
+                      className={serviceChevron}
+                      aria-label={`${open ? "Hide" : "Show"} ${menu.label} menu`}
+                      aria-expanded={open}
+                      aria-controls={open ? panelId : undefined}
+                      onClick={(event) => {
+                        window.clearTimeout(closeTimerRef.current);
+                        activeTriggerRef.current = event.currentTarget;
+                        setActiveMenu((current) => current === menu.id ? null : menu.id);
+                      }}
+                    >
+                      <ChevronDown
+                        size={15}
+                        aria-hidden="true"
+                        className={`motion-safe:transition-transform ${open ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  </div>
+
+                  {open && (
+                    <div
+                      onPointerEnter={() => window.clearTimeout(closeTimerRef.current)}
+                      className={`min-[1280px]:absolute min-[1280px]:inset-x-7 min-[1280px]:top-full min-[1280px]:mx-auto ${menu.panelMaxWidth} min-[1280px]:pt-2`}
+                    >
+                      <MegaPanel
+                        menu={menu}
+                        panelId={panelId}
+                        onNavigate={closeNavigation}
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          <a
-            href={`tel:${LOCAL.phoneTel}`}
-            tabIndex={menuOpen ? 0 : -1}
-            className="mb-2 flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 text-[#17151B] transition hover:bg-[#D8D2F3]"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6055A6] text-white">
-                <Phone size={15} />
-              </span>
-              <span>
-                <span className="block text-[9px] font-bold uppercase tracking-[0.12em] text-[#17151B]/50">
-                  Call now
-                </span>
-                <span className="block text-[14px] font-black">
-                  {LOCAL.phoneDisplay}
-                </span>
-              </span>
-            </span>
-            <ArrowUpRight size={16} />
-          </a>
+          {directLinks.map(([label, path]) => (
+            <NavLink
+              key={path}
+              to={path}
+              className={textLink}
+              onPointerEnter={closeDesktopMenuOnHover}
+              onClick={closeNavigation}
+            >
+              {label}
+            </NavLink>
+          ))}
 
-          <Link
-            to="/contact-us/"
-            onClick={closeMenu}
-            tabIndex={menuOpen ? 0 : -1}
-            className="flex items-center justify-between rounded-2xl bg-[#6055A6] px-4 py-3.5 text-white transition hover:bg-[#51478F]"
-          >
-            <span>
-              <span className="block text-[11px] font-black uppercase tracking-[0.08em]">
-                Get a Quote
-              </span>
-              <span className="block text-[10px] text-white/60">
-                Contact our team
-              </span>
-            </span>
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      </aside>
-    </>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#371B4F]/15 px-3 py-3 text-sm text-[#371B4F] min-[1280px]:hidden">
+            <Link
+              to="/our-locations/"
+              onClick={closeNavigation}
+              className={`inline-flex items-center gap-1.5 font-semibold ${focus}`}
+            >
+              <MapPin size={15} aria-hidden="true" />
+              Serving London
+            </Link>
+            <a
+              href={`mailto:${EMAIL}`}
+              className={`break-all underline underline-offset-4 ${focus}`}
+            >
+              {EMAIL}
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
   );
 }
